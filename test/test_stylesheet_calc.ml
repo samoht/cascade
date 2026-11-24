@@ -950,6 +950,86 @@ let calc_product_keeps_digits () =
       ".x{width:calc(.1234567891234px*.1234567891234*var(--k))}";
     ]
 
+(* The same holds wherever an unknown can scale or amplify a number's rounding
+   inside the calculation tree (CSS Values 4 sec. 10.2 to 10.7 define every math
+   function on the reals). Chromium 153, measuring the authored spelling against
+   the eight-decimal one in one calc(): [pow(.123456789*var(--k), 2)] moves by
+   2.48 at [--k:100000], [pow(var(--k), 1.234567894)] by 1.41 at [--k:1000000],
+   [pow(1.0000000123, var(--k))] by 197669 at [--k:1000000000], [round(var(--k),
+   1.234567891)] by .8 and [mod(var(--k), 1.234567894)] by .45 at
+   [--k:1000000000], [exp(1.123456789 + var(--k))] by about 200 at [--k:25],
+   [1/(1.234567891 + var(--k))] beyond the length range at [--k:-1.2345678], and
+   [sign(1.234567891 + var(--k))] by 1 at [--k:-1.23456789]. A term of [min()],
+   [max()], [clamp()], [abs()], [hypot()], [sin()] or [cos()] beside a [var()]
+   moves by less than a layout unit, as a sum does: those pass the rounding
+   through unscaled. *)
+let math_fn_argument_keeps_digits () =
+  let minified css =
+    match Css.of_string ~strict:false css with
+    | Ok parsed -> minify parsed.stylesheet
+    | Error _ -> Alcotest.failf "failed to parse: %s" css
+  in
+  let same css = Alcotest.(check string) css css (minified css) in
+  let budget ~expected css =
+    Alcotest.(check string) css expected (minified css)
+  in
+  let stable css =
+    let once = minified css in
+    Alcotest.(check string) ("one pass: " ^ css) once (minified once)
+  in
+  same ".x{opacity:pow(.123456789*var(--k),2)}";
+  same ".x{opacity:pow(var(--k),1.234567894)}";
+  same ".x{opacity:pow(1.0000000123,var(--k))}";
+  same ".x{opacity:min(.123456789*var(--k),5)}";
+  same ".x{opacity:round(var(--k),1.234567891)}";
+  same ".x{opacity:mod(var(--k),1.234567894)}";
+  same ".x{opacity:rem(var(--k),1.234567894)}";
+  same ".x{opacity:exp(1.123456789 + var(--k))}";
+  same ".x{opacity:log(1.234567891 + var(--k))}";
+  same ".x{opacity:sqrt(1.234567891 + var(--k))}";
+  same ".x{opacity:tan(1.570796327 + var(--k))}";
+  same ".x{opacity:sign(1.234567891 + var(--k))}";
+  same ".x{opacity:calc(1/(1.234567891 + var(--k)))}";
+  same ".x{opacity:pow(min(.123456789*var(--k),1000000000),2)}";
+  same ".x{opacity:min(5,pow(var(--k),1.234567894))}";
+  same ".x{width:calc(1px + min(.123456789px*var(--k),5px))}";
+  budget ~expected:".x{opacity:min(1.23456789,var(--k))}"
+    ".x{opacity:min(1.234567891,var(--k))}";
+  budget ~expected:".x{opacity:clamp(1.23456789,var(--k),5)}"
+    ".x{opacity:clamp(1.234567891,var(--k),5)}";
+  budget ~expected:".x{opacity:hypot(1.23456789,var(--k))}"
+    ".x{opacity:hypot(1.234567891,var(--k))}";
+  budget ~expected:".x{opacity:abs(1.23456789 - var(--k))}"
+    ".x{opacity:abs(1.234567891 - var(--k))}";
+  budget ~expected:".x{opacity:sin(1.23456789 + var(--k))}"
+    ".x{opacity:sin(1.234567891 + var(--k))}";
+  budget ~expected:".x{opacity:calc(1.23456789 + var(--k))}"
+    ".x{opacity:calc(1.234567891 + var(--k))}";
+  budget ~expected:".x{opacity:min(1.23456789,pow(var(--k),1.234567894))}"
+    ".x{opacity:min(1.234567891,pow(var(--k),1.234567894))}";
+  Alcotest.(check string)
+    "a folded angle under tan() keeps its digits"
+    ".x{opacity:tan(2.1234567891deg + var(--k)*1deg)}"
+    (minified ".x{opacity:tan((1.1234567891deg + 1deg) + var(--k)*1deg)}");
+  Alcotest.(check string)
+    "two spellings of one double merge in one pass"
+    ".a,.b{opacity:pow(var(--k),1.234567894)}"
+    (minified
+       ".a{opacity:pow(var(--k),1.234567894)}.b{opacity:pow(var(--k),1.2345678940)}");
+  Alcotest.(check string)
+    "two values of an exponent stay apart"
+    ".a{opacity:pow(var(--k),1.234567894)}.b{opacity:pow(var(--k),1.23456789)}"
+    (minified
+       ".a{opacity:pow(var(--k),1.234567894)}.b{opacity:pow(var(--k),1.23456789)}");
+  List.iter stable
+    [
+      ".x{opacity:pow(.1234567891234*var(--k),.1234567891234)}";
+      ".x{opacity:min(.1234567891234,pow(var(--k),.1234567891234))}";
+      ".x{opacity:calc(.1234567891234/(.1234567891234 - var(--k)))}";
+      ".x{opacity:tan((.1234567891234deg + 1deg) + var(--k)*1deg)}";
+      ".x{width:calc(1px + round(var(--k),.1234567891234px))}";
+    ]
+
 let v4109_percentage_beside_var () =
   let normalize css =
     match Css.of_string ~strict:false css with
@@ -1204,6 +1284,9 @@ let suite =
         `Quick,
         v4109_percentage_beside_var );
       ("calc product keeps its digits", `Quick, calc_product_keeps_digits);
+      ( "math function argument keeps its digits",
+        `Quick,
+        math_fn_argument_keeps_digits );
       ( "spec values 4 10.10.1 zero product over a var() is kept",
         `Quick,
         v41011_zero_product_over_var );
