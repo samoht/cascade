@@ -785,10 +785,11 @@ They are the reason to minify again, and are grouped by what they touch.
   written) (#1619).
 - **A number beside a substitution keeps its digits.** `--minify` printed
   `calc(.123456789px*var(--k) - 12345678px)` with `.12345679px`, and with
-  `--k:100000000` Chromium computes the two as .890625px and 1px. A factor of
-  a product or quotient whose other factor is unresolved at minify time keeps
-  the shortest digits of its double (CSS Values 4 sec. 5.3); every other
-  number keeps the eight-decimal budget (#1645).
+  `--k:100000000` Chromium computes the two as .890625px and 1px. A factor
+  beside an unresolved one, a divisor holding one, and an argument of
+  `pow()`, `exp()`, `round()` and the other math functions that amplify an
+  unresolved argument now keep their digits; every other number keeps the
+  eight-decimal budget (#1645, #1651).
 
 ##### Colours
 

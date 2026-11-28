@@ -23,25 +23,48 @@ carrying an exponent, as the value that print reads back as (`Pp.printed`):
 every authored digit (`Token.authored_value`), and the minifier of an opaque
 stream guards on it, so a stream printed as written loses none.
 
-A number an unknown factor can scale is the exception. CSS Values 4 sec. 5.3
-(Real Numbers: the `<number>` type) makes a `<number>` a real number, and
-Chromium keeps the double: with `--k:100000000` it computes
+A number an unknown can scale or amplify is the exception. CSS Values 4 sec.
+5.3 (Real Numbers: the `<number>` type) makes a `<number>` a real number, sec.
+10.2 to 10.7 define every math function on the reals, and Chromium keeps the
+double: with `--k:100000000` it computes
 `calc(.123456789px*var(--k) - 12345678px)` as .890625px and the eight-decimal
-`.12345679px` spelling as 1px. So wherever a factor of a `*` or `/` has an
-other factor that is not a number known at minify time (a `var()`,
-`sibling-index()`, an `attr()`, a typed leaf, or a math function holding one,
-`Values_calc.static_number`), that factor keeps the double of all its digits
-and prints the shortest digits of it. The calc reader reads such a product
-again over the components with every number at its authored value and takes
-the scaled factors from that reading (`Values_calc.with_scaled_factors`); the
-printer sets `Pp.exact` on the same factors. Reader and printer decide on one
+`.12345679px` spelling as 1px. An unknown is a `var()`, `sibling-index()`, an
+`attr()`, a typed leaf, or a math function holding one; anything else is a
+number known at minify time (`Values_calc.static_number`). A number is scaled,
+keeps the double of all its digits and prints the shortest digits of it,
+wherever an unknown can set the weight its rounding reaches the result with
+(`Values_calc.operands_scaled`):
+
+- a factor of a `*` or `/` whose other factor is an unknown;
+- a divisor holding an unknown, since `1/x` amplifies near zero;
+- any argument of `pow()`, `sqrt()`, `exp()`, `log()`, `tan()`, `asin()`,
+  `acos()`, `atan2()`, `sign()`, `round()`, `mod()` or `rem()` holding an
+  unknown, whose derivative an argument can make unbounded or whose result
+  jumps where an argument crosses a point an unknown can move it to;
+- anything inside a scaled operand.
+
+Measured in Chromium 153 against the eight-decimal spelling in one `calc()`,
+`pow(var(--k), 1.234567894)` moves by 1.41 at `--k:1000000`,
+`pow(1.0000000123, var(--k))` by 197669 at `--k:1000000000`,
+`round(var(--k), 1.234567891)` by .8, `exp(1.123456789 + var(--k))` by about
+200 at `--k:25`, and `sign(1.234567891 + var(--k))` by 1 at
+`--k:-1.23456789`. A sum, and the arguments of `min()`, `max()`, `clamp()`,
+`abs()`, `hypot()`, `sin()`, `cos()` and `atan()`, pass the rounding through
+at a weight of at most one, so their operands are scaled only where the call
+is: `min(12345678.123456789, var(--k))` and its eight-decimal spelling compute
+alike.
+
+The calc reader reads a product, or a math function, holding an unknown again
+over the components with every number at its authored value and takes the
+scaled operands from that reading (`Values_calc.with_scaled_numbers`); the
+printer sets `Pp.exact` on the same operands. Reader and printer decide on one
 predicate over one tree, so a scaled number prints the digits that read back
 as its node and every other number prints the eight decimals that do: two
 spellings that print alike are still one node, and the output settles in one
-pass. The optimizer folds such a factor without rounding it, and leaves a sum
-of two typed leaves there unfolded, since that fold rounds. A quotient Cascade
-computes keeps its six-figure budget beside a typed leaf, which is most often
-the literal it reads as (`calc(1/3*100%)`), and loses it beside a
+pass. The optimizer folds a scaled operand without rounding it, and leaves a
+sum of two typed leaves there unfolded, since that fold rounds. A quotient
+Cascade computes keeps its six-figure budget beside a typed leaf, which is
+most often the literal it reads as (`calc(1/3*100%)`), and loses it beside a
 substitution. A sum and a product of known numbers keep the budget.
 
 A colour function (rgb, hsl, hwb, lab, lch, oklab, oklch, color, but not a
