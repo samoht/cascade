@@ -521,6 +521,14 @@ let flexbox_flex_and_basis () =
   check_declaration ~expected:"flex-basis:sign(var(--x))"
     "flex-basis: sign(var(--x))";
   neg_cursor read_declaration "flex-basis: sign(1px)";
+  (* A product with a zero factor is a zero length. [calc(0)] is a <number>,
+     which the property refuses, so the fold must not leave one behind. *)
+  (match Css.Declaration.of_string "flex-basis: calc(.25rem * 0)" with
+  | Ok d ->
+      Alcotest.(check string)
+        "flex-basis zero product" "flex-basis: 0"
+        (Css.Declaration.to_string (Css.Declaration.normalize ~lossless:true d))
+  | Error _ -> Alcotest.fail "flex-basis: calc(.25rem * 0) did not parse");
   (* order: a calc carrying a var stays a typed calc and round-trips; an
      all-numeric order calc folds to an integer. *)
   check_declaration ~expected:"order:2" "order: 2";
