@@ -698,7 +698,9 @@ They are the reason to minify again, and are grouped by what they touch.
   not join `#fff url(a.png)` into one hash, and folds no math function.
   `--lh:calc(2.25/1.875)` became `--lh:1.2`, but Chromium computes
   `z-index:var(--lh)` as `1` under the first and `auto` under the second.
-  `--diff=canonical` keeps such spellings apart (#1567, #1618).
+  `--diff=canonical` keeps such spellings apart. A colour built with
+  `Css.var` keeps its `oklch()` chroma a number, where `.188` printed as `47%`
+  (#1567, #1618, #1654).
 
 ##### Math functions and numbers
 
