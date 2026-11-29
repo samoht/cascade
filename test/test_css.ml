@@ -347,6 +347,22 @@ let custom_colour_follows_print_flags () =
     "lossless reaches a custom property's colour" css
     (Css.minify ~lossless:true (Css.stylesheet css))
 
+(* CSS Variables 1 sec. 2.1: a custom property's value is its token stream, so
+   minifying one changes its whitespace and nothing else, typed or not. An oklch
+   chroma [.188] respelled [47%] is a percentage where a [var()] would
+   substitute a number, and a sheet stops being its own minified form's
+   canonical equal. *)
+let typed_custom_colour_keeps_its_tokens () =
+  let decl, _ = Css.var "amber" Css.Color (Css.oklch 76.9 0.188 70.08) in
+  let sheet = v [ rule ~selector:btn [ decl ] ] in
+  let minified = Css.to_string ~minify:true sheet in
+  Alcotest.(check string)
+    "the chroma stays a number" ".btn{--amber:oklch(76.9%.188 70.08)}" minified;
+  Alcotest.(check bool)
+    "the minified sheet is its own canonical equal" true
+    (Cascade_diff.Css_compare.equal ~mode:`Canonical (Css.to_string sheet)
+       minified)
+
 (* A renamed custom property is renamed inside a gradient stop and a border
    colour, as everywhere else. *)
 let nested_colour_follows_renaming () =
@@ -768,6 +784,8 @@ let suite =
         nested_colour_follows_renaming;
       Alcotest.test_case "custom colour follows print flags" `Quick
         custom_colour_follows_print_flags;
+      Alcotest.test_case "typed custom colour keeps its tokens" `Quick
+        typed_custom_colour_keeps_its_tokens;
       Alcotest.test_case "pure minify value fallbacks" `Quick
         pure_minify_value_fallbacks;
       Alcotest.test_case "constructed offset shorthand" `Quick
