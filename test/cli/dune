@@ -10,3 +10,11 @@
  (applies_to inline_imports_windows)
  (enabled_if
   (= %{os_type} Win32)))
+
+; MSYS2's ln -s copies the file unless MSYS sets winsymlinks, so the symlink
+; cases need a host where it makes a link.
+
+(cram
+ (applies_to inline_imports_symlinks)
+ (enabled_if
+  (<> %{os_type} Win32)))
