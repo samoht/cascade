@@ -178,6 +178,55 @@ val gamut_mapped_srgb_of_oklch : lch -> rgb
     that one reports whether a colour is representable, this one names the
     colour to write when it is not. *)
 
+(** {1 Chromium's arithmetic}
+
+    CSS Color 4 sec. 10 defines the predefined spaces but not the precision an
+    engine converts them with. Chromium 153 converts in 32-bit floats through
+    XYZ-D50, with skia's ICC-derived matrices and parametric transfer functions:
+    a98-rgb is a 2.2 power where sec. 10.6 has 563/256, so
+    [color-mix(in a98-rgb,red,blue)], whose sRGB red CSS Color 4 computes to
+    128.518, paints 128. These functions reproduce its bytes. *)
+
+(** The [color()] spaces Chromium converts through XYZ-D50. *)
+type predefined =
+  | Srgb
+  | Srgb_linear
+  | Display_p3
+  | A98_rgb
+  | Prophoto_rgb
+  | Rec2020
+  | Xyz_d50
+  | Xyz_d65
+
+val engine_srgb : predefined -> float * float * float -> rgb
+(** [engine_srgb space c] is the gamma-encoded sRGB colour Chromium paints for
+    [color(space c)], before quantisation. *)
+
+val engine_coords :
+  from:predefined ->
+  predefined ->
+  float * float * float ->
+  float * float * float
+(** [engine_coords ~from space c] is [color(from c)] in [space]'s coordinates,
+    as Chromium converts a [color-mix()] operand into its interpolation space. A
+    legacy sRGB colour is [from:Srgb] at its bytes over 255. *)
+
+val engine_mix :
+  progress:float ->
+  (float * float * float) * float ->
+  (float * float * float) * float ->
+  float * float * float
+(** [engine_mix ~progress (a, alpha_a) (b, alpha_b)] is the channels of
+    Chromium's premultiplied interpolation [progress] of the way from [a] to
+    [b]. *)
+
+val engine_fold : rgb -> srgb_fold
+(** [engine_fold srgb] is the bytes Chromium paints for the {!engine_srgb}
+    colour [srgb], a channel past the sRGB gamut clamped to it:
+    {!constructor-Ambiguous} when a channel lies so close to a half-integer byte
+    that a few single-precision ulps decide it. It is never
+    {!constructor-Out_of_gamut}. *)
+
 (** {1 Hue interpolation} *)
 
 type hue_interpolation =

@@ -967,20 +967,27 @@ let spec_color5_mix_rectangular_spaces () =
     ~optimized:"color-mix(in xyz,red,#00f)" "color-mix(in xyz, red, blue)";
   check_color ~expected:"color-mix(in xyz-d65,red,blue)"
     ~optimized:"color-mix(in xyz,red,#00f)" "color-mix(in xyz-d65, red, blue)";
+  (* Chromium 153 paints this mix 188,0,188 on a canvas and [color(xyz-d50 .29
+     .142 .364)] 188,1,188. The green channel the mix computes to lies on the
+     sRGB gamut edge, so the rounding that keeps both verdicts, [.2896 .1416
+     .364], prints longer than the mix. *)
   check_color ~expected:"color-mix(in xyz-d50,red,blue)"
-    ~optimized:"color(xyz-d50 .29 .142 .364)" "color-mix(in xyz-d50, red, blue)";
-  (* Three decimals put the green channel at byte 9.74, within the wide-gamut
-     conversion error of the 9.5 boundary, so no engine is proven to paint the
-     byte the mix paints, and the exact coefficients print longer than the
-     mix. *)
+    ~optimized:"color-mix(in xyz-d50,red,#00f)"
+    "color-mix(in xyz-d50, red, blue)";
+  (* Chromium 153 paints the mix and [color(display-p3 .458 .1 .55)] both
+     128,10,145 on a canvas. *)
   check_color ~expected:"color-mix(in display-p3,red,blue)"
-    ~optimized:"color-mix(in display-p3,red,#00f)"
+    ~optimized:"color(display-p3 .458 .1 .55)"
     "color-mix(in display-p3, red, blue)";
+  (* Chromium 153 paints the mix 128,0,128 and its rounding [color(a98-rgb .43 0
+     .491)] 129,0,129. *)
   check_color ~expected:"color-mix(in a98-rgb,red,blue)"
     ~optimized:"color-mix(in a98-rgb,red,#00f)"
     "color-mix(in a98-rgb, red, blue)";
+  (* Chromium 153 paints the mix and [color(prophoto-rgb .519 .2066 .514)] both
+     186,3,157, and [color(prophoto-rgb .519 .207 .514)] 186,4,157. *)
   check_color ~expected:"color-mix(in prophoto-rgb,red,blue)"
-    ~optimized:"color-mix(in prophoto-rgb,red,#00f)"
+    ~optimized:"color(prophoto-rgb .519 .2066 .514)"
     "color-mix(in prophoto-rgb, red, blue)";
   (* Red and blue in rec2020 also leave the sRGB gamut, so the mix keeps its
      space rather than folding to a clip. *)
@@ -1270,6 +1277,22 @@ let shortest_spelling_painting_alike () =
   let optimizes ~into input = decl_optimizes ~prop:"color" ~into input in
   optimizes ~into:"lab(53.3-12.3-44.5/.5)" "lab(53.29 -12.26 -44.56/.5)"
 
+(* An operand respelt alone keeps its own bytes, not the mix's. Chromium 153
+   paints [color-mix(in display-p3,color(a98-rgb .65 .90418 .5425) 79%,#fedb6b)]
+   as 159,229,128 on a canvas, and the same mix over [color(a98-rgb .65 .904
+   .543)], which paints alike alone, as 159,229,129. *)
+let mix_operand_keeps_the_mix_bytes () =
+  let optimizes ~into input = decl_optimizes ~prop:"color" ~into input in
+  optimizes
+    ~into:"color-mix(in display-p3,color(a98-rgb .65 .90418 .5425) 79%,#fedb6b)"
+    "color-mix(in display-p3, color(a98-rgb 0.65 0.90418 0.5425) 79%, #fedb6b)";
+  optimizes
+    ~into:
+      "color-mix(in display-p3,light-dark(color(a98-rgb .65 .90418 .5425),red) \
+       79%,#fedb6b)"
+    "color-mix(in display-p3, light-dark(color(a98-rgb 0.65 0.90418 0.5425), \
+     red) 79%, #fedb6b)"
+
 let suite =
   ( "values_color",
     [
@@ -1320,4 +1343,6 @@ let suite =
         tree_counting_in_colour_channel;
       test_case "shortest spelling painting alike" `Quick
         shortest_spelling_painting_alike;
+      test_case "mix operand keeps the mix bytes" `Quick
+        mix_operand_keeps_the_mix_bytes;
     ] )

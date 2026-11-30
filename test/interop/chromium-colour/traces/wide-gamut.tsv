@@ -1,0 +1,3001 @@
+# Google Chrome for Testing 153.0.8010.12, canvas bytes of each colour
+color-mix(in a98-rgb,red,blue)	128 0 128
+color-mix(in a98-rgb,red,#00f)	128 0 128
+color(a98-rgb .43 0 .491)	129 0 129
+color(a98-rgb .429 0 .49)	128 0 128
+color(a98-rgb .4293 0 .4905)	128 0 128
+color(xyz 0.10176 0.654 0.308)	0 255 123
+color(rec2020 0.44293 0.4125 0.549)	128 117 154
+color-mix(in xyz-d50,#2f3c58,#530d4a)	68 43 81
+color(srgb-linear 0.2563 0.01327 0.0947)	139 30 87
+color-mix(in xyz,color(rec2020 0.85 0.14481 0.23) 71%,#949fa3)	246 72 108
+color-mix(in rec2020,#fa1f24,#62ffa9)	205 162 107
+color-mix(in srgb-linear,#6e134d,#c77c5c)	162 91 85
+color-mix(in xyz-d65,#9aad72,#615fb8)	129 141 154
+color(xyz-d65 0.9302 0.401 0.56)	255 0 198
+color-mix(in srgb-linear,#52f54b,#aba34a)	136 209 75
+color-mix(in display-p3,#eb0a6b,#5c3ac8)	164 44 155
+color-mix(in prophoto-rgb,color(srgb-linear 0.57 0.55 0.69) 73%,#175df4)	169 170 225
+color(xyz-d65 0.219 0.68059 0.27411)	0 255 112
+color-mix(in xyz-d50,#4feb3d,#d5db0b)	164 227 44
+color(xyz-d50 0.729 0.10191 0.2229)	255 0 158
+color-mix(in xyz-d50,color(xyz-d65 0.3304 0.2865 0.084) 89%,#5f21e7)	193 123 101
+color-mix(in xyz-d65,#2f810f,#ecc58e)	176 167 104
+color-mix(in srgb-linear,color(xyz 0.697 0.56 0.58) 11%,#ff415e)	255 85 111
+color-mix(in a98-rgb,color(xyz-d50 0.7785 0.392 0.114) 8%,#6820db)	123 26 210
+color(rec2020 0.699 0.1 0.8)	225 0 219
+color(xyz 0.381 0.30261 0.7701)	167 132 228
+color-mix(in xyz-d50,color(xyz-d50 0.565 0.976 0.027) 97%,#64f10f)	117 255 0
+color(srgb-linear 0.3 0.42 0.8)	149 173 231
+color(xyz-d50 0.82287 0.8439 0.8319)	232 236 255
+color-mix(in a98-rgb,#8aae21,#c73be7)	175 118 142
+color(display-p3 0.36 0.5396 0.99411)	77 139 255
+color(xyz-d50 0.2802 0.91 0.44)	0 255 175
+color-mix(in rec2020,#56d38e,#235311)	61 148 83
+color-mix(in a98-rgb,color(xyz 0.64 0.344 0.14563) 9%,#f310c1)	248 19 185
+color-mix(in xyz-d50,#25da72,#1220b3)	29 161 151
+color(xyz 0.721 0.69522 0.6372)	249 208 199
+color-mix(in xyz,#2f23b4,#11ee8a)	35 176 161
+color-mix(in display-p3,#bbb215,#5a91fa)	140 162 152
+color-mix(in xyz-d50,#f49c63,#7f3f0d)	197 121 72
+color-mix(in xyz-d65,#e44297,#fde913)	241 176 111
+color-mix(in srgb-linear,#39aa1f,#40a1b5)	61 166 134
+color-mix(in xyz,color(display-p3 0.16706 0.641 0.871) 54%,#42ee4e)	0 203 179
+color(xyz-d50 0.13115 0.3217 0.05596)	0 186 32
+color-mix(in rec2020,#449878,#c8bdd3)	141 171 166
+color(a98-rgb 0.789 0.82928 0.4395)	198 213 105
+color(xyz-d65 0.276 0.49 0.65878)	0 215 205
+color(display-p3 0.05903 0.8549 0.693)	0 222 175
+color-mix(in xyz,#a02b66,#110d1d)	117 32 76
+color-mix(in prophoto-rgb,color(xyz 0.1313 0.9937 0.947) 16%,#39bf01)	0 217 73
+color-mix(in xyz-d50,#058ec9,#d440c7)	155 112 200
+color-mix(in xyz-d65,#2129b3,#a9c45d)	125 146 144
+color-mix(in xyz,color(xyz-d65 0.76 0.51005 0.29703) 53%,#d3c2e9)	255 165 190
+color(rec2020 0.82 0.7583 0.3309)	227 198 74
+color(rec2020 0.0004 0.3449 0.5625)	0 108 159
+color(xyz-d50 0.03 0.51084 0.306)	0 250 152
+color-mix(in srgb-linear,color(a98-rgb 0.8207 0.05793 0.6949) 68%,#1434fe)	206 29 209
+color-mix(in xyz-d65,#d1c9bd,#4fe26a)	161 214 155
+color-mix(in display-p3,#fa4154,#871d80)	193 47 107
+color(a98-rgb 0.13 0.47 0.60423)	0 121 157
+color(rec2020 0.34551 0.13 0.8849)	107 28 240
+color-mix(in prophoto-rgb,color(a98-rgb 0.69 0.164 0.2921) 22%,#60ef2e)	140 205 59
+color-mix(in srgb-linear,#bb8e59,#5486e6)	147 138 178
+color(display-p3 0.25343 0.255 0.288)	65 65 74
+color(xyz 0.89 0.12847 0.462)	255 0 189
+color(srgb-linear 0.21 0.46 0.22213)	126 181 130
+color(prophoto-rgb 0.69 0.72943 0.12)	207 200 0
+color-mix(in srgb-linear,color(rec2020 0.39 0.6672 0.447) 74%,#1b0b0c)	0 162 105
+color-mix(in rec2020,color(xyz 0.57 0.5838 0.387) 19%,#c6755c)	204 133 104
+color-mix(in xyz,color(a98-rgb 0.119 0.147 0.82) 31%,#2469fc)	32 90 241
+color(srgb-linear 0.8042 0.621 0.5451)	232 207 195
+color(prophoto-rgb 0.374 0.472 0.26)	101 144 70
+color-mix(in srgb-linear,color(a98-rgb 0.734 0.74 0.316) 6%,#98c9c4)	154 200 191
+color(xyz-d50 0.5568 0.957 0.52)	0 255 196
+color(xyz-d50 0.556 0.16 0.91644)	255 0 255
+color(xyz 0.02 0.4379 0.0107)	0 231 0
+color(a98-rgb 0.57773 0.83 0.1655)	109 213 0
+color(rec2020 0.992 0.1 0.77116)	255 0 210
+color(xyz 0.28 0.9228 0.36)	0 255 126
+color(prophoto-rgb 0.63 0.8406 0.448)	144 231 111
+color(srgb-linear 0.7477 0.9511 0.3685)	224 249 163
+color(xyz 0.92619 0.301 0.28)	255 0 146
+color-mix(in prophoto-rgb,#1e5c81,#7a3273)	89 74 122
+color-mix(in prophoto-rgb,#125daa,#2104d1)	36 61 190
+color-mix(in xyz-d50,#a602c6,#c39913)	181 111 146
+color-mix(in xyz-d65,#08c812,#a6d75a)	121 208 66
+color-mix(in rec2020,#0ad344,#8e1d99)	122 130 119
+color(xyz 0.809 0.606 0.9307)	255 168 244
+color-mix(in prophoto-rgb,color(xyz 0.61056 0.59128 0.83723) 100%,#12dc21)	211 196 231
+color-mix(in rec2020,#0df478,#a9739f)	134 182 142
+color(display-p3 0.409 0.9 0.214)	0 233 0
+color-mix(in xyz-d50,color(display-p3 0.9 0.27313 0.43632) 43%,#e392be)	237 117 162
+color(xyz-d65 0.46 0.5674 0.30448)	182 208 132
+color-mix(in prophoto-rgb,#dd1dff,#b85ed9)	203 70 236
+color-mix(in a98-rgb,#2033b0,#aab704)	103 119 107
+color-mix(in xyz-d65,#cf1ef1,#747211)	169 85 178
+color(xyz-d65 0.54 0.97453 0.0455)	132 255 0
+color-mix(in srgb-linear,#3ac691,#cd3a52)	155 150 119
+color-mix(in prophoto-rgb,#dca04c,#ca43b5)	213 119 136
+color(srgb-linear 0.29 0.1741 0.7672)	147 116 227
+color-mix(in xyz-d65,color(xyz 0.66 0.35 0.9388) 6%,#fdfeec)	254 248 237
+color(prophoto-rgb 0.1232 0.5478 0.863)	0 171 236
+color(rec2020 0.35976 0.552 0.38703)	58 156 108
+color-mix(in a98-rgb,#e647ae,#7b781d)	180 96 107
+color-mix(in xyz,#1b06c4,#ab6e2b)	126 79 146
+color(xyz 0.148 0.67 0.88666)	0 255 232
+color-mix(in display-p3,color(xyz-d50 0.37 0.61451 0.488) 66%,#88b2a9)	39 216 189
+color-mix(in xyz,color(xyz-d65 0.204 0.19 0.555) 67%,#a67f48)	120 121 169
+color-mix(in xyz-d50,#e364a9,#a8468d)	200 87 156
+color(xyz-d65 0.234 0.743 0.3472)	0 255 131
+color-mix(in prophoto-rgb,#4cb8ec,#f97bbf)	186 157 214
+color-mix(in xyz,color(xyz-d65 0.61119 0.824 0.15733) 6%,#0a9dc5)	57 165 192
+color-mix(in xyz,#311dd4,#a06bc9)	121 80 207
+color(xyz-d65 0.19 0.651 0.59687)	0 255 189
+color(prophoto-rgb 0.53 0.42 0.65)	161 119 188
+color(prophoto-rgb 0.87967 0.10898 0.2425)	255 0 80
+color-mix(in srgb-linear,color(xyz-d50 0.93 0.3693 0.067) 79%,#b6b90e)	255 0 70
+color-mix(in xyz-d50,#7b6487,#035c47)	89 96 109
+color(prophoto-rgb 0.65279 0.288 0.21578)	237 44 65
+color(prophoto-rgb 0.422 0.383 0.34525)	138 115 105
+color-mix(in a98-rgb,#c9f6a7,#21f710)	141 246 106
+color(prophoto-rgb 0.15141 0.5845 0.4954)	0 181 142
+color-mix(in display-p3,#4bf98e,#28d3d1)	59 230 177
+color(a98-rgb 0.28 0.7555 0.241)	0 194 41
+color-mix(in xyz,#9e151a,#f8cfb4)	209 152 133
+color(rec2020 0.161 0.8877 0.24)	0 242 7
+color-mix(in xyz,#1643b6,#95a82c)	109 130 136
+color-mix(in srgb-linear,#1092ed,#65c84f)	74 176 181
+color(srgb-linear 0.54185 0.351 0.8717)	194 160 240
+color(xyz-d50 0.13 0.461 0.71535)	0 229 245
+color(xyz-d65 0.58 1 0.677)	14 255 195
+color-mix(in srgb-linear,#a386cd,#677af9)	137 128 228
+color-mix(in display-p3,#a9b06e,#b0d7aa)	173 196 140
+color(xyz-d65 0.39 0.56632 0.05)	163 216 0
+color-mix(in xyz-d65,color(srgb-linear 0.82775 0.376 0.8184) 38%,#ad5eba)	199 127 206
+color-mix(in srgb-linear,#c7ecb1,#f12664)	221 175 145
+color(rec2020 0.54 0.358 0.19)	172 99 55
+color(a98-rgb 0.19 0.627 0.59)	0 161 151
+color(xyz 0.51 0.96 0.449)	0 255 150
+color-mix(in xyz-d65,#272a03,#9aaeaf)	115 130 128
+color(display-p3 0.78 0 0.94697)	218 0 250
+color(display-p3 0.838 0.18032 0.25)	233 1 57
+color(display-p3 0.42817 0.55141 0.0534)	100 142 0
+color-mix(in a98-rgb,#04847d,#05f388)	5 188 131
+color(a98-rgb 0.073 0.24932 0.29)	0 61 73
+color-mix(in a98-rgb,#4b243a,#b9fee4)	134 149 145
+color(prophoto-rgb 0.61796 0.58339 0.535)	184 164 152
+color(rec2020 0.472 0.408 0.15)	144 116 38
+color-mix(in xyz-d65,color(xyz 0.54247 0.724 0.13) 86%,#3bbe1d)	188 230 37
+color-mix(in xyz-d65,color(xyz 0.98051 0.97 0.337) 16%,#f7910c)	255 166 54
+color(display-p3 0.4477 0.338 0.84)	119 85 222
+color-mix(in srgb-linear,#e0c815,#9ee0dc)	195 212 162
+color(xyz 0.88 0.048 0.0693)	255 0 94
+color(rec2020 0.5254 0.85 0.72978)	25 228 191
+color(xyz-d50 0.298 0.839 0.71808)	0 255 236
+color-mix(in xyz,#07177e,#629142)	71 107 102
+color-mix(in srgb-linear,#60b884,#acb363)	141 182 117
+color-mix(in xyz-d50,#3de426,#7aee45)	97 233 56
+color(srgb-linear 0.33 0.31 0.02)	155 151 39
+color(srgb-linear 0.692 0.476 0.92254)	217 183 246
+color(xyz-d65 0.835 0.697 0.1)	255 188 25
+color(prophoto-rgb 0.12 0.8073 0.613)	0 235 165
+color-mix(in rec2020,color(xyz-d65 0.05 0.3371 0.5657) 84%,#2205f5)	0 178 202
+color-mix(in xyz-d65,#0fab56,#addec7)	127 199 156
+color(xyz-d65 0.034 0.32788 0.51)	0 204 183
+color-mix(in srgb-linear,#7b0448,#eee9e8)	192 171 176
+color(rec2020 0.38 0.61 0.411)	46 171 112
+color(xyz-d50 0.30457 0.73 0.453)	0 255 186
+color-mix(in a98-rgb,#d718a0,#05c74d)	161 115 123
+color(prophoto-rgb 0.2 0.891 0.26)	0 254 0
+color-mix(in rec2020,#001d00,#8a4afc)	80 53 138
+color(srgb-linear 0.0158 0.96 0.52837)	34 250 192
+color(srgb-linear 0.7 0.46 0.023)	218 181 42
+color(srgb-linear 0.73244 0.325 0.7856)	222 154 229
+color-mix(in xyz-d65,color(display-p3 0.7233 0.18 0.397) 74%,#8e2824)	188 28 90
+color(srgb-linear 0.417 0.1326 0.16)	173 102 111
+color-mix(in srgb-linear,color(xyz-d50 0.25841 0.49 0.07032) 39%,#805a68)	99 156 83
+color-mix(in xyz-d50,color(prophoto-rgb 0.71236 0.28 0.1423) 47%,#dbadc3)	238 130 148
+color(xyz 0.327 0.3397 0.257)	171 156 129
+color-mix(in a98-rgb,#8b7d9a,#bd5f00)	165 110 85
+color-mix(in xyz,#36d046,#a45229)	125 161 58
+color(xyz-d65 0.67012 0.46 0.144)	255 129 87
+color(prophoto-rgb 0.49 0.91338 0.176)	0 253 0
+color(prophoto-rgb 0.04311 0.08 0.9453)	0 25 255
+color-mix(in xyz,#57214e,#8c8cad)	117 104 136
+color-mix(in display-p3,color(srgb-linear 0.36 0.4197 0.4583) 28%,#a119ca)	164 72 197
+color(prophoto-rgb 0.2921 0.4573 0.4147)	0 143 124
+color(prophoto-rgb 0.491 0.178 0.37)	184 0 119
+color-mix(in xyz-d50,#8fc98c,#61018b)	123 147 140
+color-mix(in prophoto-rgb,#36236b,#7a10c2)	90 30 152
+color(display-p3 0.5729 0.55 0.01917)	147 140 0
+color-mix(in xyz-d50,#9c2493,#0e9098)	114 107 150
+color-mix(in a98-rgb,color(srgb-linear 0.74 0.368 0.41) 74%,#e05068)	225 142 154
+color-mix(in xyz-d65,color(a98-rgb 0.72 0.65 0.71) 76%,#784da5)	178 152 179
+color(srgb-linear 0.174 0.09 0.18553)	116 85 119
+color(xyz-d65 0.753 0.6 0.98)	255 176 250
+color-mix(in a98-rgb,#fed7a5,#4fbc4f)	177 202 123
+color(xyz-d50 0.405 0.5666 0.89137)	0 220 255
+color-mix(in rec2020,#6993fc,#6f93b8)	109 147 218
+color-mix(in display-p3,#03076f,#e4a39c)	116 85 135
+color(prophoto-rgb 0.48741 0.278 0.1341)	184 69 31
+color-mix(in xyz,#c1a259,#00508b)	141 129 117
+color-mix(in xyz-d65,#aeb87f,#fed403)	219 199 92
+color(xyz-d65 0.449 0.6836 0.223)	147 238 98
+color-mix(in xyz-d50,color(rec2020 0.35 0.4273 0.02) 76%,#99f7ff)	112 165 131
+color-mix(in a98-rgb,#820931,#22f2bd)	124 131 121
+color-mix(in xyz,#b95062,#40f285)	141 185 117
+color(display-p3 0.64 0.19 0.3091)	178 34 78
+color-mix(in xyz-d65,#4f897a,#ae4296)	137 109 137
+color-mix(in xyz,#8bf205,#38caa7)	108 223 122
+color-mix(in srgb-linear,#56b6ae,#787865)	105 155 143
+color-mix(in xyz,#41de85,#bd4d7e)	144 170 130
+color-mix(in xyz-d65,color(prophoto-rgb 0.61 0.54 0.038) 77%,#4d3574)	183 137 3
+color(a98-rgb 0.76794 0.431 0.99)	221 110 255
+color-mix(in xyz-d65,#3b144e,#f72c63)	185 34 89
+color-mix(in prophoto-rgb,#ee53fd,#4bada1)	176 136 210
+color-mix(in a98-rgb,color(xyz 0.81 0.82 0.97414) 68%,#6542dc)	198 179 237
+color-mix(in srgb-linear,#248703,#cc2c28)	151 102 27
+color(prophoto-rgb 0.97 0.548 0.419)	255 124 118
+color-mix(in display-p3,#7a6b78,#ed31ef)	181 82 180
+color-mix(in xyz,color(display-p3 0.4178 0.944 0.608) 28%,#f329ab)	209 142 165
+color(display-p3 0.6664 0.9722 0.73)	144 251 180
+color(rec2020 0.78 0.62 0.90199)	221 162 238
+color-mix(in a98-rgb,#efdaad,#fc1a40)	252 125 120
+color-mix(in rec2020,#f3d5dd,#3c46e4)	159 143 226
+color-mix(in a98-rgb,#44ba6a,#f77c35)	176 155 80
+color(display-p3 0.67662 0.34765 0.99)	185 83 255
+color(xyz-d50 0.5748 0.53743 0.55)	213 185 217
+color(srgb-linear 0.30348 0.30863 0.265)	150 151 141
+color(srgb-linear 0.99 0.36 0.0775)	254 162 79
+color(rec2020 0.76 0.02 0.21381)	250 0 68
+color-mix(in a98-rgb,color(rec2020 0.627 0.14509 0.38) 43%,#d1d3c8)	220 106 164
+color-mix(in a98-rgb,color(xyz 0.8191 0.3452 0.615) 8%,#023654)	53 40 94
+color-mix(in srgb-linear,#31fea1,#5d8c09)	75 207 118
+color-mix(in xyz-d50,#a926db,#1eef6a)	125 177 175
+color(xyz-d50 0.8611 0.52 0.91148)	255 119 255
+color(xyz-d50 0.777 0.57 0.12367)	255 157 89
+color(xyz-d65 0.42716 0.94009 0.18)	0 255 41
+color(prophoto-rgb 0.93 0.73 0.943)	255 187 249
+color-mix(in rec2020,#27140a,#683348)	72 37 46
+color-mix(in a98-rgb,color(rec2020 0.47296 0.9842 0.544) 45%,#2ad7a9)	0 236 154
+color(xyz-d50 0.84 0.889 0.4628)	251 243 189
+color-mix(in xyz-d50,#6e1666,#46789e)	93 88 134
+color-mix(in a98-rgb,color(a98-rgb 0.16285 0.87998 0.523) 44%,#3e9295)	0 181 141
+color-mix(in rec2020,color(a98-rgb 0.36951 0.33 0.17) 62%,#aa8279)	126 101 70
+color(xyz 0.266 0.373 0.98)	0 185 252
+color(xyz-d50 0.663 0.15 0.45567)	255 0 211
+color(a98-rgb 0.734 0.49 0.61)	207 126 158
+color(rec2020 0.436 0.52 0.359)	112 147 100
+color-mix(in srgb-linear,color(display-p3 0.44 0.82 0.4613) 95%,#f31859)	88 207 105
+color-mix(in a98-rgb,color(xyz-d65 0.52 0.15104 0.9586) 4%,#c2f85a)	201 234 99
+color-mix(in xyz-d50,color(srgb-linear 0.37 0.77069 0.91593) 7%,#4bdaa6)	85 219 173
+color-mix(in a98-rgb,#8ea0a0,#cc61be)	176 129 175
+color(a98-rgb 0.9566 0.107 0.1858)	255 21 44
+color-mix(in xyz,#24b0f1,#461ddc)	56 130 231
+color-mix(in rec2020,#b4ce11,#0b1be4)	120 123 149
+color-mix(in srgb-linear,#aae6ee,#fa284d)	215 171 181
+color-mix(in rec2020,color(rec2020 0.69383 0.71 0.791) 21%,#906adf)	153 124 220
+color(srgb-linear 0.19 0.0436 0.43)	121 59 175
+color-mix(in prophoto-rgb,#b31806,#ce3991)	194 42 89
+color-mix(in xyz,#1b0f06,#69c23a)	78 142 41
+color-mix(in xyz,color(xyz 0.103 0.9769 0.34539) 54%,#e22880)	0 250 121
+color(prophoto-rgb 0.907 0.534 0.958)	255 125 255
+color(display-p3 0.367 0.5934 0.70416)	73 153 183
+color-mix(in xyz,color(display-p3 0.1718 0.401 0.424) 14%,#92c91f)	136 191 51
+color(display-p3 0.87 0.87 0.75)	222 222 188
+color-mix(in xyz,color(xyz-d65 0.0881 0.00596 0.36) 63%,#2060b4)	73 18 172
+color-mix(in display-p3,#c97012,#5bd998)	156 166 92
+color-mix(in display-p3,#ea832a,#b76420)	209 116 37
+color(a98-rgb 0.482 0.74583 0.937)	76 192 241
+color-mix(in srgb-linear,color(rec2020 0.87 0.0333 0.4081) 84%,#a071df)	255 0 143
+color-mix(in srgb-linear,#473c79,#ebda3f)	178 164 97
+color-mix(in a98-rgb,#5a396e,#3fbab9)	88 123 148
+color(prophoto-rgb 0.7031 0.00877 0.0232)	255 0 0
+color(srgb-linear 0.38911 0.26578 0.3312)	168 141 156
+color-mix(in xyz-d50,#eaf20a,#084102)	172 182 6
+color-mix(in xyz-d65,#885609,#1297ef)	100 124 176
+color-mix(in xyz-d50,#13285f,#2b612b)	33 75 74
+color-mix(in xyz-d65,#620c79,#d9bf7b)	171 140 122
+color-mix(in a98-rgb,#95cd80,#67bf8a)	127 198 133
+color(xyz-d65 0.9 0.9201 0.4)	255 240 145
+color(a98-rgb 0.98391 0.2326 0.74)	255 57 193
+color-mix(in a98-rgb,#6e8c46,#2a9932)	83 147 60
+color(srgb-linear 0.574 0.42559 0.5327)	199 174 193
+color(xyz-d50 0.502 0.29 0.71)	225 84 251
+color-mix(in xyz-d65,#e46e87,#ebf21c)	232 191 100
+color(a98-rgb 0.28 0.52 0.1902)	0 134 35
+color-mix(in a98-rgb,#58ad6f,#13c149)	65 183 93
+color-mix(in prophoto-rgb,#dba889,#4db093)	162 173 142
+color-mix(in display-p3,#a00ae5,#9ffb75)	168 139 180
+color-mix(in srgb-linear,#13f958,#fdee4f)	187 244 84
+color-mix(in xyz-d65,color(display-p3 0.38778 0.96 0.539) 27%,#4774a6)	50 166 156
+color(prophoto-rgb 0.801 0.063 0.91141)	255 0 252
+color-mix(in prophoto-rgb,color(prophoto-rgb 0.051 0.34 0.931) 57%,#d561c1)	0 114 229
+color-mix(in a98-rgb,#035fa5,#37bdde)	32 143 194
+color-mix(in srgb-linear,#d7d3a4,#a450db)	192 163 194
+color(a98-rgb 0.32145 0.95 0.4435)	0 243 103
+color(prophoto-rgb 0.963 0.91367 0.6547)	255 235 170
+color-mix(in srgb-linear,#d8f721,#3dddff)	163 234 189
+color-mix(in xyz-d50,#c36dd1,#95b209)	174 149 153
+color(xyz-d50 0.927 0.982 0.4483)	255 254 183
+color(prophoto-rgb 0.08224 0.98359 0.84405)	0 255 219
+color(xyz 0.2699 0.2986 0.25748)	146 151 131
+color-mix(in a98-rgb,#78a7c7,#9b5bb3)	141 129 189
+color-mix(in srgb-linear,#8bceef,#5fd4fa)	120 209 245
+color-mix(in rec2020,#04402c,#8eb630)	81 124 49
+color-mix(in prophoto-rgb,color(xyz 0.0406 0.9048 0.234) 38%,#fbab37)	0 240 64
+color-mix(in prophoto-rgb,#995d38,#6377ee)	137 106 158
+color(xyz-d50 0.82349 0.19128 0.4069)	255 0 201
+color(xyz-d50 0.535 0.2839 0.8017)	234 61 255
+color(prophoto-rgb 0.087 0.24 0.7494)	0 85 215
+color(a98-rgb 0.747 0.16 0.498)	222 36 130
+color(a98-rgb 0.94 0.371 0.68228)	255 94 178
+color-mix(in xyz,#f2654a,#d391ae)	227 125 136
+color-mix(in prophoto-rgb,color(a98-rgb 0.99 0.5 0.323) 85%,#e85204)	255 122 71
+color-mix(in prophoto-rgb,#ae5fed,#7a27e8)	150 70 235
+color-mix(in xyz-d50,color(srgb-linear 0.1063 0.86 0.559) 12%,#338317)	58 150 77
+color-mix(in rec2020,#c27c6c,#b91402)	191 81 63
+color(a98-rgb 0.004 0.2296 0.64395)	0 56 169
+color(xyz-d65 0.21028 0.542 0.1816)	0 234 86
+color-mix(in prophoto-rgb,#0bb005,#b27ac0)	129 152 126
+color(prophoto-rgb 0.8569 0.35027 0.86)	255 27 238
+color(prophoto-rgb 0.411 0.52 0.97)	0 156 255
+color-mix(in xyz,color(a98-rgb 0.55 0.39638 0.873) 55%,#a8e202)	161 172 174
+color(a98-rgb 0.247 0.04 0.94193)	72 3 245
+color-mix(in display-p3,#1ccc9d,#503242)	73 128 112
+color(display-p3 0.785 0.47497 0.18)	213 116 11
+color-mix(in rec2020,color(srgb-linear 0.8662 0.48 0.2622) 93%,#3b8de7)	229 181 147
+color(xyz-d65 0.391 0.02 0.7729)	238 0 235
+color-mix(in xyz-d50,color(prophoto-rgb 0.41 0.7381 0.1308) 5%,#d481e5)	207 135 223
+color-mix(in display-p3,#4209ef,#45451a)	69 40 136
+color-mix(in srgb-linear,color(xyz 0.18701 0.57 0.916) 93%,#c5d1f7)	0 244 240
+color(xyz-d50 0.5 0.011 0.2121)	255 0 156
+color-mix(in xyz-d50,#c73ce2,#eb7bdf)	218 98 225
+color(prophoto-rgb 0.82349 0.11 0.12531)	255 0 37
+color-mix(in prophoto-rgb,#f89417,#1514bf)	171 93 130
+color-mix(in xyz-d65,#586a93,#55b16a)	87 147 129
+color(rec2020 0.1612 0.1736 0.87428)	0 56 237
+color-mix(in prophoto-rgb,color(srgb-linear 0.18 0.27 0.993) 78%,#693d67)	117 126 224
+color-mix(in srgb-linear,color(display-p3 0.43 0.52854 0.54894) 76%,#83c879)	110 154 136
+color-mix(in a98-rgb,#6d699d,#1861c0)	74 101 175
+color(srgb-linear 0.0868 0.59 0.687)	83 202 216
+color-mix(in display-p3,#ba9942,#32d0e6)	132 181 152
+color-mix(in srgb-linear,#f9a093,#1d16d5)	184 118 184
+color(prophoto-rgb 0.737 0.8204 0.4944)	200 222 128
+color(display-p3 0.02859 0.04 0.444)	7 10 118
+color-mix(in xyz-d50,#564f6a,#95624c)	123 89 92
+color-mix(in xyz-d50,color(display-p3 0.1992 0.553 0.02) 90%,#bfd720)	52 153 0
+color-mix(in display-p3,color(xyz 0.71 0.7525 0.22) 83%,#2d10db)	223 187 125
+color(srgb-linear 0.406 0.23032 0.66)	171 132 212
+color-mix(in srgb-linear,#f916d3,#89cc57)	203 150 164
+color-mix(in prophoto-rgb,#61a4c4,#0277c3)	67 142 196
+color(rec2020 0.4462 0.20056 0.072)	152 54 23
+color(xyz-d50 0.76 0.7449 0.83)	227 219 255
+color(xyz-d65 0.674 0.37 0.19072)	255 62 113
+color-mix(in rec2020,#6ce7e6,#695ff0)	113 165 236
+color-mix(in rec2020,#ac47c9,#cf19b9)	190 53 193
+color(xyz-d65 0.30551 0.0765 0.892)	175 0 249
+color(xyz-d65 0.5328 0.79626 0.60765)	123 255 189
+color(a98-rgb 0.09641 0.7274 0.06)	0 187 0
+color(xyz-d50 0.2884 0.9626 0.8369)	0 255 252
+color-mix(in xyz-d50,color(xyz 0.45268 0.747 0.1224) 76%,#732572)	134 223 58
+color(prophoto-rgb 0.6934 0.15642 0.6152)	243 0 183
+color-mix(in rec2020,color(srgb-linear 0.21 0.0639 0.5832) 98%,#e2127f)	129 71 199
+color-mix(in rec2020,#f16f28,#b6c75e)	216 157 69
+color-mix(in a98-rgb,#474011,#01c0f7)	64 129 138
+color(a98-rgb 0.7504 0.857 0.227)	181 220 24
+color-mix(in srgb-linear,#5845ae,#42fdf9)	78 191 216
+color-mix(in srgb-linear,#30c2ec,#7bf698)	95 222 200
+color(prophoto-rgb 0.796 0.74813 0.09374)	245 200 0
+color(rec2020 0.0192 0.599 0.40037)	0 172 110
+color(srgb-linear 0.12933 0.71008 0.5122)	101 219 190
+color-mix(in rec2020,#701a7c,#a5d0a5)	145 124 146
+color(display-p3 0.1 0.9999 0.588)	0 255 138
+color-mix(in xyz-d50,#891d37,#7753e2)	128 63 170
+color-mix(in display-p3,#38a69e,#db0977)	152 102 140
+color-mix(in rec2020,#9ad482,#2db9e9)	112 199 184
+color-mix(in prophoto-rgb,#7cdf15,#e50f96)	193 149 109
+color-mix(in xyz-d50,#68851c,#55eec5)	95 195 145
+color-mix(in display-p3,#70fb5d,#f023be)	191 152 149
+color-mix(in xyz,#36f797,#2db47d)	50 217 139
+color-mix(in srgb-linear,color(display-p3 0.7186 0.353 0.1046) 82%,#a07d05)	191 92 0
+color-mix(in rec2020,#48c14b,#059fa1)	50 176 122
+color-mix(in display-p3,#fece94,#5ae198)	180 216 150
+color(srgb-linear 0.31464 0.86091 0.36563)	152 239 163
+color(xyz-d65 0.774 0.68433 0.605)	255 197 195
+color-mix(in xyz-d50,#7d9928,#608a79)	112 146 92
+color(srgb-linear 0.7925 0.7625 0.937)	230 226 248
+color(display-p3 0.52 0.037 0.801)	145 0 212
+color-mix(in xyz-d50,#85462d,#5d46ea)	115 70 174
+color-mix(in rec2020,#a2a5bb,#e961ee)	201 134 213
+color(display-p3 0.05921 0.81 0.878)	0 210 227
+color(rec2020 0.95 0.06709 0.497)	255 0 142
+color-mix(in xyz,color(srgb-linear 0.975 0.934 0.8239) 24%,#237218)	136 160 125
+color(xyz-d50 0.58 0.6639 0.84714)	155 222 255
+color-mix(in xyz,#dc37c9,#72b7cd)	177 138 203
+color(xyz 0.65 0.182 0.6923)	255 0 222
+color(xyz-d65 0.0252 0.75 0.669)	0 255 197
+color-mix(in prophoto-rgb,#7419fa,#b03fe5)	149 46 240
+color(a98-rgb 0.88669 0.79441 0.25387)	235 204 44
+color(display-p3 0.0086 0.303 0.524)	0 79 138
+color-mix(in prophoto-rgb,#478c47,#3f0a71)	76 87 96
+color(srgb-linear 0.85037 0.583 0.6078)	237 201 205
+color(rec2020 0.9278 0.6369 0.11087)	255 161 0
+color-mix(in display-p3,#aae3bb,#1fdbc9)	115 223 194
+color(xyz 0.43213 0.4897 0)	210 187 0
+color(xyz 0.8454 0.9183 0.7)	253 247 203
+color-mix(in prophoto-rgb,#c589a4,#3bba32)	146 164 117
+color-mix(in prophoto-rgb,#052c1a,#9ba0bc)	93 107 117
+color(xyz 0.5697 0.808 0.53)	158 253 175
+color-mix(in rec2020,#37e7a7,#6b71ba)	96 173 178
+color-mix(in prophoto-rgb,#a8d77e,#b7e3d6)	176 221 173
+color-mix(in xyz,#675181,#4961d9)	90 89 180
+color-mix(in xyz,color(xyz 0.9883 0.28712 0.41766) 46%,#4483d8)	255 0 199
+color-mix(in xyz-d50,#d08915,#e395dd)	218 143 163
+color-mix(in rec2020,#2c433b,#ce7f0f)	130 98 46
+color-mix(in rec2020,#200627,#773695)	76 36 95
+color-mix(in display-p3,#a0619d,#ae174a)	168 64 116
+color-mix(in xyz-d65,#e93ca2,#64b5bc)	183 138 176
+color-mix(in xyz,color(a98-rgb 0.74 0.9403 0.37) 18%,#884551)	142 125 81
+color(a98-rgb 0.815 0.24 0.59)	240 59 154
+color-mix(in xyz-d65,#3d0468,#79cf53)	97 152 94
+color-mix(in display-p3,#72a169,#8d1895)	132 96 129
+color(xyz-d65 0.81196 0.11 0.9302)	255 0 255
+color-mix(in display-p3,#31faf9,#828a16)	105 194 144
+color-mix(in srgb-linear,color(prophoto-rgb 0.49 0.2737 0.11) 62%,#0ed150)	150 144 51
+color(prophoto-rgb 0.79574 0.6074 0.51888)	250 160 146
+color-mix(in xyz,color(srgb-linear 0.84242 0.27 0.06062) 13%,#043ec1)	93 78 183
+color(a98-rgb 0.324 0.233 0.358)	89 57 92
+color-mix(in xyz-d50,color(xyz-d65 0.69 0.60624 0.696) 22%,#097bc2)	127 140 198
+color(prophoto-rgb 0.35512 1 0.052)	0 255 0
+color(display-p3 0.24125 0.44512 0.35)	39 115 87
+color(display-p3 0.59 0.15 0.76)	164 21 201
+color-mix(in prophoto-rgb,#6460ee,#72b154)	116 139 171
+color-mix(in prophoto-rgb,#609f3f,#5870d1)	99 137 146
+color-mix(in xyz,#53cb2e,#eecdb1)	183 204 133
+color(srgb-linear 0.57518 0.42329 0.56)	200 174 197
+color(rec2020 0.09583 0.17813 0.8343)	0 60 228
+color(display-p3 0.58399 0.526 0.4773)	152 133 120
+color-mix(in prophoto-rgb,color(display-p3 0.78 0.777 0.71) 44%,#e0abc8)	214 183 191
+color(display-p3 0.12 0.2775 0.591)	8 72 156
+color-mix(in display-p3,color(rec2020 0.61 0.2345 0.7541) 44%,#f8dfb2)	227 148 193
+color(xyz-d65 0.85407 0.419 0.81)	255 0 233
+color-mix(in prophoto-rgb,#7f8272,#b13634)	156 97 85
+color(xyz-d65 0.56649 0.8563 0.5655)	134 255 180
+color(prophoto-rgb 0.3078 0.5702 0.6841)	0 173 192
+color-mix(in xyz,color(xyz 0.09 0.36959 0.48842) 47%,#e7489d)	117 155 167
+color(display-p3 0.059 0.61677 0.4674)	0 160 117
+color(prophoto-rgb 0.98154 0.32 0.9318)	255 0 254
+color(prophoto-rgb 0.36038 0.222 0.9669)	0 58 255
+color(xyz-d65 0.67 0.39 0.03229)	255 82 0
+color-mix(in prophoto-rgb,color(srgb-linear 0.14661 0.937 0.5827) 34%,#450771)	94 114 146
+color(srgb-linear 0.984 0.9 0.784)	253 243 229
+color(xyz 0.57177 0.20534 0.27697)	255 0 145
+color(srgb-linear 0.5344 0.087 0.166)	193 83 113
+color(xyz-d50 0.66881 0.83 0.243)	209 249 123
+color(display-p3 0.28 0.409 0.75)	61 105 198
+color-mix(in xyz,color(xyz 0.8632 0.7555 0.63412) 3%,#96d5c1)	157 213 193
+color(display-p3 0.19 0.73462 0.4584)	0 191 110
+color(xyz-d50 0.8038 0.1474 0.595)	255 0 239
+color(display-p3 0.64 0.33375 0.7153)	175 80 188
+color-mix(in xyz-d50,color(rec2020 0.34 0.66 0.0494) 86%,#abfaab)	39 195 46
+color-mix(in xyz-d50,#8c6a3f,#03adf7)	102 144 186
+color-mix(in display-p3,#9d239d,#45311e)	114 44 95
+color-mix(in xyz-d50,color(rec2020 0.296 0.69014 0.9713) 91%,#9560a6)	0 185 249
+color-mix(in prophoto-rgb,color(xyz-d50 0.311 0.141 0.57887) 51%,#4c39d4)	137 32 222
+color-mix(in xyz,#986bf7,#d9592b)	188 99 184
+color-mix(in a98-rgb,#228688,#a53ec4)	118 99 167
+color(srgb-linear 0.58674 0.01171 0.375)	201 28 165
+color-mix(in srgb-linear,color(a98-rgb 0.22 0.9246 0.811) 38%,#c562b7)	134 169 192
+color-mix(in srgb-linear,#727ac3,#67d4bf)	109 175 193
+color(rec2020 0.6724 0.07087 0.56)	221 0 160
+color-mix(in xyz,#4d645d,#6c7ffd)	94 114 195
+color-mix(in srgb-linear,color(prophoto-rgb 0.17105 0.72 0.8) 38%,#25cf1e)	0 210 142
+color-mix(in xyz-d50,color(xyz 0.86 0.54 0.82902) 63%,#b852d9)	255 113 227
+color(xyz-d65 0.8238 0.56 0.41)	255 142 163
+color(rec2020 0.36 0.76193 0.2041)	0 209 10
+color(display-p3 0.5472 0.5 0.28)	142 127 62
+color(xyz-d50 0.47 0.299 0.808)	202 105 255
+color-mix(in xyz-d50,color(rec2020 0.3387 0.88 0.316) 6%,#52517c)	72 101 121
+color-mix(in srgb-linear,color(a98-rgb 0.89 0.76 0.918) 33%,#adee2a)	198 225 147
+color(xyz-d65 0.64 0.1356 0.414)	255 0 178
+color(display-p3 0.15 0.82 0.51938)	0 213 125
+color-mix(in prophoto-rgb,#b82436,#445f92)	140 73 104
+color(xyz 0.75 0.6101 0.18)	255 174 92
+color(rec2020 0.6715 0.78 0.5531)	164 208 145
+color-mix(in a98-rgb,#c1f10a,#10335f)	109 149 69
+color(xyz 0.84 0.0005 0.7005)	255 0 229
+color(xyz 0.85 0.13554 0.676)	255 0 223
+color(xyz-d65 0.3489 0.331 1)	98 154 255
+color-mix(in prophoto-rgb,#23d08d,#0b479d)	42 145 151
+color-mix(in xyz,#a416ad,#b4bd1a)	172 139 128
+color-mix(in xyz-d50,#fffdc3,#fd262d)	254 188 146
+color(xyz-d65 0.4475 0.04 0.45)	255 0 186
+color-mix(in display-p3,#c9024c,#5309cf)	142 8 143
+color(xyz 0.64361 0.939 0.2225)	193 255 80
+color-mix(in rec2020,#5653f7,#f22c21)	175 71 149
+color-mix(in xyz-d50,#901a36,#86947a)	139 109 96
+color-mix(in rec2020,#4927ef,#11337e)	49 46 183
+color(xyz 0.05779 0.81 0.15931)	0 255 19
+color-mix(in xyz-d65,#fb3ed5,#fc6288)	252 82 180
+color(display-p3 0.2403 0.42855 0.957)	42 111 253
+color(xyz-d50 0.007 0.27 0.5264)	0 192 215
+color-mix(in rec2020,#d0a6f2,#a239c9)	187 114 222
+color-mix(in prophoto-rgb,color(a98-rgb 0.8719 0.91 0.6645) 16%,#3a2032)	90 73 72
+color(xyz 0.63 0.66785 0.3233)	238 212 135
+color-mix(in srgb-linear,#837ea0,#70a80a)	122 149 117
+color(display-p3 0.245 0.5623 0.509)	0 146 130
+color(display-p3 0.8387 0.032 0.03)	234 0 0
+color(a98-rgb 0.33 0.9252 0.5504)	0 237 135
+color(rec2020 0.0505 0.328 0.6888)	0 102 191
+color-mix(in rec2020,#de33f6,#25d45a)	168 144 176
+color(rec2020 0.32975 0.592 0.74875)	0 167 202
+color(xyz 0.4333 0.331 0.51129)	209 130 187
+color-mix(in display-p3,#cf7536,#1f6297)	126 108 107
+color(prophoto-rgb 0.715 0.93 0.1178)	182 250 0
+color(a98-rgb 0.82 0.95083 0.806)	195 243 205
+color-mix(in xyz-d50,color(a98-rgb 0.5734 0.4061 0.253) 79%,#856eba)	156 105 104
+color-mix(in xyz-d65,#7115c3,#e1125a)	180 20 154
+color-mix(in xyz-d65,#7462c3,#11e8be)	85 181 193
+color(prophoto-rgb 0.24 0.74 0.54)	0 218 147
+color(xyz-d65 0.32 0.78 0.599)	0 255 186
+color-mix(in srgb-linear,#993034,#d584fd)	186 101 189
+color(xyz-d65 0.092 0.91 0.693)	0 255 196
+color(xyz-d65 0.0076 0.8071 0.65)	0 255 191
+color(prophoto-rgb 0.068 0.174 0.736)	0 63 213
+color-mix(in xyz,#3e2a05,#eb8cc9)	177 106 147
+color-mix(in xyz-d65,color(xyz-d50 0.209 0.975 0.74) 65%,#517f57)	0 255 199
+color-mix(in display-p3,#619e65,#013f13)	53 111 60
+color(display-p3 0.14 0.316 0.2925)	10 82 75
+color-mix(in srgb-linear,color(srgb-linear 0.982 0.93 0.322) 39%,#e91be4)	241 164 203
+color-mix(in xyz-d50,#9ec1eb,#ad41bf)	166 147 214
+color(rec2020 0.2269 0.47773 0.76)	0 139 207
+color(display-p3 0.7638 0.90115 0.29556)	186 231 16
+color-mix(in a98-rgb,#87dbc5,#798815)	129 178 116
+color(prophoto-rgb 0.35506 0.7501 0.49)	0 218 132
+color-mix(in prophoto-rgb,#bdba10,#fcfdb1)	222 220 116
+color(xyz-d50 0.46565 0.835 0.00228)	92 255 0
+color-mix(in a98-rgb,#69dcea,#b26327)	153 160 140
+color-mix(in prophoto-rgb,#62c252,#4ce1ac)	90 210 131
+color(a98-rgb 0.8323 0.2371 0.838)	245 58 219
+color-mix(in prophoto-rgb,#799021,#38a4fb)	107 154 162
+color(xyz 0.802 0.755 0.5462)	255 212 182
+color(srgb-linear 0.987 0.17647 0.85459)	254 117 238
+color(srgb-linear 0.23103 0.64477 0.16768)	132 210 114
+color-mix(in srgb-linear,#082466,#9ce75d)	114 171 98
+color-mix(in a98-rgb,#debe22,#38ad5c)	152 182 66
+color-mix(in a98-rgb,#e70618,#1c5689)	146 47 82
+color-mix(in prophoto-rgb,#2eab0c,#8e1971)	116 113 82
+color-mix(in xyz-d50,#8e8270,#c90527)	175 94 85
+color-mix(in rec2020,color(srgb-linear 0.804 0.473 0.92261) 63%,#51bf44)	186 187 186
+color-mix(in a98-rgb,color(xyz-d50 0.066 0.32 0.48) 5%,#5afd5e)	37 250 100
+color-mix(in xyz-d65,#9cb9a8,#951031)	153 136 127
+color-mix(in xyz,#f07a1f,#ebdb89)	238 179 102
+color-mix(in rec2020,#c7e6f2,#f837bb)	232 153 215
+color-mix(in srgb-linear,#3bd34a,#3f02f7)	61 155 187
+color(a98-rgb 0.43 0.811 0.1237)	0 208 0
+color-mix(in prophoto-rgb,#fa71ab,#67995b)	187 136 134
+color(rec2020 0.1271 0.7 0.44)	0 196 118
+color-mix(in a98-rgb,#8f84a9,#1bc73b)	107 166 118
+color(xyz-d65 0.89 0.75794 0.5557)	255 201 185
+color(display-p3 0.86923 0.86 0.4576)	222 219 99
+color(xyz-d65 0.07632 0.3319 0.1849)	0 197 102
+color(xyz-d50 0.922 0.634 0.25)	255 154 142
+color-mix(in xyz-d65,#cf90f5,#f5af87)	227 160 200
+color-mix(in srgb-linear,#689d0a,#0db66e)	75 170 80
+color-mix(in srgb-linear,color(rec2020 0.19 0.555 0.9824) 77%,#9fc920)	0 169 232
+color(xyz 0.46 0.72 0.302)	133 246 123
+color-mix(in xyz,#fd2df3,#fba76a)	252 125 191
+color(xyz-d50 0.14424 0.968 0.2341)	0 255 96
+color-mix(in xyz,#853928,#0adbf6)	97 165 183
+color-mix(in prophoto-rgb,#62bfc9,#f21386)	191 131 169
+color(srgb-linear 0.0037 0.35268 0.44)	12 160 177
+color-mix(in a98-rgb,#aee05f,#493a62)	125 143 98
+color(prophoto-rgb 0.315 0.20251 0.2206)	122 57 73
+color(rec2020 0.28978 0.308 0.368)	84 94 109
+color-mix(in xyz-d65,#c5d00d,#584528)	155 159 29
+color-mix(in xyz-d50,#63f2ef,#b782e5)	149 197 234
+color(xyz 0.902 0.54221 0.5714)	255 114 195
+color(display-p3 0.63 0.78 0.68692)	150 200 173
+color-mix(in xyz-d50,#4622c1,#609a19)	84 114 142
+color-mix(in a98-rgb,#c3dec8,#49629e)	135 161 179
+color-mix(in prophoto-rgb,#4027e2,#81febc)	115 162 211
+color(xyz-d65 0.0735 0.4471 0.05)	0 227 0
+color(a98-rgb 0.0723 0.65913 0.01304)	0 170 0
+color(xyz 0.93 0.84 0.12665)	255 215 32
+color(srgb-linear 0.35 0.893 0.11239)	160 243 94
+color-mix(in display-p3,#db211d,#89030f)	178 18 22
+color(rec2020 0.63 0.17 0.21526)	209 0 68
+color-mix(in xyz-d65,#2aa149,#5e7071)	73 139 96
+color-mix(in xyz,#0244e2,#68c68a)	75 151 189
+color-mix(in xyz-d65,#bca592,#2c62b7)	140 137 166
+color(xyz 0.227 0.204 0.50467)	115 119 188
+color(display-p3 0.92 0.0538 0.91435)	255 0 241
+color-mix(in a98-rgb,#47c806,#dcfd53)	154 227 52
+color-mix(in xyz-d65,color(display-p3 0.168 0.71212 0.079) 66%,#12b7da)	0 184 129
+color(xyz-d50 0.697 0.8571 0.631)	186 253 223
+color(display-p3 0.282 0.823 0.28071)	0 213 37
+color(xyz-d50 0.9436 0.41887 0.4614)	255 0 206
+color-mix(in rec2020,#03098c,#7af4c6)	76 136 172
+color(display-p3 0.96 0.41 0.49164)	255 92 123
+color(a98-rgb 0.9314 0.63 0.724)	255 162 187
+color(display-p3 0.7673 0.2142 0.414)	213 34 106
+color(display-p3 0.37 0.8782 0.904)	0 227 233
+color-mix(in display-p3,color(prophoto-rgb 0.63 0.73427 0.89522) 13%,#cf5260)	199 99 115
+color(xyz 0.98 0.853 0.767)	255 215 217
+color-mix(in xyz,color(a98-rgb 0.107 0.991 0.24854) 2%,#8c60ad)	137 102 171
+color-mix(in a98-rgb,#1d7d46,#29deac)	36 174 122
+color-mix(in display-p3,#40bf10,#2ecd6c)	56 198 71
+color-mix(in srgb-linear,#39bcbd,#5b223d)	76 139 144
+color-mix(in a98-rgb,color(a98-rgb 0.11 0.51 0.24525) 78%,#e7220e)	21 110 46
+color-mix(in display-p3,color(display-p3 0.6258 0.61 0.454) 45%,#2ee108)	113 194 72
+color-mix(in display-p3,#167b6b,#ff76fd)	153 122 181
+color-mix(in rec2020,#74bc99,#56781a)	102 154 95
+color-mix(in rec2020,color(display-p3 0.47394 0.13 0.2693) 27%,#e3f669)	206 191 98
+color(xyz-d50 0.44417 0.9097 0.007)	0 255 0
+color-mix(in xyz-d65,color(rec2020 0.55 0.178 0.99035) 48%,#ce689e)	191 77 218
+color-mix(in xyz-d50,color(srgb-linear 0.07331 0.76535 0.79155) 22%,#196ffd)	43 147 248
+color(a98-rgb 0.21404 0.832 0.64349)	0 213 163
+color(xyz 0.6116 0.65043 0.94502)	189 213 243
+color(prophoto-rgb 0.163 0.011 0.461)	4 0 146
+color-mix(in rec2020,#e117d9,#f45779)	235 61 170
+color-mix(in xyz,#1d4d28,#50e11f)	61 172 36
+color(a98-rgb 0.232 0.6 0.495)	0 154 126
+color-mix(in display-p3,color(xyz-d50 0.43 0.283 0.23) 12%,#b7d29b)	190 197 154
+color(prophoto-rgb 0.581 0.4686 0.76)	168 131 213
+color(rec2020 0.3201 0.9936 0.24691)	0 255 0
+color(srgb-linear 0.68641 0.36079 0.80401)	216 162 232
+color-mix(in xyz-d50,color(xyz-d50 0.18 0.493 0.17) 88%,#cfc86c)	0 225 105
+color(srgb-linear 0.36 0.65 0.84)	162 211 236
+color-mix(in rec2020,#38426a,#335046)	54 73 88
+color-mix(in xyz,#e245ff,#e4bac6)	227 143 229
+color-mix(in xyz-d50,#b2662d,#599c2f)	142 133 46
+color-mix(in srgb-linear,#a984f3,#32b236)	128 157 182
+color-mix(in prophoto-rgb,#bbfad3,#762f17)	160 161 129
+color(xyz-d50 0.348 0.774 0.96531)	0 255 255
+color(display-p3 0.60681 0.1 0.3957)	169 0 103
+color(srgb-linear 0.29 0.74 0.3303)	147 223 156
+color(display-p3 0.36 0 0.196)	101 0 51
+color-mix(in display-p3,#5123a4,#94098e)	115 26 153
+color(prophoto-rgb 0.0237 0.95743 0.4496)	0 255 102
+color-mix(in xyz,#28f0d7,#b2b10e)	133 212 158
+color-mix(in xyz,#ceab82,#db68e7)	213 143 189
+color(prophoto-rgb 0.6152 0.699 0.7538)	145 196 206
+color-mix(in xyz-d50,#df12b4,#97374a)	191 41 140
+color(a98-rgb 0.235 0.28 0.4429)	51 70 115
+color(xyz-d50 0.4614 0.1946 0.7106)	229 0 254
+color-mix(in xyz,color(xyz-d50 0.1502 0.17 0.2178) 0%,#1afc31)	26 252 49
+color(a98-rgb 0.4542 0.1603 0.6005)	134 36 157
+color-mix(in srgb-linear,color(xyz 0.9 0.9212 0.738) 79%,#c0ae6d)	255 230 194
+color-mix(in xyz-d65,#f561c0,#d6a4e5)	230 136 212
+color-mix(in xyz,#d1fa42,#4c3958)	161 187 78
+color-mix(in xyz,#45dbdd,#9d27c3)	123 163 209
+color-mix(in xyz-d50,#debe9c,#53820a)	171 164 114
+color-mix(in prophoto-rgb,#2e36af,#5618eb)	68 43 206
+color-mix(in xyz-d50,color(srgb-linear 0.03436 0.00536 0.48345) 13%,#17d151)	28 197 103
+color(xyz-d50 0.02469 0.168 0.952)	0 155 255
+color(display-p3 0.2836 0.283 0.24137)	72 72 60
+color(prophoto-rgb 0.1847 0.06 0.96)	0 0 255
+color-mix(in a98-rgb,#c80d58,#8c6df2)	174 62 167
+color-mix(in xyz-d50,#c6959c,#f1269b)	221 111 156
+color(display-p3 0.83263 0.87 0.87969)	210 222 225
+color(a98-rgb 0.4332 0.879 0.3968)	0 225 91
+color-mix(in xyz,color(a98-rgb 0.37929 1 0.12028) 27%,#d57c5d)	174 173 75
+color(xyz-d50 0.084 0.77 0.17)	0 255 74
+color-mix(in rec2020,color(xyz 0.25 0.4556 0.33002) 26%,#2520c4)	47 83 184
+color-mix(in prophoto-rgb,#eb62b2,#a39368)	202 125 144
+color-mix(in rec2020,#742f0f,#d9fc28)	171 154 32
+color(a98-rgb 0.62 0.4149 0.696)	175 106 181
+color-mix(in xyz-d50,#8f983c,#cb099d)	176 111 121
+color(srgb-linear 0.00146 0.44717 0.86)	5 178 239
+color(display-p3 0.886 0.7 0.48)	235 176 113
+color-mix(in xyz-d50,#6fa0d9,#4558cc)	93 130 211
+color-mix(in rec2020,#ad9eb8,#0e8cf7)	118 149 216
+color(a98-rgb 0.02 0.512 0.92)	0 132 238
+color(srgb-linear 0.6 0.705 0.49963)	203 219 187
+color-mix(in xyz,#37cf83,#813afa)	101 156 202
+color-mix(in xyz,#71222a,#fef797)	200 183 113
+color(xyz-d65 0.403 0.49 0.86033)	99 198 235
+color(xyz 0.925 0.84 0.57352)	255 218 185
+color(xyz 0.61 0.99529 0.88)	22 255 226
+color-mix(in prophoto-rgb,#52ad5f,#62ef6b)	90 207 101
+color-mix(in rec2020,color(a98-rgb 0.68 0.123 0.89) 95%,#923fd5)	200 29 231
+color-mix(in xyz-d50,#4f3c1a,#068f96)	56 111 111
+color(xyz-d50 0.41 0.1795 0.601)	218 0 235
+color(prophoto-rgb 0.307 0.18 0.332)	114 47 109
+color(display-p3 0.99533 0.32407 0.9645)	255 62 253
+color(xyz-d50 0.2439 0.9305 0.682)	0 255 226
+color-mix(in display-p3,#6f4dcc,#9aaa7e)	133 124 167
+color-mix(in rec2020,#39a44e,#d43100)	157 115 47
+color(a98-rgb 0.01715 0.2856 0.7417)	0 71 194
+color(xyz-d50 0.893 0.51653 0.9907)	255 108 255
+color(xyz 0.631 0.307 0.5361)	255 0 194
+color-mix(in srgb-linear,color(xyz 0.82454 0.92 0.9334) 61%,#43d2eb)	188 236 236
+color-mix(in xyz-d50,#088ea1,#22bbee)	24 166 204
+color(srgb-linear 0.2671 0.871 0.80668)	141 240 232
+color(prophoto-rgb 0.8559 0.31 0.2283)	255 0 67
+color-mix(in rec2020,#3e0b6b,#c9fcb1)	137 140 145
+color-mix(in prophoto-rgb,#3af01c,#5f273b)	98 153 56
+color-mix(in prophoto-rgb,color(xyz 0.51001 0.598 0.8241) 7%,#572db4)	94 61 184
+color-mix(in xyz,#b7549f,#7bb680)	157 144 145
+color-mix(in xyz,color(srgb-linear 0.93843 0.26 0.86057) 42%,#6201be)	182 93 212
+color-mix(in xyz,color(prophoto-rgb 0.979 0.446 0.148) 8%,#c7842b)	213 129 40
+color-mix(in rec2020,#bc806a,#a65977)	177 109 113
+color(prophoto-rgb 0.6292 0.34 0.9215)	190 77 252
+color-mix(in srgb-linear,color(rec2020 0.827 0.135 0.446) 28%,#9f4348)	197 45 93
+color-mix(in xyz-d65,#97124c,#6d0bc0)	132 15 149
+color-mix(in prophoto-rgb,color(rec2020 0.5125 0.2224 0.86862) 15%,#b4cbb9)	180 185 194
+color(srgb-linear 0.174 0.09 0.1102)	116 85 93
+color-mix(in display-p3,color(xyz-d65 0.88 0.11 0.6927) 87%,#f0a5b7)	255 0 219
+color-mix(in srgb-linear,#58089e,#f9765a)	191 85 130
+color-mix(in a98-rgb,color(display-p3 0.04 0.8428 0.9961) 87%,#6bd789)	0 218 244
+color(xyz-d50 0.86 0.54692 0.68379)	255 132 243
+color(xyz-d50 0.2 0.93 0.67043)	0 255 224
+color(prophoto-rgb 0.338 0.79347 0.3369)	0 228 70
+color-mix(in xyz-d65,color(rec2020 0.80447 0.879 0.262) 28%,#e146cf)	220 141 179
+color(xyz-d50 0.93 0.28 0.83232)	255 0 255
+color(prophoto-rgb 0.74 0.3107 0.5738)	253 34 170
+color(xyz-d50 0.77 0.92 0.4849)	216 255 192
+color-mix(in display-p3,#03b007,#4969d4)	55 141 128
+color(xyz-d50 0.0392 0.049 0.462)	0 75 209
+color(a98-rgb 0.4051 0.0083 0.13214)	121 0 29
+color-mix(in xyz,color(prophoto-rgb 0.9939 0.607 0.62) 23%,#65ce4f)	182 194 110
+color-mix(in xyz,#b2343b,#c557d3)	188 72 159
+color-mix(in a98-rgb,color(xyz-d65 0.84 0.54 0.70697) 0%,#04a676)	4 166 118
+color-mix(in srgb-linear,#693d5b,#e1cd84)	178 155 114
+color-mix(in xyz-d50,#6f3c3a,#64ab96)	106 131 116
+color-mix(in xyz-d50,#3ea15b,#1fbc88)	49 175 116
+color(prophoto-rgb 0.948 0.771 0.381)	255 198 89
+color-mix(in rec2020,#06c1c8,#abae0d)	122 184 124
+color-mix(in rec2020,#aa6058,#f48ccd)	207 118 148
+color-mix(in srgb-linear,#23e793,#19be93)	30 212 147
+color-mix(in xyz,#7e8c68,#926253)	136 121 94
+color-mix(in rec2020,#8ee7c9,#b9c62c)	167 215 132
+color(xyz-d50 0.92 0.2503 0.94)	255 0 255
+color-mix(in prophoto-rgb,color(srgb-linear 0.266 0.819 0.08337) 48%,#bd1250)	179 147 85
+color-mix(in srgb-linear,#ce9a41,#94f7c1)	180 207 147
+color(rec2020 0.72391 0.011 0.66)	236 0 184
+color-mix(in xyz,color(xyz 0.469 0.5625 0.4886) 25%,#4c2083)	110 113 144
+color(xyz-d65 0.39317 0.27382 0.177)	227 105 109
+color-mix(in srgb-linear,#e10833,#af47e5)	202 51 171
+color-mix(in xyz-d65,#d3b8a7,#5afbdc)	165 221 196
+color(a98-rgb 0.7243 0.5 0.45742)	204 128 117
+color(srgb-linear 0.87 0.699 0.26)	240 218 139
+color(xyz-d65 0.21 0.9505 0.83341)	0 255 218
+color(xyz 0.4211 0.48 0.054)	203 187 0
+color-mix(in xyz,#801160,#ca43ec)	170 49 184
+color-mix(in rec2020,#cca0dd,#e138e3)	217 114 224
+color-mix(in xyz,#9bb87a,#238353)	115 160 105
+color-mix(in rec2020,#110e4b,#489e21)	51 91 63
+color-mix(in xyz-d50,#59586f,#41985e)	78 125 103
+color(xyz-d50 0.48985 0.106 0.8674)	248 0 255
+color(srgb-linear 0.7507 0.6018 0.3)	225 204 149
+color-mix(in xyz-d50,color(xyz-d50 0.8589 0.674 0.54) 57%,#08c551)	226 189 173
+color(xyz 0.9528 0.49361 0.87)	255 55 240
+color(xyz 0.72246 0.87226 0.8)	204 252 219
+color-mix(in xyz,color(display-p3 0.85 0.28445 0.9527) 36%,#e6b422)	232 150 161
+color-mix(in xyz,color(rec2020 0.72577 0.24 0.152) 48%,#5e232f)	180 35 46
+color-mix(in srgb-linear,color(xyz-d50 0.77778 0.18 0.88) 48%,#8d2b35)	251 0 206
+color-mix(in xyz,#4c3402,#e82bb5)	177 48 132
+color(rec2020 0.189 0.066 0.00918)	78 26 0
+color-mix(in prophoto-rgb,#5090fa,#7452f4)	102 115 247
+color(srgb-linear 0.79341 0.6 0.47)	230 203 182
+color-mix(in xyz,color(rec2020 0.55877 0.1404 0.77) 97%,#4395d4)	180 9 212
+color-mix(in a98-rgb,#5af691,#26ec94)	69 241 147
+color-mix(in xyz-d50,#da81e6,#9ad51e)	190 178 170
+color(xyz 0.0875 0.5 0.91)	0 242 239
+color(xyz-d65 0.3 0.88 0.684)	0 255 197
+color(display-p3 0.75262 0.8892 0.45833)	183 228 99
+color(xyz 0.94554 0.5391 0.4293)	255 94 169
+color(xyz-d65 0.66 0.353 0.7541)	255 66 226
+color(xyz-d50 0.595 0.87 0.1676)	165 255 79
+color-mix(in a98-rgb,color(prophoto-rgb 0.43 0.11 0.73158) 80%,#5555fb)	129 0 220
+color-mix(in prophoto-rgb,color(xyz-d65 0.185 0.424 0.2398) 74%,#8c62bf)	0 182 140
+color-mix(in xyz-d65,#282199,#642cbe)	77 39 173
+color(rec2020 0.7695 0.66 0.561)	218 174 150
+color(a98-rgb 0.7884 0.697 0.584)	211 179 149
+color-mix(in prophoto-rgb,#6ea475,#7a367c)	121 115 122
+color(srgb-linear 0.28 0.9601 0.175)	144 250 116
+color(rec2020 0.34226 0.8752 0.8831)	0 237 230
+color-mix(in xyz,color(xyz-d50 0.27192 0.22506 0.4) 71%,#a7595f)	153 110 171
+color-mix(in rec2020,#241b18,#9e20e2)	100 34 130
+color(display-p3 0.3479 0.90632 0.5453)	0 235 129
+color(display-p3 0.815 0.709 0.4774)	213 180 113
+color-mix(in srgb-linear,color(prophoto-rgb 0.3227 0.17 0.177) 73%,#a09e86)	139 92 88
+color(rec2020 0.25 0.15429 0.661)	78 48 185
+color-mix(in xyz-d50,#555a4b,#5b8318)	88 113 56
+color(xyz-d50 0.6536 0 0.29462)	255 0 181
+color(xyz-d65 0.69798 0.91 0.431)	211 255 151
+color-mix(in srgb-linear,color(a98-rgb 0.8 0.7 0.891) 41%,#f8fa14)	235 225 155
+color(prophoto-rgb 0.35 0.179 0.946)	0 37 255
+color-mix(in xyz-d50,#a475f8,#322761)	124 89 192
+color(prophoto-rgb 0.16549 0.69525 0.81)	0 208 220
+color(a98-rgb 0.79 0.11 0.055)	235 22 5
+color-mix(in srgb-linear,#783336,#f201bf)	194 35 144
+color(rec2020 0.03 0.003 0.804)	0 0 221
+color(rec2020 0.3985 0.636 0.79098)	0 177 212
+color-mix(in display-p3,color(xyz-d65 0.3067 0.197 0.5641) 24%,#ee555c)	222 86 119
+color-mix(in display-p3,#f85a91,#fc00a3)	250 57 154
+color(xyz 0.55 0.294 0.98628)	236 69 255
+color-mix(in rec2020,#9eff77,#4cb733)	119 219 86
+color-mix(in display-p3,#fd712f,#43420c)	161 90 30
+color(xyz-d65 0.48733 0.38 0.47)	226 139 178
+color-mix(in display-p3,#031428,#62203d)	52 27 51
+color-mix(in prophoto-rgb,#7bdf23,#1bf9ca)	97 236 137
+color-mix(in prophoto-rgb,#fe9c99,#7cd3ba)	201 186 170
+color-mix(in srgb-linear,#436590,#3ff931)	65 194 110
+color(xyz-d65 0.718 0.27269 0.33)	255 0 156
+color(xyz 0.5 0.74759 0.49)	131 248 168
+color-mix(in xyz,#8acb92,#be67ca)	167 163 177
+color(display-p3 0.45978 0.8592 0.35)	69 222 64
+color(xyz 0.928 0.204 0.32316)	255 0 160
+color-mix(in a98-rgb,color(a98-rgb 0.438 0.61896 0.423) 97%,#45864d)	84 159 104
+color(prophoto-rgb 0.1831 0.3 0.999)	0 100 255
+color(a98-rgb 0.07788 0.57 0.762)	0 147 197
+color-mix(in xyz-d50,#c677ef,#0eb509)	145 154 176
+color(xyz 0.07 0.31 0.95897)	0 196 250
+color(rec2020 0.1699 0.8723 0.01)	0 238 0
+color(xyz 0.45549 0.51 0.6029)	168 194 197
+color(display-p3 0.225 0.202 0.493)	59 51 130
+color(xyz-d50 0.59412 0.38 0.838)	236 116 255
+color-mix(in srgb-linear,#4fd02b,#631a00)	90 153 29
+color(rec2020 0.1626 0.79619 0.89)	0 219 234
+color(xyz-d65 0.99 0.5722 0.123)	255 97 74
+color(xyz-d50 0.47219 0.0547 0.5086)	255 0 223
+color-mix(in xyz-d50,#76cd72,#1d515d)	88 159 104
+color(srgb-linear 0.22236 0.42 0.05323)	130 173 65
+color-mix(in xyz-d50,#c13d62,#d1b98b)	201 141 121
+color(prophoto-rgb 0.30822 0.8219 0.36)	0 236 78
+color(rec2020 0.52 0.48 0.78911)	144 133 213
+color(a98-rgb 0 0.54 0.4)	0 139 100
+color-mix(in prophoto-rgb,color(srgb-linear 0.167 0.92 0.327) 53%,#750de2)	133 161 194
+color-mix(in xyz-d65,color(xyz 0.713 0.38453 0.21) 60%,#b71139)	255 44 100
+color(xyz-d65 0.6626 0.931 0.297)	198 255 112
+color-mix(in xyz-d50,color(prophoto-rgb 0.36 0.7038 0.1175) 85%,#d89ca9)	59 200 26
+color-mix(in a98-rgb,color(rec2020 0.884 0.7 0.15603) 22%,#abf62c)	193 232 3
+color(srgb-linear 0.031 0.51 0.82)	49 189 234
+color-mix(in prophoto-rgb,#362657,#36f609)	72 155 74
+color(prophoto-rgb 0.731 0.63851 0.525)	223 173 147
+color-mix(in display-p3,#6fd78b,#b0c604)	146 207 88
+color-mix(in xyz-d65,color(xyz-d65 0.5093 0.7329 0.47162) 77%,#b45b2e)	155 220 148
+color(display-p3 0.198 0.4219 0.9467)	19 109 250
+color-mix(in prophoto-rgb,#ac9a99,#06f7e8)	132 203 194
+color(prophoto-rgb 0.59951 0.63964 0.96519)	123 180 255
+color-mix(in rec2020,#62499c,#39a858)	88 122 125
+color-mix(in xyz-d50,color(prophoto-rgb 0.48 0.71506 0.48) 62%,#893cbd)	102 169 156
+color(prophoto-rgb 0.29925 0.9457 0.19692)	0 255 0
+color(prophoto-rgb 0.29 0.69 0.692)	0 204 191
+color(prophoto-rgb 0.52 0.094 0.49)	193 0 153
+color-mix(in xyz-d50,#a7e964,#12188b)	122 172 121
+color(srgb-linear 0.0839 0.2331 0.88)	82 133 241
+color(display-p3 0.6166 0.2899 0.2693)	169 68 65
+color(srgb-linear 0.7401 0.657 0.66)	223 212 212
+color(srgb-linear 0.33 0.4417 0.0745)	155 177 77
+color-mix(in rec2020,color(xyz-d65 0.83 0.3546 0.98421) 30%,#567956)	171 90 141
+color-mix(in xyz-d65,#0d455f,#f1df39)	177 169 79
+color-mix(in xyz,color(srgb-linear 0.8291 0.5853 0.8769) 28%,#9252f1)	177 130 241
+color(rec2020 0.29 0.985 0.93918)	0 255 242
+color-mix(in xyz,#957925,#65f330)	128 195 43
+color-mix(in a98-rgb,#e929d2,#8697da)	191 97 214
+color-mix(in display-p3,color(srgb-linear 0.267 0.052 0.94505) 35%,#3aecc5)	107 177 217
+color-mix(in rec2020,#b16216,#61e355)	152 165 56
+color(xyz 0.17045 0.611 0.15774)	0 254 64
+color(xyz-d50 0.4282 0.80588 0.2481)	0 255 122
+color-mix(in rec2020,#05e0a6,#a8c807)	121 212 106
+color(xyz-d65 0.5242 0.19 0.487)	255 0 188
+color-mix(in xyz-d50,#412a1e,#9c3b98)	121 51 112
+color(rec2020 0.7896 0.54 0.58477)	235 139 159
+color-mix(in prophoto-rgb,color(xyz-d50 0.80713 0.87402 0.87863) 12%,#2253d9)	75 106 223
+color(xyz 0.92068 0.05687 0.17765)	255 0 131
+color-mix(in srgb-linear,color(xyz-d50 0.19 0.02111 0.469) 38%,#7c61c8)	137 44 205
+color-mix(in xyz,#445e75,#3793e8)	62 124 186
+color-mix(in xyz-d65,#8775f3,#14f4b2)	99 194 214
+color(xyz 0.93 0.999 0.4729)	255 254 159
+color(display-p3 0.16931 0.3271 0.1119)	26 85 17
+color-mix(in display-p3,color(xyz-d50 0.83 0.4925 0.6912) 4%,#4e369f)	87 56 163
+color-mix(in display-p3,#50ff97,#131b80)	53 141 143
+color-mix(in srgb-linear,#4a672f,#c3786c)	150 112 84
+color-mix(in rec2020,#9b7a4c,#afcbac)	166 163 125
+color(a98-rgb 0.2 0.95 0.058)	0 243 0
+color(prophoto-rgb 0.6815 0.1182 0.2025)	254 0 68
+color(xyz 0.6 0.19143 0.5675)	255 0 203
+color(xyz-d50 0.32 0.79 0.8132)	0 255 253
+color-mix(in display-p3,#65cb66,#7ef524)	114 224 76
+color(xyz 0.48 0.03691 0.707)	255 0 227
+color(display-p3 0.7148 0.6189 0.4086)	187 157 96
+color-mix(in display-p3,#f14182,#654fc7)	172 74 165
+color-mix(in xyz,color(srgb-linear 0.0823 0.429 0.0134) 75%,#d69ab0)	132 170 97
+color-mix(in xyz-d65,#b2cd2c,#97c9aa)	165 203 127
+color-mix(in xyz-d65,color(prophoto-rgb 0.937 0.2 0.75) 35%,#34f297)	200 192 177
+color-mix(in xyz-d50,#5844b5,#762771)	104 56 152
+color(display-p3 0.118 0.871 0.34)	0 226 61
+color-mix(in xyz-d65,#bb3902,#65c73f)	152 150 44
+color-mix(in xyz-d65,#b6ef9b,#19e1de)	134 232 192
+color-mix(in xyz-d65,#6ee970,#646c41)	105 185 92
+color-mix(in display-p3,#11d209,#b1df10)	117 217 14
+color(xyz-d50 0.06986 0.5591 0.73014)	0 255 244
+color-mix(in xyz,#86a764,#50d9f2)	111 194 189
+color(display-p3 0.208 0.2078 0.96)	53 53 255
+color(rec2020 0.183 0.53125 0.59)	0 153 163
+color-mix(in xyz-d50,color(a98-rgb 0.745 0.33663 0.93) 97%,#ef5afa)	218 85 242
+color-mix(in xyz-d50,color(prophoto-rgb 0.53825 0.32678 0.05468) 54%,#523dd4)	159 75 147
+color-mix(in rec2020,#14bada,#e053b1)	161 140 198
+color(display-p3 0.10836 0.34927 0.14223)	0 91 28
+color(xyz 0.321 0.266 0.56)	160 127 197
+color-mix(in xyz,#7bfbd7,#f09ff0)	193 212 228
+color-mix(in display-p3,#dd3da1,#eb74b2)	228 89 170
+color-mix(in srgb-linear,color(display-p3 0.1906 0.91 0.1472) 28%,#5a3353)	51 139 63
+color-mix(in xyz-d50,color(xyz-d50 0.81 0.49743 0.7755) 78%,#db407a)	255 110 237
+color(prophoto-rgb 0.604 0.00179 0.28428)	230 0 96
+color-mix(in a98-rgb,#3f0031,#e2da2e)	151 109 54
+color(xyz-d50 0.3807 0.857 0.401)	0 255 169
+color(xyz-d50 0.35 0.63 0.4648)	0 241 193
+color(xyz-d50 0.37878 0.736 0.24547)	0 255 125
+color(display-p3 0.23 0.9233 0.37)	0 240 68
+color(srgb-linear 0.68454 0.9754 0.39)	216 252 168
+color(prophoto-rgb 0.96307 0.47 0.5108)	255 90 149
+color-mix(in xyz,#eb40f3,#fc9dd5)	244 122 229
+color-mix(in rec2020,#d33514,#00b375)	153 125 74
+color-mix(in xyz-d65,color(xyz 0.333 0.3568 0.25586) 39%,#5a40eb)	129 115 202
+color-mix(in xyz-d65,#bd05a1,#feb792)	225 134 154
+color-mix(in srgb-linear,#d88c2f,#bd2045)	203 104 59
+color(prophoto-rgb 0.31 0.86248 0.589)	0 245 155
+color-mix(in xyz,color(a98-rgb 0.35 0.04 0.81) 80%,#eba028)	144 75 192
+color-mix(in prophoto-rgb,color(a98-rgb 0.502 0.47618 0.99) 17%,#073010)	41 63 73
+color-mix(in a98-rgb,color(prophoto-rgb 0.26 0.134 0.5659) 36%,#c1aaf5)	148 121 219
+color-mix(in srgb-linear,color(xyz-d50 0.7175 0.91 0.808) 20%,#f57129)	232 159 127
+color-mix(in display-p3,#adc42d,#935036)	161 138 53
+color-mix(in display-p3,color(xyz-d50 0.97749 0.4 0.721) 16%,#5c554a)	137 53 105
+color(display-p3 0.848 0.66251 0.28575)	225 167 47
+color-mix(in rec2020,#52f57d,#4d04d2)	103 139 174
+color-mix(in xyz-d65,#e7316d,#e621c5)	231 42 161
+color(rec2020 0.291 0.19 0.441)	98 59 130
+color(prophoto-rgb 0.538 0.06678 0.5224)	198 0 161
+color(xyz-d65 0.914 0.71035 0.17196)	255 180 84
+color-mix(in display-p3,#421549,#edc6d9)	152 110 145
+color(display-p3 0.87 0.81099 0.7426)	225 206 187
+color(srgb-linear 0.575 0.09 0.57)	200 85 199
+color-mix(in xyz,color(srgb-linear 0.1463 0.65489 0.35987) 67%,#3d46a2)	95 180 162
+color(prophoto-rgb 0.1322 0.0069 0.31)	34 0 105
+color-mix(in srgb-linear,#ab72e3,#3accd7)	130 167 221
+color-mix(in xyz,#c796c5,#8a9e61)	172 154 157
+color(xyz 0.051 0.33 0.3869)	0 201 159
+color(xyz 0.19 0.254 0.038)	125 147 0
+color-mix(in xyz-d65,#fcb034,#498160)	191 155 78
+color(xyz-d50 0.88 0.167 0.5797)	255 0 236
+color-mix(in xyz-d50,#241471,#78bb60)	90 137 105
+color(xyz-d50 0.63 0.468 0.7601)	237 150 255
+color-mix(in prophoto-rgb,color(srgb-linear 0.162 0.499 0.321) 90%,#8d64f8)	117 180 164
+color-mix(in xyz-d65,#c6ab9c,#d7cb1b)	207 188 115
+color(a98-rgb 0.061 0.4 0.58)	0 102 151
+color-mix(in rec2020,#485abe,#2602de)	60 54 206
+color-mix(in srgb-linear,#48b3d8,#bed597)	147 197 187
+color(xyz-d65 0.43665 0.00896 0.70186)	255 0 227
+color-mix(in prophoto-rgb,#d35488,#bf53eb)	203 84 188
+color(xyz-d65 0.7957 0.637 0.50053)	255 178 178
+color(prophoto-rgb 0.1383 0.26 0.47)	0 90 145
+color(xyz-d50 0.97 0.762 0.75)	255 193 249
+color-mix(in xyz,#75a998,#24130e)	88 124 111
+color-mix(in srgb-linear,#c389df,#b78af5)	189 138 234
+color(a98-rgb 0.793 0.62791 0.127)	217 162 0
+color-mix(in xyz-d65,#c4d60d,#1b426a)	145 162 77
+color(display-p3 0.9 0.2241 0.9146)	250 25 241
+color-mix(in a98-rgb,#7c01d4,#69dba3)	133 113 189
+color(xyz 0.65 0.5394 0.83413)	239 173 232
+color(display-p3 0.5145 0.885 0.2702)	93 229 4
+color(xyz 0.69 0.28538 0.25)	255 0 136
+color(xyz 0.37 0.0127 0.47442)	249 0 191
+color-mix(in rec2020,color(rec2020 0.60834 0.5008 0.69) 89%,#221c2b)	161 124 173
+color-mix(in prophoto-rgb,color(xyz-d65 0.88 0.413 0.94479) 90%,#360890)	255 0 241
+color(xyz-d65 0.7288 0.68 0.173)	255 200 82
+color-mix(in xyz,color(rec2020 0.74 0.1632 0.55824) 18%,#b2c533)	191 179 84
+color(display-p3 0.7866 0.84571 0.95)	197 216 245
+color-mix(in display-p3,color(srgb-linear 0.019 0.067 0.361) 54%,#3b990d)	48 110 106
+color-mix(in xyz-d50,#9a70fc,#00dd69)	112 178 197
+color(prophoto-rgb 0.5711 0.514 0.47518)	177 146 138
+color-mix(in xyz,color(xyz-d50 0.861 0.04953 0.04478) 9%,#ecfc1a)	255 233 38
+color(a98-rgb 0.76808 0.785 0.016)	195 201 0
+color(xyz-d50 0.8 0.45 0.54806)	255 88 221
+color(xyz-d65 0.6271 0.11909 0.8188)	255 0 241
+color(xyz-d50 0.86966 1 0.54)	237 255 202
+color(rec2020 0.413 0.217 0.7723)	130 59 212
+color-mix(in srgb-linear,#a4049f,#354bd7)	125 53 190
+color(display-p3 0.212 0.61419 0.687)	0 159 178
+color(srgb-linear 0.0096 0.834 0.61)	25 235 205
+color(xyz-d65 0.6 0.98 0.20071)	157 255 60
+color-mix(in a98-rgb,color(display-p3 0.8318 0.72174 0.3269) 96%,#ca5e4f)	217 179 61
+color-mix(in srgb-linear,#d239ed,#0074e5)	154 92 233
+color(xyz-d65 0.7383 0.97 0.6675)	199 255 195
+color(srgb-linear 0.59417 0.96 0.132)	203 250 102
+color-mix(in display-p3,color(xyz-d65 0.9937 0.90743 0.191) 29%,#8f5ae0)	196 129 188
+color(xyz-d65 0.66241 0.505 0.2301)	255 152 117
+color-mix(in prophoto-rgb,#8b5573,#f684a5)	195 109 141
+color(xyz-d50 0.46635 0.10399 0.13903)	255 0 125
+color-mix(in prophoto-rgb,#ce5824,#47cd1c)	161 154 35
+color(prophoto-rgb 0.826 0.74563 0.096)	255 198 0
+color-mix(in xyz,#3fb5b1,#85ea82)	105 210 156
+color(xyz 0.44 0.812 0.64289)	0 255 194
+color(display-p3 0.1428 0.29 0.35048)	19 75 91
+color-mix(in xyz,color(a98-rgb 0.31 0.76436 0.88107) 14%,#721e18)	100 84 95
+color-mix(in prophoto-rgb,color(prophoto-rgb 0.99915 0.704 0.2632) 86%,#e5e6eb)	255 183 81
+color-mix(in srgb-linear,color(xyz 0.5956 0.54 0.9881) 81%,#11b7b7)	186 183 240
+color-mix(in rec2020,#621fc0,#f4f9ca)	177 147 200
+color-mix(in display-p3,#6c2dbd,#e6b465)	169 113 149
+color-mix(in xyz-d65,#363c75,#fcbaf8)	188 141 197
+color-mix(in display-p3,color(xyz-d50 0.97 0.7567 0.9) 70%,#099dcd)	223 183 252
+color-mix(in srgb-linear,color(prophoto-rgb 0.249 0.228 0.65293) 29%,#262f6e)	18 56 140
+color-mix(in a98-rgb,#f3a805,#9ba03e)	200 164 40
+color-mix(in srgb-linear,color(srgb-linear 0.47 0.03027 0.8625) 8%,#89cf08)	141 200 75
+color(prophoto-rgb 0.404 0.78 0.53631)	0 224 144
+color(display-p3 0.96 0.401 0.9915)	255 89 255
+color-mix(in xyz-d65,#08647e,#de09d7)	163 72 178
+color(xyz-d50 0.72 0.725 0.8606)	212 220 255
+color-mix(in srgb-linear,#89401a,#ab2f1d)	155 56 28
+color-mix(in srgb-linear,#9bbd13,#2c5c4a)	117 151 54
+color(rec2020 0.289 0.217 0.929)	72 64 250
+color(xyz-d50 0.639 0.455 0.599)	252 141 229
+color(xyz 0.93 0.77397 0.66)	255 200 202
+color-mix(in xyz,#4bae07,#af426e)	137 134 79
+color-mix(in rec2020,#87c1db,#8b0f54)	147 115 153
+color-mix(in rec2020,#747502,#816e4c)	123 114 48
+color-mix(in a98-rgb,#5454ac,#f4434f)	169 76 126
+color-mix(in display-p3,color(srgb-linear 0.336 0.582 0.386) 97%,#d72760)	159 196 165
+color-mix(in xyz-d65,#ba0a3c,#c861c0)	193 70 146
+color-mix(in display-p3,#78490f,#ba37d0)	153 65 117
+color(xyz-d65 0.8 0.959 0.28)	253 255 106
+color-mix(in xyz-d50,#bc8530,#d13fbc)	199 105 141
+color-mix(in a98-rgb,color(a98-rgb 0.8371 0.10911 0.0201) 24%,#caac51)	218 137 61
+color-mix(in xyz,color(srgb-linear 0.98368 0.65 0.009) 8%,#8fb210)	156 181 17
+color(display-p3 0.16 0.08 0.803)	44 19 213
+color-mix(in rec2020,#611fb2,#db20d5)	160 34 196
+color(rec2020 0.6213 0.7021 0.4305)	158 189 113
+color(xyz-d50 0.87 0.8133 0.5341)	255 221 207
+color(xyz 0.986 0.60862 0.249)	255 123 122
+color(xyz-d50 0.38 0.64 0.9)	0 242 255
+color-mix(in rec2020,#d029ba,#d9b924)	217 122 126
+color-mix(in xyz,#1330cf,#b2fb82)	131 187 174
+color-mix(in display-p3,#d2b2b1,#edb231)	224 178 119
+color-mix(in rec2020,color(srgb-linear 0.975 0.76665 0.359) 15%,#6f52cc)	134 105 199
+color-mix(in srgb-linear,#04e5d3,#ffa4e0)	188 200 218
+color-mix(in xyz-d65,#4cc9ed,#8d9211)	114 176 175
+color(xyz-d65 0.09 0.8872 0.49753)	0 255 160
+color-mix(in xyz-d50,#582ccf,#437a9b)	78 93 183
+color(a98-rgb 0.22 0.465 0.1925)	0 119 38
+color-mix(in xyz-d65,#0bb21f,#20a66d)	24 172 81
+color(xyz 0.74 0.43 0.473)	255 93 179
+color-mix(in xyz-d65,color(xyz-d50 0.5598 0.6625 0.7538) 88%,#9fb44b)	153 219 236
+color-mix(in xyz-d50,color(xyz-d65 0.84967 0.0929 0.822) 93%,#c1ae42)	255 0 236
+color-mix(in prophoto-rgb,#981583,#d3e690)	187 146 140
+color(xyz-d50 0.28086 0.229 0.18)	174 115 129
+color(xyz-d65 0.45501 0.37474 0.20187)	231 142 112
+color-mix(in prophoto-rgb,#ef7c06,#2816e0)	173 81 145
+color(xyz-d50 0.3798 0.46403 0.53076)	117 193 213
+color(xyz 0.013 0.36 0.1011)	0 213 52
+color-mix(in prophoto-rgb,#053fa4,#1b0420)	29 37 105
+color(a98-rgb 0.7006 0.04 0.84)	209 3 219
+color-mix(in a98-rgb,#451842,#586e06)	81 68 43
+color(rec2020 0.87 0.8975 0.6873)	224 233 177
+color(prophoto-rgb 0.352 0.0226 0.7188)	105 0 209
+color(display-p3 0.54 0.77136 0.03078)	119 199 0
+color-mix(in srgb-linear,color(xyz-d50 0.18547 0.73976 0.3026) 4%,#f8e5d2)	240 231 208
+color-mix(in xyz,#f9fdf2,#4879e9)	189 201 238
+color-mix(in prophoto-rgb,color(rec2020 0.6403 0.1 0.1005) 89%,#513474)	202 0 45
+color(a98-rgb 0.10985 0.24403 0.037)	0 60 0
+color-mix(in prophoto-rgb,#e8cb0c,#3ddfb3)	173 214 120
+color-mix(in a98-rgb,#182bbe,#cfc929)	119 124 125
+color(xyz-d50 0.302 0.42563 0.16)	118 192 108
+color-mix(in display-p3,#bc1ae2,#e0d861)	209 127 168
+color-mix(in a98-rgb,#977396,#c0d080)	172 162 140
+color-mix(in display-p3,#5df37f,#aabbe9)	137 215 182
+color-mix(in a98-rgb,#78f1a4,#02bb66)	79 214 133
+color(prophoto-rgb 0.5798 0.34176 0.40217)	203 86 124
+color(rec2020 0.8198 0.6927 0.7062)	230 180 187
+color(rec2020 0.2 0.357 0.437)	0 109 127
+color-mix(in xyz-d50,#cbaebc,#31d140)	152 193 144
+color(xyz 0.8 0.9584 0.571)	235 255 179
+color-mix(in prophoto-rgb,#010e1d,#81d49b)	74 127 99
+color-mix(in xyz,#66ebb9,#dd6361)	175 184 149
+color-mix(in xyz-d50,color(rec2020 0.51835 0.77626 0.70812) 74%,#5d6448)	80 189 167
+color-mix(in xyz-d65,color(rec2020 0.2791 0.306 0.89) 5%,#d854d7)	211 84 216
+color(xyz-d65 0.0435 0.946 0.9105)	0 255 227
+color(xyz-d50 0.84797 0.2225 0.08614)	255 0 101
+color(srgb-linear 0.1729 0.04 0.35)	115 56 160
+color-mix(in prophoto-rgb,color(xyz-d65 0.281 0.1077 0.34) 53%,#98a8d6)	187 84 187
+color-mix(in xyz,#356910,#ef01dc)	179 75 162
+color-mix(in xyz-d65,#9751cc,#06d275)	110 162 168
+color(display-p3 0.4037 0.4928 0.80941)	97 127 213
+color-mix(in xyz,color(xyz-d50 0.075 0.743 0.488) 69%,#e5a486)	0 255 176
+color-mix(in xyz-d65,#534331,#b78fa5)	144 113 125
+color-mix(in a98-rgb,color(xyz-d65 0.82185 0.95851 0.24436) 88%,#df1b33)	255 230 88
+color-mix(in xyz-d65,#5030b9,#5d3348)	87 50 143
+color(rec2020 0.17 0.1441 0.23)	61 51 76
+color-mix(in prophoto-rgb,color(prophoto-rgb 0.10296 0.521 0.68) 54%,#79db79)	0 191 163
+color-mix(in xyz,#038cc5,#f15816)	177 118 145
+color(xyz 0.47771 0.9511 0.72)	0 255 202
+color-mix(in rec2020,#63bc64,#d63c48)	172 131 87
+color(xyz-d65 0.53008 0.80116 0.61319)	118 255 190
+color(xyz-d65 0.11665 0.46 0.6745)	0 228 207
+color-mix(in prophoto-rgb,color(display-p3 0.403 0.265 0.5274) 26%,#e91cc4)	204 45 182
+color-mix(in srgb-linear,color(display-p3 0.7532 0.7041 0.8586) 88%,#f18c72)	201 175 213
+color(xyz-d50 0.5048 0.5017 0.81)	164 187 255
+color(rec2020 0.4682 0.0451 0.3851)	163 0 116
+color(xyz-d65 0.9941 0.65 0.64653)	255 145 204
+color-mix(in xyz-d65,#56404c,#6fe183)	99 170 108
+color(srgb-linear 0.39 0.52 0.728)	168 191 222
+color-mix(in srgb-linear,#10fa55,#d2b06f)	154 217 99
+color-mix(in a98-rgb,#129f1e,#d2e594)	134 194 93
+color-mix(in prophoto-rgb,#58fa26,#0dd863)	62 233 76
+color(a98-rgb 0.74115 0.94554 0.20685)	164 242 0
+color-mix(in a98-rgb,#59fadd,#b633de)	160 153 222
+color(srgb-linear 0.6293 0.3857 0.6636)	208 167 213
+color-mix(in a98-rgb,color(xyz-d65 0.55 0.048 0.5) 33%,#1aa3c1)	167 48 194
+color-mix(in srgb-linear,color(xyz 0.693 0.73 0.9727) 60%,#a8eb39)	194 228 198
+color(display-p3 0.5 0.837 0.37)	94 216 73
+color-mix(in xyz-d65,#6e4f4c,#199521)	81 120 59
+color-mix(in xyz,#83132a,#d7b608)	179 134 30
+color-mix(in prophoto-rgb,#5ef43a,#ab3cd5)	154 166 155
+color-mix(in prophoto-rgb,color(display-p3 0.85 0.428 0.269) 13%,#a597e3)	178 145 209
+color(rec2020 0.01251 0.57 0.2815)	0 165 76
+color(display-p3 0.25994 0.2031 0.6715)	69 51 178
+color-mix(in rec2020,#68f9e1,#824038)	134 160 143
+color-mix(in rec2020,#e3e8f8,#31f576)	161 239 186
+color(xyz-d65 0.89 0.228 0.7459)	255 0 230
+color(prophoto-rgb 0.0132 0.53829 0.31)	0 170 85
+color(xyz-d65 0.691 0.22 0.306)	255 0 153
+color(xyz-d65 0.23 0.9265 0.67822)	0 255 194
+color-mix(in a98-rgb,#f177d7,#bcf178)	220 181 170
+color(a98-rgb 0.43711 0.55005 0.41444)	97 142 104
+color-mix(in display-p3,#a68376,#d1f1aa)	188 186 144
+color(xyz-d50 0.86 0.523 0.13914)	255 113 104
+color-mix(in display-p3,#054589,#04b1d5)	6 123 175
+color(a98-rgb 0.0042 0.37 0.0323)	0 94 0
+color(xyz-d65 0.7417 0.72912 0.99333)	229 217 248
+color-mix(in display-p3,#7e3754,#30bc6f)	102 123 99
+color-mix(in xyz,#5a0067,#724894)	103 50 128
+color-mix(in srgb-linear,color(xyz-d50 0.5457 0.53 0.3177) 0%,#9dd8a8)	157 216 168
+color(prophoto-rgb 0.8353 0.28 0.8407)	255 0 235
+color(srgb-linear 0.51 0.91657 0.48)	189 245 184
+color-mix(in xyz-d65,#dde07d,#ae61e8)	199 176 189
+color(a98-rgb 0.381 0.22 0.05932)	109 53 2
+color-mix(in xyz,#c6cf8e,#f4345c)	223 155 120
+color-mix(in prophoto-rgb,#653b6a,#4e5406)	92 72 68
+color(display-p3 0.124 0.872 0.41572)	0 226 89
+color-mix(in rec2020,#f90804,#d7b12f)	236 114 30
+color(xyz 0.04 0.1431 0.34)	0 135 156
+color-mix(in display-p3,#82bf85,#b6fecd)	156 223 169
+color(rec2020 0.2156 0.7 0.8945)	0 195 237
+color-mix(in a98-rgb,color(srgb-linear 0.6713 0.8475 0.033) 21%,#a3597f)	176 121 115
+color-mix(in a98-rgb,#77e55d,#2d51e9)	83 157 168
+color(rec2020 0.574 0.55 0.92)	152 149 244
+color-mix(in xyz-d65,#bda8d9,#f7ad46)	221 171 165
+color(prophoto-rgb 0.7707 0.98787 0.2)	195 255 0
+color(xyz 0.03714 0.5431 0.03)	0 253 0
+color(display-p3 0.5751 0.911 0.581)	116 235 139
+color(srgb-linear 0.628 0.83687 0.2667)	208 236 141
+color(xyz 0.5814 0.4 0.25807)	255 123 130
+color-mix(in rec2020,color(a98-rgb 0.715 0.02526 0.0007) 80%,#3d07f2)	189 11 70
+color-mix(in xyz-d65,#8f6678,#76ab73)	131 142 118
+color(xyz 0.63482 0.46 0.84)	247 145 235
+color(prophoto-rgb 0.322 0.081 0.739)	79 0 214
+color(display-p3 0.87507 0.9 0.78)	222 230 196
+color(prophoto-rgb 0.7999 0.986 0.9657)	162 255 248
+color-mix(in prophoto-rgb,color(srgb-linear 0.7448 0.3715 0.98) 96%,#1d194d)	218 159 247
+color(display-p3 0.84988 0.481 0.72)	232 116 187
+color-mix(in xyz,color(display-p3 0.804 0.00444 0.65) 48%,#ced434)	215 156 127
+color-mix(in a98-rgb,#6bdaaf,#e67210)	182 167 101
+color-mix(in prophoto-rgb,#26613d,#4c38b8)	66 79 129
+color-mix(in prophoto-rgb,#85b983,#884aec)	141 136 188
+color-mix(in xyz,#9e6418,#57f85b)	129 193 67
+color(display-p3 0.87 0.82833 0.3824)	224 211 73
+color(prophoto-rgb 0.38034 0.26857 0.25)	140 77 80
+color(a98-rgb 0.39 0.42 0.74)	96 107 193
+color(srgb-linear 0.6498 0.699 0.23)	211 218 132
+color(prophoto-rgb 0.54 0.4974 0.82)	137 143 227
+color-mix(in display-p3,#389d7d,#594558)	78 113 107
+color(xyz-d65 0.99709 0.185 0.896)	255 0 251
+color(xyz-d65 0.63711 0.5 0.34764)	255 157 149
+color(a98-rgb 0.7847 0.43 0.6954)	226 110 181
+color-mix(in a98-rgb,#6c50da,#b1012a)	146 39 133
+color-mix(in a98-rgb,#670858,#884774)	120 40 102
+color-mix(in a98-rgb,#1ecd13,#97edfb)	104 221 149
+color-mix(in srgb-linear,#1eba74,#34dba2)	43 203 141
+color-mix(in rec2020,#5ccd5d,#83632f)	120 153 70
+color(rec2020 0.5415 0.7807 0.4241)	100 211 107
+color-mix(in xyz-d65,#3e04f6,#8167f7)	102 74 247
+color-mix(in display-p3,color(a98-rgb 0.19 0.6547 0.16886) 11%,#d1cdf5)	175 202 223
+color-mix(in display-p3,#bb067d,#adf3ad)	187 137 151
+color-mix(in display-p3,#4f63d2,#aedd27)	127 160 140
+color(a98-rgb 0.80718 0.18754 0.169)	239 44 38
+color-mix(in rec2020,#0891ff,#ece212)	156 186 164
+color-mix(in xyz-d50,#e91529,#62d919)	182 160 34
+color(xyz 0.32237 0.56 0.7088)	0 227 211
+color-mix(in display-p3,#2881fe,#9b4b0b)	107 103 141
+color-mix(in xyz-d65,#b00540,#ef4d99)	211 55 119
+color-mix(in xyz-d65,color(srgb-linear 0.94 0.37 0.03) 89%,#3e522b)	236 157 48
+color-mix(in xyz-d50,#88d204,#c1b496)	168 196 109
+color(a98-rgb 0.44583 0.484 0.988)	110 124 255
+color-mix(in prophoto-rgb,color(a98-rgb 0.724 0.48 0.74741) 82%,#2be486)	189 146 185
+color(rec2020 0.3156 0.72 0.65)	0 199 174
+color-mix(in xyz-d50,#129afe,#50eeee)	59 202 246
+color-mix(in xyz-d50,color(a98-rgb 0.43 0.9327 0.417) 78%,#6a73e5)	0 219 140
+color(xyz-d65 0.63203 0.78577 0.5)	202 241 170
+color-mix(in rec2020,#b5204e,#a166f8)	174 72 165
+color-mix(in xyz-d50,#e35b52,#3bb37e)	171 144 107
+color(rec2020 0.51 0.921 0.828)	0 246 215
+color(xyz-d65 0.432 0.6308 0.852)	16 231 231
+color(srgb-linear 0.6 0.85088 0.60252)	203 238 204
+color-mix(in srgb-linear,#00e58a,#9c836d)	113 188 125
+color(xyz-d50 0.57986 0.19771 0.23)	255 0 153
+color(rec2020 0.2576 0.6326 0.235)	0 179 54
+color(xyz 0.022 0.2699 0.0006)	0 185 0
+color(a98-rgb 0.243 0.65827 0.87)	0 169 225
+color-mix(in srgb-linear,#74b607,#6c74d5)	112 154 156
+color-mix(in rec2020,#9d4689,#f001f2)	199 51 190
+color-mix(in srgb-linear,color(prophoto-rgb 0.6736 0.96416 0.8099) 11%,#a4e4cb)	158 232 204
+color-mix(in xyz,color(srgb-linear 0.431 0.0079 0.86785) 88%,#23a624)	166 65 227
+color(prophoto-rgb 0.65925 0.00346 0.5622)	238 0 171
+color-mix(in xyz-d65,#df5dee,#2a7316)	166 105 176
+color-mix(in prophoto-rgb,color(rec2020 0.94 0.71 0.57) 100%,#fa83b7)	255 181 150
+color-mix(in prophoto-rgb,color(rec2020 0.711 0.718 0.9812) 32%,#a805f7)	176 95 251
+color-mix(in display-p3,#344f75,#785342)	87 81 92
+color-mix(in xyz-d65,color(display-p3 0.04 0.15301 0.356) 52%,#616898)	68 79 126
+color-mix(in rec2020,#3caae6,#0ed770)	50 193 174
+color(display-p3 0.4 0 0.78)	112 0 207
+color-mix(in xyz-d50,#45e640,#668575)	87 190 95
+color-mix(in rec2020,color(display-p3 0.458 0.53 0.022) 9%,#2d5474)	53 89 107
+color-mix(in a98-rgb,#9158a3,#c1f741)	172 169 120
+color(prophoto-rgb 0.628 0.47794 0.379)	209 131 111
+color-mix(in xyz,color(xyz-d50 0.7531 0.45 0.433) 52%,#b2af48)	250 144 154
+color(display-p3 0.98367 0.16 0.397)	255 0 98
+color-mix(in xyz-d65,color(display-p3 0.73364 0.43216 0.7249) 13%,#5c0995)	114 40 155
+color-mix(in rec2020,#773578,#40e3a2)	114 144 142
+color(srgb-linear 0.025 0.785 0.38)	44 229 166
+color(prophoto-rgb 0.91313 0.8597 0.569)	255 224 148
+color-mix(in display-p3,color(xyz 0.18967 0.70091 0.10089) 70%,#ac34c6)	0 207 88
+color-mix(in srgb-linear,#4f4d92,#e06ff8)	172 96 205
+color-mix(in xyz-d50,#2a3c40,#1c38e8)	36 58 175
+color-mix(in xyz,#b2502e,#e5eb1f)	206 180 39
+color-mix(in rec2020,color(a98-rgb 0.24902 0.643 0.567) 51%,#d3bf5c)	116 179 121
+color-mix(in a98-rgb,#de4db0,#7530cd)	170 63 191
+color(xyz 0.3507 0.33552 0.83)	126 154 235
+color-mix(in xyz-d65,#cf39d6,#d6b003)	211 134 157
+color(xyz-d65 0.7023 0.48 0.94)	255 139 248
+color-mix(in rec2020,color(prophoto-rgb 0.2959 0.4714 0.18503) 27%,#4ae7da)	67 209 173
+color-mix(in prophoto-rgb,#786012,#f23a97)	186 83 97
+color(xyz-d65 0.7446 0.414 0.9728)	255 87 253
+color-mix(in xyz,#e7689a,#00da2e)	170 173 116
+color(prophoto-rgb 0.705 0.0592 0.9061)	234 0 251
+color-mix(in prophoto-rgb,#5ff674,#18060d)	68 145 71
+color-mix(in xyz-d65,#a62016,#b839ef)	175 46 176
+color-mix(in xyz-d50,#d6eff9,#51c480)	165 219 201
+color-mix(in rec2020,#f2a3de,#3493b0)	162 156 199
+color-mix(in display-p3,#8acb78,#13fec0)	100 229 156
+color-mix(in prophoto-rgb,color(display-p3 0.464 0.108 0.37) 59%,#5983fd)	124 75 166
+color-mix(in rec2020,#275673,#605cfe)	71 89 186
+color-mix(in a98-rgb,color(xyz 0.26 0.29552 0.95623) 81%,#4710da)	0 132 245
+color-mix(in xyz,#fe02d2,#76e1dc)	201 165 215
+color(xyz 0.57 0.5 0.7259)	220 173 217
+color-mix(in srgb-linear,#c99e71,#b36f9d)	190 137 137
+color-mix(in xyz,#cf7624,#fb03b3)	230 85 133
+color-mix(in a98-rgb,#6574a8,#120784)	61 63 150
+color(a98-rgb 0.95574 0.2657 0.67)	255 66 175
+color(display-p3 0.7282 0.551 0.4689)	194 138 116
+color-mix(in xyz-d65,color(xyz-d65 0.20453 0.56595 0.83) 21%,#6009d5)	0 121 216
+color-mix(in a98-rgb,#d4113e,#d7155c)	214 19 77
+color-mix(in prophoto-rgb,#03a09c,#eb286f)	168 116 134
+color(xyz-d50 0.88 0.17 0.658)	255 0 249
+color-mix(in xyz-d50,#9c4fed,#520e41)	126 57 179
+color-mix(in prophoto-rgb,#9d0a12,#fc0b2f)	206 11 33
+color(xyz-d65 0.14753 0.3786 0.823)	0 204 231
+color-mix(in rec2020,#d5f72e,#b5b29d)	198 213 113
+color(xyz 0.94984 0.83348 0.25)	255 211 107
+color-mix(in srgb-linear,color(rec2020 0.65 0.8801 0.929) 47%,#9505e7)	137 167 236
+color(xyz-d50 0.535 0.16705 0.40826)	255 0 199
+color-mix(in display-p3,color(srgb-linear 0.237 0.2 0.80889) 32%,#f67eb9)	211 126 200
+color-mix(in display-p3,#0f4ccf,#bbf455)	104 160 155
+color-mix(in xyz,#8b8969,#7f9810)	133 145 76
+color(xyz-d50 0.86425 0.34277 0.9732)	255 0 255
+color-mix(in xyz-d65,#8c4438,#361279)	108 50 95
+color-mix(in xyz-d50,#db3535,#e53557)	224 53 72
+color-mix(in prophoto-rgb,color(rec2020 0.926 0.9868 0.11944) 20%,#f5f85d)	244 249 71
+color-mix(in xyz,color(rec2020 0.3773 0.6018 0.66808) 5%,#4d8be8)	75 141 230
+color-mix(in rec2020,#1e07b1,#010db4)	19 10 179
+color(xyz-d50 0.5251 0.90873 0.181)	83 255 82
+color(display-p3 0.7851 0.3098 0.16)	217 68 19
+color-mix(in xyz,color(rec2020 0.75 0.85282 0.97299) 69%,#4d926f)	155 204 221
+color-mix(in rec2020,#ee8982,#a1893f)	201 137 98
+color-mix(in display-p3,color(a98-rgb 0.65 0.90418 0.5425) 79%,#fedb6b)	159 229 128
+color(prophoto-rgb 0.6 0.51 0.03361)	202 143 0
+color-mix(in prophoto-rgb,#50e1cf,#405c36)	77 163 138
+color(xyz 0.714 0.98825 0.43)	200 255 147
+color-mix(in a98-rgb,#267b10,#0e016b)	33 62 69
+color-mix(in prophoto-rgb,color(xyz 0.537 0.8162 0.65) 9%,#517e6b)	84 139 116
+color-mix(in prophoto-rgb,#5aee48,#4e2c84)	98 153 112
+color(rec2020 0.027 0.53822 0.82)	0 156 221
+color-mix(in xyz-d65,color(prophoto-rgb 0.41212 0.3785 0.3598) 47%,#c12871)	168 85 112
+color-mix(in rec2020,#65eb59,#40c10f)	83 214 59
+color-mix(in xyz-d65,#7d90ea,#844138)	129 113 175
+color(prophoto-rgb 0.21 0.6024 0.6529)	0 184 184
+color-mix(in rec2020,#f032a6,#c518f7)	219 39 207
+color(srgb-linear 0.807 0.516 0.185)	232 190 119
+color(a98-rgb 0.995 0.41419 0.2052)	255 106 45
+color-mix(in rec2020,color(xyz-d65 0.4404 0.00402 0.577) 74%,#28de18)	235 0 173
+color-mix(in rec2020,#888649,#9d54ee)	149 111 160
+color-mix(in display-p3,#adc4d4,#2770a6)	109 154 189
+color(xyz 0.2119 0.15121 0.70836)	90 92 222
+color(rec2020 0.584 0.5567 0.561)	163 152 154
+color-mix(in srgb-linear,#2a751c,#1f1e78)	37 87 89
+color-mix(in display-p3,#1d3b30,#d37a28)	122 91 47
+color-mix(in prophoto-rgb,color(rec2020 0.5593 0.8226 0.544) 76%,#e24aee)	145 193 168
+color-mix(in prophoto-rgb,#d91bd2,#8d9868)	185 107 162
+color-mix(in xyz-d65,color(display-p3 0.0635 0.519 0.579) 25%,#ebb71a)	205 173 82
+color(a98-rgb 0.158 0.54397 0.86988)	0 140 225
+color(rec2020 0.77 0.82 0.4805)	199 216 121
+color(xyz 0.453 0.339 0.41961)	223 128 170
+color(xyz-d50 0.78 0.30176 0.25)	255 0 157
+color-mix(in a98-rgb,#86a277,#d023fa)	179 100 187
+color(display-p3 0.30903 0.6841 0.872)	0 177 227
+color(prophoto-rgb 0.6 0.5649 0.02)	196 160 0
+color-mix(in display-p3,color(xyz-d50 0.83 0.8854 0.33912) 75%,#2dab3b)	208 225 133
+color-mix(in a98-rgb,#725840,#67845e)	110 110 79
+color-mix(in rec2020,color(xyz-d50 0.934 0.96 0.71) 15%,#bf1fd2)	204 76 215
+color(xyz-d50 0.6119 0.083 0.429)	255 0 208
+color-mix(in display-p3,#21d3fc,#7a5a67)	96 151 178
+color-mix(in srgb-linear,#7cd8ee,#3937be)	98 162 216
+color(srgb-linear 0.67066 0.62 0.765)	214 206 227
+color(xyz 0.61 0.9925 0.93214)	0 255 233
+color-mix(in xyz-d65,#7ce1c6,#a8940e)	148 192 145
+color(a98-rgb 0.5991 0.17 0.752)	178 39 197
+color(a98-rgb 0.7518 0.7073 0.8011)	197 182 206
+color-mix(in xyz-d50,color(xyz-d50 0.70845 0.018 0.83) 37%,#07e53c)	212 139 184
+color(xyz-d50 0.3022 0.9898 0.35555)	0 255 148
+color-mix(in xyz-d50,color(srgb-linear 0.90682 0.9885 0.704) 21%,#b7e929)	198 238 113
+color(a98-rgb 0.38585 0.99696 0.22)	0 254 0
+color(a98-rgb 0.022 0.3413 0.78)	0 86 203
+color-mix(in srgb-linear,#2de315,#f4eb99)	182 231 112
+color-mix(in prophoto-rgb,#a4f408,#32383c)	113 159 54
+color(xyz 0.7602 0.75265 0.81832)	243 219 225
+color-mix(in xyz,#64c298,#a7f093)	139 219 150
+color-mix(in prophoto-rgb,#826be6,#75e1a5)	131 170 200
+color-mix(in xyz-d65,#025701,#d4d5a9)	155 166 123
+color(xyz-d50 0.3366 0.91 0.29989)	0 255 134
+color(xyz 0.91 0.53707 0.2237)	255 103 117
+color-mix(in a98-rgb,#507004,#75a9d5)	99 141 119
+color(a98-rgb 0.25503 0.81 0.943)	0 208 242
+color-mix(in prophoto-rgb,#ee2f37,#b240a1)	211 57 114
+color(display-p3 0.846 0.528 0.8653)	229 130 226
+color-mix(in prophoto-rgb,color(rec2020 0.16314 0.27 0.11347) 94%,#6398c4)	39 91 51
+color(display-p3 0.76963 0.681 0.66999)	201 173 170
+color-mix(in xyz-d50,#dcad72,#1e1410)	163 127 83
+color-mix(in xyz-d65,#e7c0e4,#5348bd)	178 148 210
+color(prophoto-rgb 0.4 0.0578 0.717)	129 0 209
+color(xyz 0.05 0.568 0.24027)	0 255 105
+color(xyz-d50 0.6826 0.1495 0.791)	255 0 255
+color(srgb-linear 0.9946 0.93337 0.98302)	254 247 253
+color-mix(in rec2020,#775c84,#6abef7)	118 142 190
+color(srgb-linear 0.23868 0.32 0.34201)	134 153 158
+color(srgb-linear 0.34 0.3 0.997)	158 149 255
+color(prophoto-rgb 0.9524 0.5567 0.22681)	255 129 38
+color-mix(in srgb-linear,#52a420,#9128e1)	119 122 166
+color-mix(in xyz,#7b933b,#4bb15b)	102 163 77
+color-mix(in rec2020,color(xyz-d65 0.08754 0.52103 0.63) 22%,#46735f)	0 146 118
+color(xyz-d50 0.431 0.2875 0.3026)	223 104 168
+color-mix(in srgb-linear,#6da474,#9ba3e3)	135 164 183
+color-mix(in display-p3,#e659b2,#a77598)	199 104 165
+color-mix(in rec2020,#9c1bb5,#190574)	95 23 149
+color(xyz 0.78494 0.048 0.01)	255 0 60
+color(display-p3 0.22606 0.53 0.9104)	0 137 240
+color-mix(in xyz-d50,#8c9f59,#efaea9)	198 167 137
+color(xyz-d65 0.04 0.7916 0.337)	0 255 123
+color-mix(in prophoto-rgb,#b71b25,#90741a)	166 82 33
+color-mix(in display-p3,#9d827b,#db9a5c)	188 142 108
+color-mix(in rec2020,#8fe93a,#3c9482)	104 191 101
+color-mix(in a98-rgb,#eb606e,#02ba1b)	162 142 76
+color-mix(in xyz-d65,#9e690c,#aa4b46)	164 91 50
+color(display-p3 0.5912 0.541 0.27)	153 137 56
+color(prophoto-rgb 0.05242 0.9001 0.5603)	0 255 145
+color-mix(in a98-rgb,color(xyz-d50 0.8239 0.91884 0.61) 9%,#1ff1d7)	71 242 215
+color-mix(in xyz-d50,#9422ce,#ddab7d)	189 127 172
+color-mix(in prophoto-rgb,#531b40,#f39d78)	170 99 94
+color(srgb-linear 0.586 0.812 0.68995)	201 233 216
+color-mix(in xyz-d50,color(a98-rgb 0.82793 0.71 0.7337) 9%,#bab0cf)	190 177 205
+color-mix(in xyz,#d691ef,#ecd0aa)	225 180 208
+color-mix(in srgb-linear,#dc3a50,#bef86b)	206 186 95
+color-mix(in display-p3,color(xyz 0.045 0.47 0.99911) 25%,#9ecf60)	0 216 138
+color-mix(in xyz-d50,#f82371,#a2d376)	211 156 116
+color-mix(in prophoto-rgb,#9035da,#1bcea1)	118 141 192
+color(srgb-linear 0.4566 0.941 0.83)	180 248 235
+color(rec2020 0.42132 0.04179 0.3415)	149 0 105
+color-mix(in xyz-d50,color(xyz 0.30126 0.027 0.75907) 3%,#724759)	118 66 98
+color-mix(in srgb-linear,#abbb2a,#496171)	134 151 86
+color(xyz-d50 0.776 0.2 0.667)	255 0 249
+color-mix(in xyz-d50,#563d6c,#068a46)	62 108 91
+color(a98-rgb 0.453 0.23948 0.884)	131 59 230
+color-mix(in rec2020,#b184e6,#c63df0)	189 100 235
+color(rec2020 0.571 0.03206 0.4481)	193 0 132
+color(xyz 0.20861 0.82 0.918)	0 255 233
+color(xyz-d50 0.19709 0.562 0.83)	0 245 255
+color-mix(in xyz,color(xyz-d65 0.58 0.8475 0.26128) 37%,#21cba1)	116 226 143
+color-mix(in rec2020,color(a98-rgb 0.7323 0.9738 0.367) 96%,#218fe6)	152 244 86
+color(prophoto-rgb 0.89 0.6825 0.94846)	255 175 252
+color(srgb-linear 0.483 0.575 0.6277)	185 200 208
+color(rec2020 0.6993 0.1433 0.38)	229 0 113
+color-mix(in display-p3,#808744,#8edb46)	136 177 70
+color-mix(in display-p3,#eaf07f,#85cb0c)	185 222 81
+color-mix(in rec2020,color(prophoto-rgb 0.327 0.263 0.6146) 69%,#3cb8cc)	80 113 189
+color-mix(in xyz,color(rec2020 0.324 0.3212 0.30631) 47%,#824c03)	116 86 64
+color-mix(in a98-rgb,#4bc073,#69e6be)	90 211 153
+color-mix(in display-p3,#e5d337,#c9a53f)	215 188 60
+color-mix(in a98-rgb,#8fcbff,#b386ab)	164 169 213
+color(a98-rgb 0.72065 0.64886 0.601)	192 167 154
+color(display-p3 0.501 0.465 0.535)	130 118 138
+color(xyz-d50 0.243 0.672 0.14115)	0 255 70
+color(xyz 0.22 0.2702 0.417)	84 151 169
+color-mix(in rec2020,color(rec2020 0.679 0.86 0.76) 52%,#b7c765)	167 214 153
+color-mix(in a98-rgb,#dda915,#759998)	172 161 95
+color-mix(in xyz,color(srgb-linear 0.52388 0.8151 0.89437) 97%,#7108bf)	190 230 241
+color-mix(in xyz-d65,color(xyz 0.83 0.76 0.42216) 61%,#6264f0)	237 177 195
+color-mix(in srgb-linear,color(rec2020 0.95702 0.6035 0.2185) 90%,#a7ab9e)	255 152 63
+color-mix(in prophoto-rgb,#4efe2c,#1cf3be)	65 249 133
+color(xyz-d65 0.739 0.8827 0.53475)	227 251 175
+color(xyz-d50 0.187 0.16282 0.85)	0 110 255
+color(xyz-d65 0.912 0.7576 0)	255 194 0
+color-mix(in xyz-d50,#979fdd,#84e56e)	142 198 177
+color(xyz-d65 0.243 0.662 0.12)	0 255 16
+color-mix(in xyz-d65,#4cdc4e,#822fae)	107 164 137
+color(xyz-d65 0.99 0.834 0.34185)	255 206 136
+color(xyz 0.4978 0.57 0.28776)	202 203 128
+color(srgb-linear 0.545 0.72 0.038)	195 221 55
+color-mix(in xyz,#9fccd2,#60c0d4)	132 198 211
+color-mix(in display-p3,#c6c903,#14cde7)	130 203 141
+color-mix(in srgb-linear,#d17dce,#983a4e)	183 99 159
+color-mix(in display-p3,#6cafcf,#a6d6fb)	137 195 229
+color(prophoto-rgb 0.579 0.2629 0.814)	185 42 229
+color(display-p3 0.65201 0.586 0.95019)	170 149 249
+color-mix(in xyz-d50,#d69ebf,#1bd0f8)	158 185 222
+color(rec2020 0.001 0.43922 0.17)	0 132 47
+color-mix(in xyz,#25a224,#727b6d)	86 144 82
+color(display-p3 0.8 0.70341 0.68294)	209 178 173
+color(display-p3 0.59514 0.97589 0.35)	115 252 48
+color-mix(in srgb-linear,color(display-p3 0.4575 0.04708 0.1466) 79%,#d34a5f)	151 28 54
+color-mix(in srgb-linear,color(srgb-linear 0.07639 0.0945 0.917) 36%,#bd95e2)	160 131 233
+color-mix(in a98-rgb,#8f2d62,#1f7d59)	104 86 94
+color(display-p3 0.807 0.84398 0.413)	204 216 85
+color(display-p3 0.65 0.0303 0.9492)	182 0 251
+color-mix(in rec2020,color(xyz 0.17473 0.77 0.1337) 25%,#f3cc56)	141 228 75
+color-mix(in srgb-linear,color(xyz-d50 0.08978 0.5057 0.399) 64%,#de3456)	0 201 154
+color-mix(in xyz-d50,#7b9efc,#f91d4c)	199 117 191
+color(display-p3 0.423 0.88815 0.774)	27 230 196
+color-mix(in xyz,#c0fabf,#196086)	141 194 166
+color(xyz-d65 0.459 0.13307 0.45897)	255 0 185
+color(a98-rgb 0.8271 0.64 0.78)	227 165 202
+color(xyz-d65 0.39 0.87708 0.15398)	0 255 17
+color(prophoto-rgb 0.62618 0.0873 0.1588)	238 0 54
+color(a98-rgb 0.01 0.121 0.07)	0 25 9
+color(a98-rgb 0.2662 0.3045 0.2251)	61 76 53
+color-mix(in xyz-d65,#c5d743,#f98729)	225 181 56
+color-mix(in xyz,#6969f3,#eeb3d6)	187 148 229
+color-mix(in srgb-linear,#b17e0c,#8eda23)	161 180 26
+color(xyz-d50 0.8718 0.03514 0.05135)	255 0 100
+color-mix(in xyz-d65,#374732,#b07b9c)	133 101 118
+color(srgb-linear 0.2 0.922 0.6949)	124 246 217
+color-mix(in prophoto-rgb,#3b20b5,#ca6323)	149 69 121
+color(a98-rgb 0.1434 0.298 0.75)	0 75 196
+color(xyz-d65 0.47 0.2069 0.509)	249 0 191
+color-mix(in rec2020,#1c7f7c,#6bf498)	71 186 139
+color-mix(in display-p3,#8bd85e,#a154fe)	154 151 180
+color-mix(in xyz-d50,color(display-p3 0.62 0.825 0.744) 45%,#1d4d1e)	101 157 133
+color(prophoto-rgb 0.27 0.14 0.595)	64 30 179
+color-mix(in rec2020,#2e2277,#fca95c)	155 104 110
+color(srgb-linear 0.25872 0.74 0.648)	139 223 211
+color(a98-rgb 0.97258 0.989 0.98)	247 252 250
+color-mix(in a98-rgb,#ecdf19,#ccc193)	220 208 96
+color(xyz 0.6936 0.85618 0.718)	199 251 207
+color-mix(in a98-rgb,#b53d9a,#74bfeb)	159 127 195
+color(display-p3 0.902 0.103 0.2111)	251 0 43
+color(srgb-linear 0.51519 0.348 0.43)	190 159 175
+color(xyz-d65 0.986 0.1278 0.90239)	255 0 253
+color(rec2020 0.9856 0.05314 0.12396)	255 0 31
+color-mix(in srgb-linear,#3290c4,#2166ef)	42 125 219
+color-mix(in prophoto-rgb,#b14a31,#84011d)	155 46 39
+color-mix(in xyz-d65,#f37c0a,#48d1a8)	184 173 123
+color(xyz-d50 0.8157 0.45773 0.759)	255 91 255
+color-mix(in prophoto-rgb,color(a98-rgb 0.149 0.08 0.93151) 7%,#10fdef)	38 240 240
+color-mix(in prophoto-rgb,#bfaf98,#08df85)	138 200 143
+color-mix(in prophoto-rgb,#1d0b26,#14ae17)	41 104 40
+color(xyz 0.363 0.103 0.9414)	195 0 254
+color-mix(in display-p3,#8f9366,#7ceec1)	136 193 148
+color(xyz-d50 0.39 0.839 0.07564)	0 255 0
+color(srgb-linear 0.4309 0.59261 0.61323)	175 202 205
+color-mix(in rec2020,#dc0748,#9bc363)	197 123 87
+color(srgb-linear 0.335 0.4904 0.35)	157 186 160
+color(srgb-linear 0.591 0.62345 0.078)	202 207 79
+color(display-p3 0.42779 0.82971 0.40966)	56 215 89
+color(a98-rgb 0.61 0.33708 0.4641)	176 85 120
+color(a98-rgb 0.76354 0.9163 0.0346)	178 234 0
+color-mix(in rec2020,#f3f3e4,#219cde)	157 200 226
+color(xyz-d50 0.763 0.08 0.0218)	255 0 73
+color-mix(in rec2020,#c5d29a,#f3d418)	221 211 103
+color(xyz 0.44449 0.515 0.7688)	141 198 222
+color(prophoto-rgb 0.364 0.52 0.6129)	0 158 176
+color-mix(in a98-rgb,#b57fa1,#005114)	108 104 94
+color(rec2020 0.237 0.11802 0.91)	59 33 246
+color(xyz-d65 0.18107 0.99 0.7136)	0 255 198
+color(display-p3 0.06 0.43 0.93511)	0 112 247
+color-mix(in a98-rgb,#fca3d6,#3b9d78)	169 160 168
+color(srgb-linear 0.9675 0.6309 0.8093)	251 208 232
+color(xyz-d50 0.105 0.474 0.43)	0 234 188
+color-mix(in rec2020,color(srgb-linear 0.0016 0.346 0.5552) 76%,#c9b031)	92 163 166
+color(rec2020 0.797 0.5965 0.7678)	231 155 205
+color(xyz-d65 0.2 0.17 0.5382)	97 107 195
+color-mix(in display-p3,#40fadd,#b83623)	147 156 131
+color(xyz-d65 0.771 0.05 0.94682)	255 0 255
+color(xyz-d65 0.41803 0.98227 0.96226)	0 255 236
+color(display-p3 0.65048 0.215 0.5385)	180 42 141
+color(a98-rgb 0.19637 0.89775 0.48078)	0 230 116
+color-mix(in a98-rgb,#345e1f,#e77b63)	149 109 66
+color-mix(in prophoto-rgb,color(xyz-d50 0.72 0.529 0.00358) 51%,#a0f621)	242 202 0
+color-mix(in rec2020,#c03061,#df37f4)	208 52 172
+color(xyz 0.6098 0.75 0.20238)	221 234 87
+color-mix(in xyz-d50,#d1b6a9,#cf501a)	208 143 125
+color-mix(in rec2020,#730de6,#87d83c)	138 128 159
+color(rec2020 0.7 0.86 0.5406)	162 228 138
+color-mix(in display-p3,#c14aa5,#d05182)	201 78 148
+color-mix(in xyz-d65,#c7762a,#1716bb)	147 87 139
+color-mix(in srgb-linear,#7aeda0,#6ec4c1)	116 218 178
+color-mix(in xyz-d50,#b654c1,#989a55)	168 125 152
+color-mix(in a98-rgb,#d6d3ed,#c999a1)	208 182 199
+color(xyz 0.358 0.305 0.11)	209 132 77
+color(xyz-d50 0.502 0.61 0.453)	163 217 193
+color(xyz-d50 0.08 0.052 0.19443)	75 46 141
+color-mix(in xyz-d65,#04b245,#dd9efa)	162 168 189
+color-mix(in display-p3,color(xyz-d50 0.79778 0.273 0.851) 65%,#e07b93)	255 0 231
+color-mix(in xyz-d50,color(a98-rgb 0.31 0.95427 0.67186) 8%,#c4f647)	185 246 84
+color(prophoto-rgb 0.289 0.7 0.1666)	0 207 0
+color(xyz-d50 0.03 0.33 0.2887)	0 205 156
+color(prophoto-rgb 0.3999 0.08 0.2595)	161 0 89
+color(display-p3 0.6382 0.8497 0.033)	147 219 0
+color-mix(in rec2020,color(rec2020 0.193 0.779 0.84) 41%,#f40d75)	154 126 161
+color(display-p3 0.3109 0.576 0.81095)	49 149 212
+color-mix(in xyz-d50,#f20aa3,#eb9c25)	239 114 121
+color-mix(in a98-rgb,#63fba5,#2405b1)	79 133 173
+color(prophoto-rgb 0.13 0.79139 0.56345)	0 231 152
+color-mix(in a98-rgb,#0c1d95,#926a02)	83 68 85
+color(xyz-d50 0.59 0.996 0.6)	0 255 212
+color(xyz-d50 0.1327 0.03484 0.79752)	0 0 255
+color(xyz-d50 0.264 0.78356 0.21)	0 255 103
+color-mix(in prophoto-rgb,color(display-p3 0.66 0.875 0.556) 27%,#93da67)	148 220 111
+color(prophoto-rgb 0.039 0.15 0.1216)	0 56 40
+color(display-p3 0.684 0.6713 0.44)	175 171 104
+color-mix(in a98-rgb,#a395fc,#0e34ea)	94 101 243
+color-mix(in prophoto-rgb,color(rec2020 0.65 0.4001 0.48) 12%,#f67f97)	241 124 149
+color-mix(in xyz,color(xyz-d50 0.821 0.24 0.1575) 48%,#a24f68)	255 0 118
+color(display-p3 0.7386 0.4914 0.653)	199 122 169
+color-mix(in rec2020,color(xyz-d50 0.9799 0.62 0.109) 52%,#d10890)	255 84 116
+color(display-p3 0.8532 0.2382 0.255)	237 37 57
+color(xyz-d65 0.7933 0.759 0.59551)	255 215 191
+color(srgb-linear 0.07826 0.9646 0.45854)	79 251 180
+color-mix(in a98-rgb,color(display-p3 0.87865 0.23 0.83237) 5%,#0ec376)	60 187 124
+color(rec2020 0.31388 0.5892 0.08)	0 167 0
+color-mix(in xyz-d65,#25c354,#114837)	29 150 71
+color(rec2020 0.38 0.12 0.689)	127 22 192
+color(a98-rgb 0.11 0.5436 0.03934)	0 140 0
+color(xyz-d65 0.122 0.89676 0.489)	0 255 158
+color-mix(in xyz-d50,#a28da4,#742153)	141 105 132
+color(a98-rgb 0.13 0.85959 0.7815)	0 220 200
+color-mix(in rec2020,#92c374,#05ed87)	107 216 126
+color(srgb-linear 0.18875 0.31 0.04)	120 151 56
+color-mix(in xyz-d50,#045428,#83ff1d)	95 195 35
+color(xyz 0.73 0.82386 0.99)	204 241 246
+color-mix(in display-p3,#5ac73b,#ec04cd)	176 120 141
+color-mix(in xyz-d50,color(xyz 0.99 0.53843 0.5268) 65%,#728099)	255 98 177
+color-mix(in prophoto-rgb,#725cb3,#659fd4)	110 127 196
+color(rec2020 0.89 0.43 0.6844)	255 97 186
+color(xyz-d50 0.94 0.791 0.25)	255 204 134
+color-mix(in xyz-d50,#fecf7b,#5d75aa)	196 170 149
+color-mix(in display-p3,#6eab65,#66f5e6)	108 208 166
+color-mix(in display-p3,#71d12b,#552fa1)	103 128 114
+color(xyz-d65 0.3318 0.03 0.9408)	197 0 255
+color(srgb-linear 0.7057 0.20183 0.911)	219 124 245
+color(a98-rgb 0.564 0.578 0.1806)	144 149 28
+color(prophoto-rgb 0.88365 0.056 0.736)	255 0 212
+color(xyz-d50 0.81 0.2624 0.88)	255 0 255
+color-mix(in a98-rgb,color(xyz-d50 0.33 0.9466 0.7) 73%,#1084bd)	0 255 219
+color(rec2020 0.27 0.6212 0.4355)	0 175 119
+color(display-p3 0.695 0.2363 0.37686)	192 47 96
+color(prophoto-rgb 0.022 0.5 0.4)	0 160 117
+color-mix(in xyz-d65,#dd39a6,#dd9279)	221 113 146
+color(a98-rgb 0.9732 0.17 0.57529)	255 39 151
+color(xyz-d65 0.65346 0.55407 0.2408)	255 173 117
+color(srgb-linear 0.78 0.417 0.0399)	229 173 56
+color(a98-rgb 0.71601 0.77 0.36)	178 198 83
+color-mix(in xyz-d65,color(xyz-d50 0.33 0.37 0.327) 87%,#51fa86)	137 182 165
+color(srgb-linear 0.06 0.211 0.8087)	69 127 232
+color-mix(in display-p3,#d28293,#9ec3e1)	186 163 186
+color-mix(in display-p3,#4fe788,#97dbab)	119 225 154
+color(xyz-d50 0.2162 0.71 0.122)	0 255 43
+color(rec2020 0.2619 0.6434 0.36)	0 181 96
+color(xyz-d50 0.23738 0.75 0.99127)	0 255 255
+color(srgb-linear 0.79799 0.42 0.03)	231 173 48
+color-mix(in display-p3,#d38034,#17d4bf)	144 171 125
+color(rec2020 0.05696 0.26651 0.38131)	0 87 114
+color-mix(in xyz-d65,#f0d68c,#f62761)	243 159 121
+color-mix(in xyz,#892dd9,#6b21d6)	123 39 216
+color-mix(in a98-rgb,#678d50,#0d157e)	59 83 105
+color-mix(in srgb-linear,color(prophoto-rgb 0.16 0.14837 0.35) 79%,#db8bc2)	109 79 136
+color(xyz-d50 0.628 0.1494 0.507)	255 0 221
+color(xyz-d50 0.68 0.31 0.22)	255 0 146
+color-mix(in xyz-d65,#3886b5,#413de9)	61 105 209
+color(xyz-d50 0.00497 0.60419 0.55)	0 255 209
+color(a98-rgb 0.588 0.0031 0.5606)	176 0 147
+color-mix(in a98-rgb,#7b48de,#79ea8c)	130 155 183
+color-mix(in srgb-linear,#89852d,#064f95)	99 110 112
+color-mix(in a98-rgb,#a9f57e,#2af714)	122 246 83
+color-mix(in display-p3,#7033c2,#72d5e1)	119 133 210
+color(xyz-d50 0.199 0.03 0.941)	95 0 255
+color-mix(in a98-rgb,#c031a6,#1dfc05)	157 154 109
+color-mix(in rec2020,color(rec2020 0.002 0.3555 0.19327) 26%,#d1f669)	143 212 94
+color-mix(in xyz-d50,color(xyz 0.689 0.5823 0.47) 23%,#9a5f0c)	188 121 88
+color(srgb-linear 0.1104 0.6186 0.2051)	93 206 125
+color(srgb-linear 0.31203 0.19 0.091)	152 121 85
+color-mix(in prophoto-rgb,#5a2749,#97abf0)	125 112 163
+color-mix(in a98-rgb,color(srgb-linear 0.6367 0.915 0.1122) 83%,#036d73)	180 223 99
+color-mix(in xyz-d50,#803112,#18113b)	94 37 44
+color(xyz-d50 0.66243 0.9674 0.394)	153 255 166
+color-mix(in srgb-linear,#90b590,#332d68)	110 135 126
+color(prophoto-rgb 0.5208 0.015 0.732)	179 0 212
+color-mix(in a98-rgb,#da7698,#7c1bb8)	172 74 168
+color(xyz-d65 0.501 0.16 0.801)	253 0 236
+color-mix(in rec2020,#37e4bd,#9faae1)	123 200 208
+color-mix(in display-p3,color(xyz-d65 0.3702 0.3488 0.801) 40%,#252653)	78 85 142
+color-mix(in xyz-d50,#384fa2,#17e357)	43 174 131
+color(prophoto-rgb 0.7135 0.9928 0.71)	130 255 183
+color(display-p3 0.392 0.426 0.48)	98 109 124
+color(xyz-d50 0.0216 0.05858 0.4623)	0 92 209
+color(srgb-linear 0.30127 0.86056 0.8444)	149 239 237
+color(rec2020 0.57 0.2856 0.2646)	185 74 80
+color-mix(in prophoto-rgb,color(display-p3 0.81 0.03233 0.1758) 5%,#8a2894)	144 38 143
+color-mix(in xyz-d65,color(display-p3 0.5727 0.84531 0.12) 35%,#d5db4a)	188 219 47
+color-mix(in rec2020,color(rec2020 0.7604 0.299 0.852) 21%,#49489a)	112 72 170
+color-mix(in xyz,#b08c78,#94200e)	163 104 87
+color-mix(in xyz-d65,#59f1f4,#86d68a)	114 228 200
+color-mix(in xyz-d65,#fad911,#d1330b)	231 162 14
+color(xyz-d50 0.15 0.70182 0.43)	0 255 180
+color-mix(in rec2020,#18dba6,#9082d4)	112 176 190
+color-mix(in rec2020,#90757e,#492d30)	109 82 88
+color-mix(in display-p3,color(xyz-d65 0.349 0.7048 0.61) 57%,#af7b53)	0 201 146
+color(xyz-d65 0.8584 0.749 0.78)	255 204 221
+color-mix(in a98-rgb,color(a98-rgb 0.0224 0.8026 0.381) 22%,#0a2082)	0 73 123
+color-mix(in xyz-d50,color(a98-rgb 0.7263 0.6154 0.99627) 59%,#2ed15f)	157 181 211
+color(rec2020 0.865 0.89306 0.041)	228 232 0
+color-mix(in prophoto-rgb,color(prophoto-rgb 0.06201 0.826 0.5161) 65%,#849643)	0 212 113
+color(xyz-d65 0.0201 0.81069 0.66945)	0 255 195
+color(prophoto-rgb 0.7 0.96 0.5533)	146 255 138
+color-mix(in xyz-d50,#8d8f7f,#f03c5c)	199 111 111
+color-mix(in xyz,#436668,#839427)	105 128 80
+color(xyz-d65 0.492 0.42 0.926)	185 160 246
+color(rec2020 0.38295 0.833 0.969)	0 226 252
+color-mix(in xyz,color(display-p3 0.5382 0.89 0.83819) 31%,#5050ba)	88 149 195
+color-mix(in prophoto-rgb,color(xyz-d65 0.315 0.3341 0.462) 83%,#3abc4c)	134 163 162
+color(a98-rgb 0.788 0.40443 0.952)	228 103 247
+color-mix(in a98-rgb,#518e6a,#511b5d)	87 86 100
+color-mix(in prophoto-rgb,#1a9313,#3a51e9)	68 117 150
+color-mix(in prophoto-rgb,color(xyz-d50 0.67957 0.134 0.3431) 61%,#b1daf5)	255 0 213
+color-mix(in display-p3,color(rec2020 0.713 0.2059 0.9988) 4%,#f48097)	243 124 156
+color-mix(in prophoto-rgb,color(display-p3 0.1345 0.16724 0.145) 14%,#b0c3a2)	159 177 147
+color-mix(in a98-rgb,#4698e6,#2a6345)	56 126 152
+color(display-p3 0.38 0.32226 0.6018)	100 81 158
+color-mix(in xyz-d65,#cf00bc,#a6a3ec)	188 119 214
+color-mix(in a98-rgb,#5e4876,#97fc5b)	127 164 108
+color(display-p3 0.39 0.6205 0.864)	78 160 226
+color-mix(in xyz,#acef9e,#ecf984)	207 244 146
+color(xyz-d65 0.48 0.738 0.712)	73 249 208
+color-mix(in a98-rgb,#7bc436,#969bd1)	138 176 137
+color-mix(in display-p3,color(srgb-linear 0.688 0.82 0.32606) 56%,#50543a)	156 168 112
+color-mix(in xyz,#6a4b38,#0aa39b)	77 129 119
+color-mix(in rec2020,color(prophoto-rgb 0.745 0.72 0.73675) 28%,#6edc59)	143 213 124
+color-mix(in xyz-d65,#991218,#b09251)	165 107 60
+color(srgb-linear 0.556 0.63245 0.4375)	197 208 177
+color(xyz 0.19 0.96782 0.86)	0 255 221
+color(srgb-linear 0.057 0.6771 0.86)	68 215 239
+color-mix(in xyz,color(xyz-d50 0.047 0.59762 0.93) 53%,#30808a)	0 218 223
+color(prophoto-rgb 0.61 0.9139 0.9)	0 249 235
+color-mix(in a98-rgb,color(xyz-d50 0.232 0.94 0.621) 47%,#bb6522)	0 203 122
+color(xyz 0.721 0.461 0.07)	255 114 39
+color-mix(in xyz,#a1a809,#0e5d74)	118 137 84
+color(prophoto-rgb 0.998 0.0272 0.89)	255 0 247
+color-mix(in prophoto-rgb,color(prophoto-rgb 0.52353 0.28033 0.915) 44%,#8faa02)	156 130 151
+color-mix(in prophoto-rgb,#8e7872,#bfe4ca)	168 177 160
+color-mix(in prophoto-rgb,#1634d5,#0e5003)	43 68 130
+color-mix(in xyz,color(xyz 0.06252 0.5281 0.2205) 49%,#926dd5)	0 194 170
+color-mix(in display-p3,#b53364,#7fa644)	158 111 87
+color-mix(in xyz,#178967,#cb3c6a)	150 107 105
+color-mix(in xyz-d65,#771a26,#2c4866)	91 55 78
+color(prophoto-rgb 0.9386 0.41 0.805)	255 57 224
+color(srgb-linear 0.6003 0.9661 0.6431)	203 251 210
+color(display-p3 0.90913 0.237 0.59932)	252 31 155
+color(rec2020 0.39489 0.32 0.693)	117 92 192
+color(xyz-d65 0.74 0.2835 0.01442)	255 0 0
+color-mix(in a98-rgb,color(a98-rgb 0.42725 0.81036 0.0265) 34%,#ab803b)	138 156 25
+color(a98-rgb 0.05496 0.2291 0.684)	0 56 179
+color-mix(in rec2020,#d8ecba,#09338c)	125 146 165
+color(xyz-d65 0.28029 0.46 0.83118)	0 207 231
+color(xyz 0.7287 0.09 0.63638)	255 0 217
+color(xyz-d50 0.7631 0.8882 0.21)	238 251 107
+color-mix(in a98-rgb,#727b34,#89b893)	126 154 101
+color(a98-rgb 0.88 0.26 0.77351)	255 64 202
+color(xyz-d65 0.3301 0.87 0.81)	0 255 217
+color-mix(in srgb-linear,color(rec2020 0.9941 0.0899 0.5364) 62%,#5f447d)	255 0 142
+color(display-p3 0.229 0.145 0.77)	62 36 204
+color(srgb-linear 0.52895 0.51233 0.39997)	192 190 170
+color-mix(in a98-rgb,#78f3e5,#08c057)	80 218 160
+color(xyz-d50 0.549 0.37562 0.5432)	237 124 220
+color-mix(in display-p3,#af1b52,#fba2d2)	214 98 146
+color-mix(in xyz-d65,#d2237a,#7b95c2)	174 111 163
+color(srgb-linear 0.649 0.4363 0.6)	211 176 203
+color(xyz-d50 0.732 0.165 0.1843)	255 0 143
+color-mix(in xyz-d50,#7ed892,#ecb811)	191 201 107
+color(xyz-d50 0.1635 0.5 0.49)	0 233 201
+color-mix(in a98-rgb,color(xyz 0.9752 0.41299 0.28807) 65%,#a4cc47)	255 0 122
+color-mix(in xyz-d50,#e674a7,#ceea0d)	218 187 122
+color(xyz-d50 0.26 0.2713 0.2724)	135 143 157
+color(xyz 0.35684 0.66 0.507)	0 245 174
+color(xyz-d50 0.105 0.91 0.68)	0 255 225
+color-mix(in display-p3,#71af42,#12f363)	85 209 83
+color(srgb-linear 0.7 0.774 0.169)	218 228 114
+color(xyz-d65 0.1272 0.0148 0.67)	67 0 220
+color(xyz-d65 0.373 0.7462 0.6013)	0 255 188
+color(rec2020 0.0989 0.03848 0.43)	36 16 129
+color-mix(in xyz,color(srgb-linear 0.45 0.87167 1) 83%,#263ca9)	165 222 243
+color-mix(in xyz,#908aa8,#de6e88)	188 125 153
+color-mix(in display-p3,#dc2497,#734ce2)	168 60 189
+color-mix(in a98-rgb,#3cdf0f,#c3a989)	145 196 89
+color(xyz 0.9649 0.5275 0.0269)	255 67 0
+color-mix(in display-p3,color(xyz 0.4615 0.907 0.48) 48%,#296f98)	0 194 157
+color-mix(in prophoto-rgb,#1f55c6,#9af10c)	118 169 140
+color(xyz 0.6644 0.743 0.462)	229 227 165
+color(xyz 0.83 0.93477 0.58)	251 252 182
+color-mix(in display-p3,color(rec2020 0.155 1 0.3762) 42%,#0bdf8c)	0 242 116
+color-mix(in display-p3,#e7b112,#1397de)	142 165 138
+color-mix(in a98-rgb,#5a1c35,#3ab936)	91 109 56
+color-mix(in xyz,#ac87c9,#664cc8)	143 110 201
+color-mix(in display-p3,#d7c873,#28fb9a)	149 226 135
+color(xyz 0.8065 0.1067 0.6312)	255 0 217
+color(display-p3 0.523 0.88149 0.4562)	97 228 101
+color-mix(in xyz,#0f6dd1,#220dfd)	26 79 232
+color(srgb-linear 0.5374 0.779 0.9111)	194 228 245
+color-mix(in xyz,#c6f74e,#19558e)	146 189 116
+color(xyz-d50 0.27472 0.5802 0.98935)	0 241 255
+color-mix(in xyz,color(xyz-d65 0.347 0.86 0.1597) 35%,#69d4b2)	0 241 147
+color(srgb-linear 0.11682 0.34 0.853)	96 158 238
+color(srgb-linear 0.02 0.52 0.595)	39 191 203
+color(prophoto-rgb 0.992 0.23965 0.98)	255 0 255
+color(rec2020 0.11 0.45 0.966)	0 132 255
+color(rec2020 0.17009 0.5177 0.39037)	0 150 110
+color(display-p3 0.549 0.5114 0.145)	142 130 0
+color(srgb-linear 0.99831 0.7085 0.37043)	255 219 164
+color-mix(in rec2020,#00fb91,#247a06)	33 187 84
+color(prophoto-rgb 0.95554 0.1498 0.45565)	255 0 142
+color(xyz-d50 0.12 0.7901 0.98)	0 255 255
+color-mix(in a98-rgb,#8dc906,#089d5c)	92 179 60
+color-mix(in xyz-d50,#059ed6,#b5c82a)	132 181 159
+color(prophoto-rgb 0.156 0.72 0.1193)	0 214 0
+color-mix(in prophoto-rgb,#aa5818,#ca8bf0)	190 114 150
+color(prophoto-rgb 0.04 0.81 0.13826)	0 236 0
+color(xyz-d65 0.445 0.97 0.66)	0 255 192
+color-mix(in xyz-d65,color(rec2020 0.3354 0.58662 0.87) 68%,#5ce7ee)	1 189 234
+color(xyz-d65 0.6208 0.22 0.18178)	255 0 118
+color-mix(in xyz-d50,#2391de,#5cfe15)	70 209 164
+color-mix(in xyz,#3da703,#f0a4eb)	180 166 173
+color-mix(in xyz,color(xyz-d65 0.9266 0.28 0.316) 4%,#4ca5c7)	113 159 197
+color-mix(in xyz-d65,#94add2,#2f4b72)	112 135 171
+color(prophoto-rgb 0.45644 0.2892 0.53177)	153 78 161
+color(display-p3 0.55 0.4992 0.02183)	143 127 0
+color(a98-rgb 0.639 0.6836 0.86527)	160 176 223
+color(prophoto-rgb 0.67 0.858 0.327)	169 234 52
+color(srgb-linear 0.59 0.501 0.17)	202 188 115
+color(xyz 0.499 0.577 0.16)	211 204 80
+color-mix(in srgb-linear,color(rec2020 0.148 0.97336 0.38398) 49%,#ff19cb)	140 192 159
+color-mix(in xyz-d65,#6d77ec,#a9d934)	143 177 176
+color(srgb-linear 0.4567 0.0126 0.195)	180 29 122
+color(rec2020 0.63835 0.7945 0.3141)	150 213 67
+color-mix(in display-p3,#3db5ea,#546980)	76 143 181
+color-mix(in xyz-d50,#12426f,#dc6d65)	162 91 106
+color-mix(in xyz-d50,#6ade84,#21e9c3)	80 228 167
+color-mix(in display-p3,color(display-p3 0.503 0.267 0.2403) 62%,#645f0e)	124 76 44
+color(xyz-d50 0.28 0.895 0.583)	0 255 209
+color(srgb-linear 0.19 0.38 0.3034)	121 166 150
+color(a98-rgb 0.05 0.14969 0.34)	0 33 88
+color(rec2020 0.598 0.4526 0.5834)	179 123 162
+color(xyz-d50 0.742 0.15397 0.4332)	255 0 207
+color-mix(in xyz-d50,color(xyz-d50 0.80973 0.58881 0.64) 51%,#d0ff26)	250 214 175
+color-mix(in srgb-linear,#f4fd1b,#0b975b)	180 210 68
+color-mix(in a98-rgb,#467203,#ebfc37)	155 184 30
+color-mix(in a98-rgb,color(display-p3 0.306 0.1223 0.32) 9%,#3b6fc6)	64 104 188
+color-mix(in xyz,#454d73,#1b0f7c)	53 56 120
+color-mix(in xyz-d65,color(xyz-d65 0.676 0.945 0.423) 29%,#62755e)	134 180 113
+color-mix(in a98-rgb,#d808b2,#5aba14)	173 101 112
+color-mix(in prophoto-rgb,#ecdf33,#9a0f75)	201 140 97
+color-mix(in xyz-d50,#7711a1,#07f402)	86 180 117
+color(xyz 0.3826 0.6124 0.797)	0 233 223
+color-mix(in xyz,color(rec2020 0.46 0.73949 0.246) 53%,#064ef6)	42 160 178
+color-mix(in a98-rgb,#2a3659,#2e8a2c)	47 97 69
+color(rec2020 0.79161 0.48881 0.711)	238 124 193
+color-mix(in srgb-linear,#4e2c72,#e8160d)	177 35 83
+color(rec2020 0.4205 0.95 0.27273)	0 255 19
+color-mix(in prophoto-rgb,#afee98,#75cdaf)	148 222 164
+color-mix(in xyz,color(srgb-linear 0.17 0.69554 0.009) 67%,#f8c387)	174 210 83
+color-mix(in srgb-linear,color(xyz 0.25 0.2 0.56286) 32%,#77bab7)	123 167 188
+color(xyz-d50 0.79 0.53119 0.68)	255 141 242
+color(xyz 0.1878 0.123 0.91983)	0 83 250
+color-mix(in xyz-d65,color(xyz-d65 0.37 0.51 0.684) 87%,#a55087)	95 197 202
+color(prophoto-rgb 0.63193 0.7951 0.63)	143 220 170
+color-mix(in prophoto-rgb,color(xyz 0.8083 0.52 0.61957) 50%,#87478a)	226 101 171
+color-mix(in xyz-d50,#5fee26,#f3bf3c)	188 216 50
+color-mix(in xyz-d65,#c1516f,#19509e)	142 81 137
+color-mix(in prophoto-rgb,color(rec2020 0.17 0.85796 0.11) 3%,#e85213)	227 90 17
+color-mix(in xyz,color(srgb-linear 0.2867 0.846 0.58) 69%,#e880ad)	178 211 192
+color(srgb-linear 0.7824 0.703 0.0296)	229 218 48
+color(xyz-d50 0.36 0.396 0.2899)	159 173 158
+color(prophoto-rgb 0.301 0.70816 0.47)	0 209 128
+color-mix(in xyz,#f6658e,#4b5b7a)	187 96 132
+color-mix(in display-p3,#745828,#b8bb54)	150 138 62
+color-mix(in a98-rgb,#1cfc02,#40b8f8)	53 218 150
+color(display-p3 0.86 0.85 0.18)	220 217 0
+color(rec2020 0.16 0.0443 0.22)	67 17 75
+color-mix(in a98-rgb,#85b463,#464db6)	102 129 142
+color(rec2020 0.96 0.64133 0.46605)	255 161 123
+color-mix(in prophoto-rgb,color(xyz-d50 0.47 0.793 0.97) 52%,#ed6f7c)	153 200 209
+color-mix(in xyz-d65,#5d0bfa,#92c99e)	123 147 211
+color-mix(in a98-rgb,#167dc5,#0e4450)	18 97 140
+color(rec2020 0.14711 0.95 0.48)	0 255 117
+color-mix(in display-p3,#d81fda,#d7b302)	218 111 135
+color(display-p3 0.8844 0.59 0.59278)	238 146 149
+color-mix(in display-p3,color(xyz 0.82359 0.246 0.0662) 72%,#7e6326)	255 0 62
+color(a98-rgb 0.55702 0.248 0.28317)	163 61 71
+color-mix(in rec2020,#c86b9a,#8fb396)	176 145 152
+color-mix(in a98-rgb,#903afe,#851c5c)	139 43 175
+color-mix(in xyz-d50,color(xyz-d50 0.71 0.784 0.7) 85%,#0f59d5)	191 221 235
+color-mix(in prophoto-rgb,#b727a7,#e3d131)	210 139 124
+color(display-p3 0.013 0.183 0.8861)	0 48 235
+color-mix(in xyz-d50,color(xyz 0.16576 0.29 0.25) 46%,#dfbed5)	166 180 180
+color-mix(in srgb-linear,#5db07b,#096d36)	67 147 96
+color(xyz 0.565 0.77 0.77)	140 247 216
+color-mix(in xyz-d50,#4ead3c,#43bc11)	73 181 44
+color-mix(in xyz-d50,#5f74cb,#716c97)	104 112 179
+color-mix(in display-p3,#a230d3,#89672a)	150 77 131
+color(a98-rgb 0.228 0.3165 0.5187)	41 80 135
+color-mix(in xyz,color(rec2020 0.8278 0.9151 0.398) 100%,#34294a)	208 239 87
+color(srgb-linear 0.346 0.9084 0.39)	159 244 168
+color(srgb-linear 0.834 0.493 0.474)	235 186 183
+color-mix(in xyz,#02753a,#dfec15)	164 189 44
+color(display-p3 0.9645 0.82 0.87)	253 207 222
+color-mix(in a98-rgb,#705406,#1a0f88)	70 50 78
+color-mix(in xyz,color(xyz-d65 0.8 0.011 0.76) 55%,#aca6e7)	255 0 234
+color-mix(in rec2020,color(srgb-linear 0.74 0.2756 0.447) 68%,#a39d56)	205 148 150
+color-mix(in xyz-d50,color(srgb-linear 0.29 0.8356 0.497) 28%,#415976)	97 150 142
+color(xyz-d65 0.84 0.532 0.458)	255 124 174
+color-mix(in a98-rgb,#879c86,#ce5329)	175 120 89
+color-mix(in prophoto-rgb,#7e96be,#83648a)	130 126 165
+color(display-p3 0.22233 0.61757 0.18)	0 160 8
+color-mix(in xyz-d65,color(xyz 0.35 0.78 0.1645) 92%,#703059)	0 255 56
+color(display-p3 0.142 0.625 0.2)	0 162 23
+color-mix(in prophoto-rgb,#7b442a,#d718eb)	173 55 151
+color-mix(in srgb-linear,color(xyz-d50 0.8604 0.518 0.61) 94%,#32b952)	255 121 226
+color(xyz 0.683 0.66099 0.903)	224 206 238
+color-mix(in xyz-d65,color(xyz 0.624 0.79 0.3974) 26%,#5238e7)	129 140 213
+color(rec2020 0.28855 0.777 0.32)	0 214 74
+color-mix(in rec2020,color(xyz-d65 0.6454 0.67 0.7472) 32%,#fbe0cd)	240 220 209
+color(srgb-linear 0.51845 0.764 0.698)	191 226 218
+color(display-p3 0.481 0.727 0.51)	101 187 124
+color(display-p3 0.79 0.04 0.056)	220 0 0
+color-mix(in a98-rgb,#4ad8fa,#514240)	87 143 159
+color-mix(in xyz,#5f568d,#7df9ec)	111 191 196
+color-mix(in display-p3,color(xyz-d50 0.29577 0.23 0.65) 71%,#ba5dd0)	149 109 232
+color-mix(in prophoto-rgb,#5539cf,#1007c6)	60 37 203
+color-mix(in xyz,#09a35c,#dde4b6)	162 199 146
+color-mix(in a98-rgb,#9c804f,#962c13)	155 87 50
+color-mix(in rec2020,#7d6b3e,#e25df3)	178 102 157
+color-mix(in display-p3,#ff4cd0,#18667c)	151 93 166
+color(rec2020 0.353 0.83319 0.58642)	0 227 153
+color(xyz-d50 0.963 0.6431 0.8875)	255 153 255
+color(srgb-linear 0.97 0.44 0.08135)	252 177 81
+color(srgb-linear 0.178 0.6622 0.12)	117 213 97
+color-mix(in a98-rgb,color(srgb-linear 0.7589 0.626 0.61175) 98%,#0fd6fe)	223 207 206
+color(srgb-linear 0.3639 0.7419 0.641)	163 224 210
+color(xyz-d65 0.83 0.837 0.09263)	255 227 0
+color-mix(in display-p3,color(prophoto-rgb 0.77341 0.10688 0.706) 57%,#d77f34)	246 0 145
+color-mix(in xyz-d50,#e33cb2,#80b307)	186 136 130
+color(a98-rgb 0.415 0.92117 0.62)	0 236 155
+color(xyz-d50 0.7248 0.7845 0.444)	229 232 187
+color(rec2020 0.87258 0.3556 0.26)	255 72 72
+color(xyz 0.294 0.9968 0.55)	0 255 169
+color-mix(in rec2020,#207771,#1dc879)	33 160 118
+color-mix(in prophoto-rgb,color(xyz-d50 0.47 0.09 0.12963) 75%,#6e30bb)	246 0 138
+color(xyz-d50 0.76 0.4526 0.86)	255 109 255
+color-mix(in display-p3,#2095e9,#d8889e)	137 143 196
+color(prophoto-rgb 0.2938 0.8765 0.052)	0 249 0
+color(a98-rgb 0.7829 0.0437 0.17)	233 3 40
+color(display-p3 0.6245 0.6 0.74705)	161 153 194
+color(display-p3 0.8643 0.474 0.509)	236 114 128
+color(xyz-d50 0.8638 0.31 0.86)	255 0 255
+color-mix(in xyz-d65,#191622,#388b6d)	43 102 82
+color-mix(in prophoto-rgb,#513c49,#f1574c)	169 75 75
+color-mix(in prophoto-rgb,#3ec0e5,#46d045)	75 200 161
+color-mix(in display-p3,#30a56f,#7666df)	91 134 169
+color-mix(in prophoto-rgb,#6e7a46,#5deb67)	107 181 87
+color(xyz-d65 0.08672 0.21805 0.45954)	0 158 178
+color(xyz-d50 0.514 0.31794 0.33)	248 96 175
+color-mix(in rec2020,#dee5d4,#35f3ff)	160 236 234
+color(prophoto-rgb 0.7013 0.382 0.292)	245 88 87
+color-mix(in prophoto-rgb,color(rec2020 0.05 0.81 0.8979) 60%,#4a96ef)	0 195 237
+color(a98-rgb 0.91926 0.6438 0.1072)	255 166 0
+color-mix(in xyz,#0748d4,#6d8bc1)	79 112 203
+color(xyz-d50 0.25273 0.84659 0.4382)	0 255 177
+color(srgb-linear 0.41368 0.308 0.47)	172 151 182
+color(xyz-d50 0.7308 0.804 0.4958)	224 236 198
+color(xyz 0.9646 0.3038 0.868)	255 0 245
+color-mix(in a98-rgb,#932e98,#7346cc)	132 58 178
+color(rec2020 0.8909 0.69 0.51)	255 177 134
+color(a98-rgb 0.604 0.0725 0.7697)	181 10 201
+color(xyz-d50 0.0665 0.3333 0.589)	0 202 225
+color(srgb-linear 0.119 0.3784 0.32044)	97 165 153
+color(rec2020 0.2141 0.077 0.2828)	82 27 91
+color-mix(in srgb-linear,color(rec2020 0.41679 0.18 0.0481) 96%,#b811b1)	146 48 40
+color-mix(in prophoto-rgb,#e1101c,#b74f7d)	206 57 83
+color(prophoto-rgb 0.3337 0.4285 0.176)	93 133 35
+color-mix(in rec2020,#579ac6,#bd10ea)	151 101 217
+color-mix(in a98-rgb,#e5110e,#ebc0a6)	237 108 93
+color-mix(in srgb-linear,color(rec2020 0.89686 0.709 0.522) 63%,#bbb499)	234 181 143
+color-mix(in xyz,color(srgb-linear 0.24 0.83864 0.182) 36%,#4fc251)	103 210 96
+color-mix(in display-p3,#3df22b,#e95175)	170 165 91
+color(display-p3 0.06 0.86 0.58646)	0 223 144
+color-mix(in srgb-linear,#764f78,#b7bade)	155 145 180
+color-mix(in xyz,#8c0c9e,#37175f)	108 18 131
+color-mix(in xyz-d50,color(display-p3 0.013 0.962 0.01445) 46%,#c2ae16)	123 213 0
+color-mix(in xyz-d65,#bdf237,#0e8c51)	139 200 69
+color(srgb-linear 0.7767 0.73413 0.60865)	228 223 205
+color-mix(in rec2020,color(xyz-d65 0.1642 0.099 0.04195) 47%,#3f5925)	115 73 44
+color(display-p3 0.151 0.73761 0.25)	0 191 34
+color(srgb-linear 0.9511 0.89 0.3626)	249 242 162
+color(display-p3 0.4818 0.0488 0.92437)	135 0 245
+color(rec2020 0.343 0.25569 0.33224)	112 77 101
+color(xyz-d50 0.488 0.61615 0.1316)	182 219 79
+color-mix(in rec2020,#73f630,#725930)	123 169 52
+color-mix(in xyz-d50,#75cd69,#418b6f)	95 176 108
+color(xyz-d65 0.02 0.01 0.33951)	0 31 161
+color-mix(in xyz-d65,color(prophoto-rgb 0.63 0.89 0.898) 97%,#d56a4f)	70 240 232
+color-mix(in srgb-linear,#ca0a14,#90a7b8)	176 122 135
+color-mix(in xyz-d50,#f91e03,#cec018)	229 142 16
+color-mix(in xyz,#0f0fa2,#110f3d)	16 15 125
+color-mix(in xyz-d65,color(prophoto-rgb 0.595 0.03 0.992) 27%,#498894)	118 110 192
+color-mix(in xyz-d65,#d00229,#e7e9fb)	220 171 186
+color(prophoto-rgb 0.62 0.77 0.90752)	107 214 241
+color-mix(in xyz,#b9109e,#c6bf1e)	192 140 117
+color(a98-rgb 0.07041 0.00459 0.7001)	13 0 183
+color-mix(in rec2020,#bce99b,#5e93ff)	145 191 208
+color-mix(in xyz,color(rec2020 0.0466 0.674 0.563) 67%,#ab6393)	0 167 151
+color(prophoto-rgb 0.84 0.325 0.251)	255 0 75
+color(a98-rgb 0.66253 0.44 0.13101)	187 113 15
+color(prophoto-rgb 0.39208 0.8899 0.6496)	0 250 171
+color(a98-rgb 0.613 0.81 0.563)	131 208 141
+color-mix(in display-p3,#509aff,#feca43)	171 178 170
+color(srgb-linear 0.6467 0.19329 0.7962)	210 122 231
+color-mix(in xyz-d50,#ddfa4d,#8e6171)	187 194 97
+color-mix(in a98-rgb,#6c2efe,#8cc637)	129 124 163
+color-mix(in rec2020,#e07645,#4f408b)	155 92 108
+color-mix(in a98-rgb,#843f99,#ea3e31)	184 62 102
+color(display-p3 0.2 0.996 0.5792)	0 255 136
+color(xyz-d65 0.92 0.875 0.07742)	255 225 0
+color-mix(in a98-rgb,color(rec2020 0.84909 0.8095 0.53) 0%,#60a15d)	96 161 93
+color-mix(in xyz-d65,#ffc743,#a2364a)	215 150 71
+color(a98-rgb 0.05 0.9657 0.4638)	0 247 109
+color-mix(in srgb-linear,color(rec2020 0.8963 0.1022 0.37) 38%,#082840)	187 0 84
+color-mix(in a98-rgb,#720590,#62c8ca)	122 106 174
+color(xyz 0.75 0.71563 0.6218)	255 210 196
+color-mix(in xyz-d50,#da7129,#61567e)	172 101 95
+color-mix(in rec2020,#e8fd4c,#50b308)	162 216 48
+color-mix(in display-p3,#441424,#04f47e)	72 133 82
+color-mix(in xyz-d65,#b81765,#2c817a)	138 95 112
+color-mix(in rec2020,#94473c,#8e7750)	146 96 70
+color-mix(in srgb-linear,#5e7bfb,#24b5c5)	72 156 226
+color(rec2020 0.069 0.76792 0.988)	0 212 255
+color(xyz 0.4 0.73001 0.49)	0 255 168
+color-mix(in xyz,#843716,#d21f0e)	177 45 18
+color(a98-rgb 0.472 0.92 0.0862)	0 235 0
+color(xyz-d65 0.8173 0.747 0.11598)	255 206 34
+color-mix(in a98-rgb,#98b754,#f694ef)	202 166 165
+color(rec2020 0.673 0.837 0.715)	151 222 187
+color(xyz-d50 0.052 0.059 0.745)	0 83 255
+color(rec2020 0.99 0.56 0.66)	255 134 177
+color-mix(in prophoto-rgb,#2e5cf1,#791d59)	102 65 171
+color-mix(in xyz-d65,color(xyz-d50 0.59 0.653 0.933) 60%,#9692ec)	154 194 255
+color(a98-rgb 0.35 0.6763 0.016)	0 174 0
+color-mix(in display-p3,#68a22f,#6f6865)	109 133 77
+color(display-p3 0.539 0.5806 0.39)	135 148 93
+color-mix(in xyz-d50,#106a03,#efac73)	176 144 83
+color(prophoto-rgb 0.87 0.271 0.80879)	255 0 227
+color(a98-rgb 0.2846 0.93 0.5606)	0 238 138
+color(xyz-d65 0.491 0.6457 0.01127)	202 223 0
+color(xyz-d65 0.2593 0.0041 0.98421)	158 0 255
+color(rec2020 0.12 0.27 0.21561)	0 87 69
+color(prophoto-rgb 0.9367 0.1761 0.04)	255 0 0
+color-mix(in prophoto-rgb,#a6bd42,#b54a6a)	177 138 91
+color-mix(in prophoto-rgb,#0a9308,#464aa7)	64 113 110
+color-mix(in display-p3,#2a0082,#6bf54b)	82 123 113
+color(srgb-linear 0.05 0.7707 0.70424)	63 227 218
+color-mix(in xyz-d65,#ffadce,#0f3d2f)	188 132 154
+color-mix(in xyz-d65,#97ea59,#445b43)	119 181 79
+color-mix(in xyz-d65,#974892,#45e9cd)	119 177 179
+color-mix(in display-p3,#19dd51,#d5eeec)	139 230 162
+color-mix(in srgb-linear,#c43c77,#c7c124)	198 146 90
+color(rec2020 0.762 0.24154 0.77011)	241 19 210
+color(rec2020 0.201 0.3 0.56924)	20 93 162
+color-mix(in xyz-d65,#263ed7,#3e4c67)	52 69 171
+color-mix(in srgb-linear,color(rec2020 0.40387 0.25792 0.87742) 1%,#08f910)	14 248 31
+color-mix(in rec2020,#7ed6a5,#0fe7d6)	92 223 190
+color(xyz-d50 0.9745 0.46 0.40531)	255 0 193
+color-mix(in srgb-linear,#507cd3,#eb08cb)	180 90 207
+color-mix(in srgb-linear,#511e46,#553dd4)	83 48 162
+color-mix(in rec2020,#8bcb31,#c79b03)	173 180 31
+color-mix(in xyz,#dae681,#a5728e)	194 184 136
+color(xyz 0.9825 0.556 0.7372)	255 98 221
+color(prophoto-rgb 0.226 0.918 0.42)	0 255 94
+color-mix(in xyz-d65,#e93d92,#36f8b6)	174 186 165
+color-mix(in rec2020,#88c4f7,#10cf08)	99 202 152
+color(prophoto-rgb 0.686 0.3373 0.4728)	237 68 143
+color(xyz-d50 0.6124 0.94667 0.81729)	0 255 252
+color-mix(in a98-rgb,color(display-p3 0.34737 0.4564 0.8) 82%,#642e01)	86 105 175
+color-mix(in rec2020,#56ca60,#744ae1)	113 141 167
+color(prophoto-rgb 0.907 0.94212 0.1616)	255 245 0
+color-mix(in rec2020,#0f5a13,#a3b9f8)	99 138 141
+color-mix(in display-p3,color(a98-rgb 0.7848 0.0296 0.078) 74%,#b702a8)	221 2 64
+color-mix(in a98-rgb,color(xyz-d50 0.1492 0.53 0.532) 10%,#38f215)	0 242 53
+color(a98-rgb 0.55 0.48 0.51462)	148 123 133
+color(rec2020 0.3813 0.6 0.59)	42 168 161
+color-mix(in srgb-linear,color(srgb-linear 0.097 0.264 0.335) 61%,#bdc701)	139 166 125
+color(prophoto-rgb 0.2699 0.98 0.0937)	0 255 0
+color(srgb-linear 0.58 0.825 0.62)	200 234 206
+color-mix(in rec2020,color(display-p3 0.92 0.7141 0.528) 76%,#668040)	212 167 112
+color(xyz 0.054 0.65 0.6503)	0 255 197
+color-mix(in a98-rgb,#ff1753,#a6cbf4)	222 116 165
+color(xyz 0.323 0.5977 0.5093)	0 235 176
+color-mix(in xyz-d65,#a723dc,#f92a33)	213 39 165
+color-mix(in srgb-linear,#3b31df,#d4e421)	160 170 165
+color(a98-rgb 0.5364 0.7633 0.0943)	103 196 0
+color(rec2020 0.28 0.967 0.59967)	0 255 152
+color(display-p3 0.891 0.33 0.19393)	246 69 29
+color-mix(in display-p3,#9b553a,#c380af)	175 107 118
+color(srgb-linear 0.71 0.049 0.66792)	219 63 213
+color-mix(in xyz-d50,color(xyz 0.672 0.933 0.865) 27%,#480347)	102 150 137
+color-mix(in xyz,color(rec2020 0.499 0.311 0.872) 75%,#62d2ee)	140 131 236
+color-mix(in rec2020,color(rec2020 0.32 0.288 0.5923) 80%,#d9df26)	121 115 149
+color-mix(in display-p3,color(display-p3 0.1491 0.09 0.712) 62%,#a0c53d)	87 89 149
+color(prophoto-rgb 0.913 0.881 0.483)	255 229 119
+color-mix(in prophoto-rgb,#e36077,#14bef9)	171 148 188
+color(a98-rgb 0.57778 0.8662 0.189)	100 222 0
+color(xyz 0.24 0.36494 0.72937)	0 185 219
+color(xyz 0.6333 0.515 0.5845)	252 165 195
+color-mix(in xyz-d50,#0428f7,#74c2da)	84 144 233
+color(xyz-d65 0.9621 0.3032 0.733)	255 0 227
+color-mix(in srgb-linear,#08f4e6,#f3c777)	179 223 185
+color-mix(in display-p3,color(xyz-d50 0.1129 0.63364 0.504) 7%,#8fb4c8)	107 187 200
+color-mix(in rec2020,color(xyz 0.79043 0.9366 0.36565) 86%,#6b9122)	229 240 121
+color(a98-rgb 0.65 0.28 0.629)	190 70 164
+color-mix(in a98-rgb,color(srgb-linear 0.5823 0.56 0.18) 13%,#597ee0)	105 135 211
+color-mix(in xyz,#660035,#b01e47)	145 19 63
+color-mix(in srgb-linear,#703219,#1acbb4)	83 152 133
+color-mix(in display-p3,#9e8754,#e1350f)	193 97 55
+color(xyz-d65 0.078 0.15472 0.07)	0 128 61
+color(a98-rgb 0.0864 0.6553 0.40909)	0 169 101
+color(a98-rgb 0.2145 0.278 0.25)	42 69 61
+color-mix(in xyz,#ef6c9d,#902fb6)	199 84 170
+color-mix(in rec2020,#153ed1,#1b37ce)	24 59 208
+color-mix(in xyz-d65,#c7da04,#52c2fc)	155 206 185
+color-mix(in a98-rgb,#2b4270,#b11406)	117 43 61
+color(xyz-d65 0.49982 0.302 0.57)	240 91 199
+color-mix(in rec2020,#cc452b,#c43f79)	200 66 85
+color(prophoto-rgb 0.29131 0.8707 0.0692)	0 248 0
+color(a98-rgb 0.284 0.01 0.11259)	84 0 23
+color(xyz-d65 0.1865 0.8961 0.9257)	0 255 232
+color-mix(in xyz,#d3457d,#767cb3)	173 101 155
+color(a98-rgb 0.787 0.28102 0.455)	231 70 118
+color-mix(in xyz-d50,#3cbfcc,#d748d1)	162 147 207
+color(xyz-d65 0.76 0.3764 0.5203)	255 0 190
+color-mix(in xyz,#23c5b5,#040240)	24 144 139
+color-mix(in xyz-d65,color(rec2020 0.27 0.49255 0.27) 54%,#bd749a)	132 131 120
+color-mix(in display-p3,color(xyz-d50 0.28 0.08 0.58799) 79%,#2963b2)	154 0 223
+color(xyz 0.663 0.7834 0.1287)	241 235 30
+color-mix(in display-p3,#75aacf,#4a5b7d)	96 131 166
+color-mix(in xyz,#d509e9,#99d5a8)	186 156 204
+color-mix(in display-p3,color(display-p3 0.54229 0.97 0.45) 1%,#4e61f9)	78 99 248
+color(a98-rgb 0.12 0.087 0.2)	28 15 48
+color-mix(in srgb-linear,#ffe32c,#022efe)	188 169 189
+color(xyz 0.519 0.72 0.3062)	174 239 125
+color(a98-rgb 0.88461 0.2664 0.3798)	255 66 98
+color(xyz-d50 0.894 0.22 0.81)	255 0 255
+color-mix(in a98-rgb,#a9fb41,#28cd97)	116 228 112
+color-mix(in prophoto-rgb,color(prophoto-rgb 0.5134 0.50644 0.25361) 86%,#af7d62)	166 144 69
+color(a98-rgb 0.762 0.1676 0.235)	226 38 58
+color-mix(in a98-rgb,color(prophoto-rgb 0.8683 0.95 0.62337) 2%,#d22fb2)	211 51 178
+color-mix(in srgb-linear,#00be40,#d3ccab)	155 197 132
+color-mix(in rec2020,color(a98-rgb 0.9956 0.1389 0.014) 86%,#d28116)	255 55 3
+color(rec2020 0.98 0.41137 0.876)	255 80 234
+color-mix(in rec2020,#779230,#e65467)	180 119 79
+color-mix(in xyz-d65,#57c538,#186aae)	65 160 132
+color-mix(in display-p3,color(xyz-d65 0.67403 0.43252 0.904) 86%,#4c9d2a)	239 128 218
+color(xyz-d65 0.51348 0.4315 0.424)	230 155 167
+color-mix(in prophoto-rgb,#284ccf,#dc5536)	159 81 141
+color-mix(in xyz-d65,#9a5981,#1a2a27)	114 70 97
+color-mix(in xyz-d65,#f25292,#a52f85)	208 67 140
+color(rec2020 0.31681 0.617 0.633)	0 173 172
+color(display-p3 0.405 0.4213 0.0336)	102 108 0
+color-mix(in rec2020,color(xyz-d65 0.35866 0.286 0.15832) 31%,#119e1d)	111 148 57
+color(srgb-linear 0.2954 0.9727 0.4967)	148 252 187
+color-mix(in a98-rgb,#94c980,#21e8c3)	109 217 162
+color-mix(in srgb-linear,#6622ed,#742f69)	109 41 187
+color(prophoto-rgb 0.96093 0.294 0.6946)	255 0 200
+color-mix(in a98-rgb,#976313,#c2be83)	173 145 78
+color-mix(in rec2020,#095be2,#8c7708)	98 106 134
+color(srgb-linear 0.572 0.19283 0.4219)	199 121 174
+color(xyz-d50 0.11 0.982 0.66)	0 255 219
+color-mix(in rec2020,#61fded,#798c46)	117 197 157
+color-mix(in rec2020,#b21d29,#49be2d)	147 121 47
+color-mix(in display-p3,#008fe8,#063ada)	6 101 225
+color-mix(in xyz-d50,#6b2b40,#4271c4)	89 87 149
+color-mix(in prophoto-rgb,color(xyz-d65 0.5084 0.049 0.88945) 9%,#e7b56d)	240 153 128
+color-mix(in xyz,#b2dc85,#ee633f)	211 173 105
+color-mix(in display-p3,#c672fa,#a178c6)	180 117 224
+color-mix(in srgb-linear,color(prophoto-rgb 0.9384 0.2255 0.19945) 85%,#b631a1)	255 0 86
+color-mix(in rec2020,#049f53,#de6530)	151 133 67
+color-mix(in xyz-d50,#0cf2be,#98e003)	111 233 139
+color-mix(in display-p3,color(xyz 0.254 0.5 0.02883) 85%,#689780)	68 207 0
+color-mix(in xyz-d65,#ff6c10,#d97bd2)	237 116 154
+color(xyz 0.8112 0.5494 0.25)	255 138 123
+color(xyz 0.4027 0.74 0.02779)	109 255 0
+color(prophoto-rgb 0.56 0.66927 0.52)	142 190 144
+color-mix(in prophoto-rgb,#8f3c29,#176cd4)	114 86 137
+color-mix(in a98-rgb,color(rec2020 0.5984 0.543 0.45) 64%,#8889dd)	159 144 160
+color(display-p3 0.6844 0.84754 0.82491)	163 218 211
+color-mix(in a98-rgb,#ee7dc8,#b5fa02)	216 188 125
+color(xyz 0.94617 0.66 0.03)	255 154 0
+color-mix(in xyz-d50,#0419a7,#649aad)	72 113 170
+color-mix(in a98-rgb,#aff149,#4b7cb0)	126 183 129
+color-mix(in display-p3,color(prophoto-rgb 0.58065 0.821 0.4641) 63%,#58081a)	114 149 85
+color(rec2020 0.393 0.29793 0.42186)	125 87 123
+color-mix(in prophoto-rgb,#728bfa,#cb3fb5)	168 106 216
+color(xyz-d65 0.28025 0.3826 0.2375)	124 180 120
+color-mix(in display-p3,#312ddd,#b73ffa)	117 55 236
+color(display-p3 0.26 0.74277 0.16)	0 193 0
+color(a98-rgb 0.4587 0.62935 0.13)	92 162 0
+color(xyz-d50 0.66 0.5541 0.277)	255 174 151
+color-mix(in xyz,#d0d47d,#a77493)	189 173 137
+color(a98-rgb 0.496 0.80974 0.007)	62 208 0
+color-mix(in display-p3,color(rec2020 0.7127 0.09 0.92) 41%,#d13fd8)	217 0 229
+color-mix(in xyz-d65,#92c1a0,#558274)	120 165 140
+color(prophoto-rgb 0.261 0.11377 0.54)	72 11 166
+color(a98-rgb 0.6883 0.85085 0.9898)	157 218 254
+color-mix(in xyz-d50,color(display-p3 0.88201 0.243 0.5671) 80%,#2b42b9)	222 45 155
+color-mix(in xyz,#1da2fe,#26a5ee)	34 164 246
+color(rec2020 0.00865 0.35856 0.09)	0 112 22
+color(prophoto-rgb 0.407 0.2257 0.356)	150 55 114
+color(a98-rgb 0.7527 0.0923 0.48)	224 16 126
+color-mix(in xyz,color(prophoto-rgb 0.573 0.265 0.02874) 84%,#f3f919)	220 116 0
+color-mix(in srgb-linear,color(a98-rgb 0.9643 0.33 0.41894) 39%,#7a19e4)	205 56 193
+color(xyz 0.84 0.79934 0.33)	255 218 132
+color-mix(in xyz-d65,#9b7d38,#969d20)	153 142 46
+color(xyz 0.3828 0.266 0.467)	203 107 181
+color-mix(in display-p3,#523573,#65d7ab)	96 134 144
+color-mix(in rec2020,color(xyz-d50 0.2 0.29 0.979) 37%,#17ad52)	0 172 165
+color(xyz-d50 0.49 0.322 0.23)	244 106 145
+color-mix(in rec2020,#1f17df,#6b28bc)	76 32 206
+color-mix(in xyz-d65,#07b40f,#0f3730)	11 136 35
+color(prophoto-rgb 0.04641 0.5598 0.085)	0 176 0
+color-mix(in a98-rgb,color(xyz 0.719 0.015 0.616) 58%,#f3548a)	255 0 182
+color(xyz-d65 0.364 0.02248 0.5762)	238 0 207
+color-mix(in xyz,#0105e0,#f2b410)	178 132 165
+color-mix(in srgb-linear,#3ed3ea,#a6b2a0)	128 195 201
+color-mix(in xyz-d65,#99e60f,#016dd3)	111 183 155
+color-mix(in srgb-linear,#773f8c,#245f68)	90 81 124
+color-mix(in display-p3,color(display-p3 0.8534 0.31975 0.141) 77%,#24f3fa)	207 113 77
+color-mix(in xyz-d65,#c3b06e,#cce97e)	200 207 118
+color(rec2020 0.765 0.10878 0.05323)	250 0 0
+color(display-p3 0.1 0.7 0.917)	0 182 239
+color(display-p3 0.0187 0.91016 0.1279)	0 236 0
+color(xyz 0.4038 0.8903 0.42)	0 255 145
+color-mix(in srgb-linear,color(display-p3 0.4944 0.67 0.913) 65%,#21654b)	94 152 201
+color-mix(in prophoto-rgb,color(a98-rgb 0.827 0.2186 0.907) 15%,#890d5e)	155 20 118
+color(prophoto-rgb 0.38 0.6033 0.19655)	61 180 0
+color-mix(in a98-rgb,#36148d,#7f2bb8)	91 32 163
+color(prophoto-rgb 0.869 0.61 0.341)	255 155 88
+color(xyz 0.17 0.7258 0.49)	0 255 166
+color-mix(in prophoto-rgb,#ed3d39,#a0cefd)	213 145 166
+color(rec2020 0.5299 0.13239 0.0503)	181 0 13
+color-mix(in xyz-d65,#acefee,#9a45cf)	163 181 223
+color-mix(in srgb-linear,#d47c8a,#97a94e)	185 149 113
+color(display-p3 0.12116 0.64 0.0906)	0 166 0
+color(srgb-linear 0.71 0.8671 0.48164)	219 240 184
+color(rec2020 0.23 0.59035 0.1503)	0 168 14
+color-mix(in srgb-linear,#69184f,#45004f)	89 14 79
+color-mix(in rec2020,#414c89,#2f1ced)	60 55 188
+color-mix(in prophoto-rgb,#0fb713,#7bb471)	88 182 78
+color(rec2020 0.22 0.18 0.286)	76 60 90
+color(display-p3 0.33 0.98984 0.2959)	0 255 0
+color(prophoto-rgb 0.88 0.9772 0.56)	232 255 138
+color-mix(in a98-rgb,color(srgb-linear 0.06 0.63 0.23) 5%,#1e552e)	32 91 50
+color-mix(in rec2020,#d7ad9d,#a50816)	194 104 93
+color(xyz-d65 0.7261 0.841 0.81)	212 244 221
+color-mix(in display-p3,#6b2efe,#ed7f95)	172 87 203
+color-mix(in srgb-linear,#96da89,#7ab50d)	137 201 100
+color(rec2020 0.33 0.05849 0.507)	117 0 148
+color(a98-rgb 0.818 0.6227 0.98467)	226 160 254
+color(display-p3 0.8065 0.75 0.96)	209 191 249
+color(xyz 0.01381 0.71 0.6204)	0 255 189
+color(xyz-d65 0.5125 0.663 0.9613)	112 229 245
+color(xyz 0.79 0.73 0.95)	251 210 243
+color(prophoto-rgb 0.5865 0.81454 0.49874)	120 226 130
+color(rec2020 0.2989 0.84376 0.994)	0 229 255
+color(a98-rgb 0.345 0.6225 0.715)	0 160 185
+color-mix(in srgb-linear,#9d3d03,#91e0d3)	151 169 155
+color(a98-rgb 0.38123 0.258 0.6265)	107 64 164
+color(display-p3 0.4442 0.87674 0.07623)	53 227 0
+color-mix(in xyz-d65,color(a98-rgb 0.311 0.664 0.123) 11%,#54437d)	76 87 118
+color(display-p3 0.36882 0.251 0.1723)	99 62 40
+color-mix(in display-p3,#a9740d,#eef034)	204 178 33
+color-mix(in srgb-linear,#6850c7,#9e62eb)	134 90 218
+color(xyz-d50 0.1522 0.64 0.5287)	0 255 205
+color(xyz-d50 0.4071 0.08497 0.76)	227 0 255
+color(xyz-d50 0.41 0.73 0.93611)	0 255 255
+color-mix(in rec2020,color(prophoto-rgb 0.82 0.95 0.492) 96%,#254a29)	208 244 114
+color(prophoto-rgb 0.9 0.264 0.8561)	255 0 238
+color-mix(in rec2020,color(prophoto-rgb 0.38438 0.01 0.29) 89%,#ebd271)	167 0 102
+color(xyz 0.543 0.0487 0.82844)	255 0 243
+color-mix(in xyz-d65,#9053be,#e1400c)	190 74 139
+color(xyz 0.07947 0.1321 0.7489)	0 124 227
+color-mix(in srgb-linear,#ec9fdd,#7d18e7)	191 117 226
+color(rec2020 0.538 0.31524 0.98)	161 82 255
+color-mix(in xyz-d50,color(xyz 0.47 0.86879 0.12) 92%,#eb2836)	119 255 0
+color-mix(in rec2020,#f8612d,#c6635f)	223 98 72
+color-mix(in rec2020,#c6914b,#9e2bf4)	181 99 166
+color-mix(in a98-rgb,color(srgb-linear 0.46481 0.539 0.6334) 48%,#c659c4)	193 140 202
+color-mix(in xyz,#581f1c,#e63be1)	178 47 166
+color-mix(in xyz-d65,color(xyz 0.8022 0.88852 0.17162) 67%,#e38a4d)	255 216 66
+color(a98-rgb 0.45523 0.59382 0.42058)	98 153 105
+color-mix(in xyz-d65,color(xyz-d50 0.5536 0.64313 0.938) 62%,#904e14)	137 184 225
+color(srgb-linear 0.66176 0.87 0.757)	212 240 226
+color-mix(in prophoto-rgb,color(srgb-linear 0.03249 0.282 0.703) 50%,#7193c5)	88 146 208
+color(xyz-d65 0.14964 0.18 0.14834)	102 123 100
+color(xyz-d50 0.2 0.67959 0.389)	0 255 171
+color-mix(in rec2020,#3bd3c8,#c838c5)	158 142 199
+color-mix(in xyz-d50,#33b59e,#98e58d)	116 207 150
+color-mix(in a98-rgb,color(a98-rgb 0.04 0.46 0.179) 40%,#1e8449)	0 126 58
+color-mix(in xyz-d65,#b6e0a1,#23d1a5)	135 217 163
+color(srgb-linear 0.87776 0.7138 0.37)	241 220 164
+color-mix(in xyz-d50,#250920,#20b86a)	35 135 80
+color-mix(in rec2020,#640ff1,#748028)	115 81 150
+color(a98-rgb 0.36 0.47 0.6645)	76 121 173
+color(a98-rgb 0.90655 0.741 0.29918)	246 190 64
+color-mix(in xyz-d65,color(xyz-d50 0.27 0.953 0.94117) 79%,#e3ccfa)	0 255 255
+color-mix(in display-p3,#19ded2,#1cb0ed)	27 199 224
+color(xyz-d50 0.6891 0.7991 0.0037)	239 238 0
+color-mix(in rec2020,#59959c,#ac4b98)	139 115 154
+color(a98-rgb 0.81371 0.62 0.96)	225 160 248
+color-mix(in display-p3,#f2af6a,#227949)	146 149 90
+color(rec2020 0.4968 0.3 0.9471)	149 80 254
+color-mix(in a98-rgb,#e3533b,#ebc57c)	233 141 92
+color-mix(in xyz-d65,#9bcf5e,#89781e)	146 171 71
+color(display-p3 0.54 0.06298 0.338)	151 0 88
+color(xyz-d50 0.87 0.32 0.5585)	255 0 228
+color-mix(in xyz,#aa648c,#13eb21)	125 184 104
+color-mix(in srgb-linear,#4354d1,#64f8e2)	85 190 218
+color(a98-rgb 0.38 0.95635 0.8065)	0 244 205
+color-mix(in xyz-d65,color(xyz-d65 0.09 0.085 0.601) 35%,#847ede)	90 114 217
+color-mix(in a98-rgb,#e043ed,#70c530)	181 133 151
+color(display-p3 0.7766 0.4366 0.48)	212 106 121
+color-mix(in xyz,#f37f73,#8bcc26)	200 171 87
+color-mix(in xyz-d65,color(display-p3 0.8212 0.45184 0.98171) 10%,#04d7e0)	78 207 228
+color(display-p3 0.022 0.80047 0.54)	0 208 132
+color(xyz-d65 0.99335 0.31 0.11853)	255 0 96
+color-mix(in prophoto-rgb,color(srgb-linear 0.457 0.85086 0.24) 20%,#4797bd)	101 169 180
+color-mix(in xyz-d65,color(srgb-linear 0.25871 0.12594 0.339) 11%,#b3c19e)	175 186 158
+color-mix(in srgb-linear,#b42fdd,#cf489e)	194 61 193
+color-mix(in rec2020,#1d741a,#f60c8e)	160 86 91
+color(prophoto-rgb 0.469 0.73 0.89833)	0 209 240
+color-mix(in rec2020,color(xyz-d50 0.65 0.31 0.5) 46%,#5c2bc3)	186 28 204
+color-mix(in prophoto-rgb,#2a399e,#d4bef9)	141 129 206
+color-mix(in prophoto-rgb,#a86456,#d0a973)	189 136 101
+color-mix(in xyz-d50,#033097,#142ee7)	13 47 196
+color(xyz 0.67484 0.2693 0.96471)	255 0 255
+color(srgb-linear 0.1896 0.1273 0.94)	121 100 248
+color(rec2020 0.727 0.01 0.897)	234 0 242
+color(xyz-d65 0.5389 0.61406 0.62)	186 212 197
+color-mix(in prophoto-rgb,#befa9c,#38d838)	137 233 113
+color(prophoto-rgb 0.4241 0.55 0.413)	99 164 118
+color(xyz-d50 0.53 0.452 0.5091)	215 163 211
+color(xyz-d65 0.09 0.6 0.393)	0 255 148
+color-mix(in rec2020,#25ff9a,#8e129d)	133 150 159
+color(rec2020 0.59 0.9173 0.868)	56 244 225
+color-mix(in display-p3,color(display-p3 0.0147 0.5075 0.03) 81%,#2eee27)	0 152 0
+color-mix(in xyz,color(rec2020 0.35 0.94826 0.39) 87%,#093c6b)	0 240 89
+color(rec2020 0.66 0.545 0.483)	193 146 133
+color(prophoto-rgb 0.41648 0.42 0.894)	35 126 245
+color(display-p3 0.85 0.9791 0.5687)	208 251 130
+color-mix(in a98-rgb,#b1cd1c,#33794b)	118 163 57
+color-mix(in xyz,#81135b,#d58d1e)	178 103 69
+color-mix(in xyz-d65,#5024c6,#dd735f)	170 87 158
+color(xyz 0.6874 0.1334 0.607)	255 0 211
+color-mix(in rec2020,#9fbbc9,#890b31)	155 110 127
+color-mix(in prophoto-rgb,#70552a,#719fa0)	116 124 107
+color(xyz 0.03 0.462 0.529)	0 239 182
+color(xyz 0.17 0.29 0.12)	60 167 78
+color-mix(in a98-rgb,color(display-p3 0.99549 0.0952 0.7913) 68%,#e8b647)	255 14 168
+color(a98-rgb 0.91 0.041 0.045)	255 3 4
+color-mix(in prophoto-rgb,#88a481,#0f1516)	83 101 81
+color(a98-rgb 0.268 0.336 0.12)	57 85 18
+color-mix(in xyz-d50,#282c99,#81e1a7)	97 168 160
+color-mix(in xyz,#ba28ab,#d7f5d7)	201 182 195
+color-mix(in xyz-d65,#420717,#2f0e3f)	57 11 48
+color-mix(in rec2020,#a4d9c5,#e09a13)	199 186 122
+color-mix(in rec2020,color(xyz-d65 0.22419 0.7761 0.76805) 89%,#f65ee9)	0 255 216
+color-mix(in prophoto-rgb,#f62614,#efd50e)	247 144 21
+color(xyz 0.4349 0.22559 0.86078)	208 54 242
+color(xyz 0.76883 0.2229 0.35436)	255 0 164
+color(srgb-linear 0.3514 0.95 0.809)	160 249 232
+color(rec2020 0.4698 0.5078 0.24)	130 143 64
+color-mix(in a98-rgb,#b40b27,#eb5293)	208 47 94
+color(srgb-linear 0.65 0.585 0.82)	211 201 234
+color-mix(in rec2020,#43b2f5,#084645)	40 125 159
+color-mix(in display-p3,#1ba1b5,#0eaab0)	21 166 179
+color(xyz-d65 0.1986 0.41943 0.65)	0 207 205
+color-mix(in a98-rgb,color(xyz-d65 0.39189 0.5703 0.00646) 34%,#72669c)	133 142 72
+color-mix(in xyz-d50,#df7540,#d45d7f)	218 106 102
+color-mix(in rec2020,#73c180,#521e81)	106 116 131
+color(rec2020 0.26 0.12 0.3748)	94 39 114
+color-mix(in a98-rgb,#b48328,#a77809)	174 126 26
+color(display-p3 0.15 0.94 0.04773)	0 244 0
+color-mix(in xyz-d65,#30f98e,#f96fae)	186 196 159
+color(xyz-d50 0.72 0.94 0.669)	171 255 228
+color-mix(in srgb-linear,#d54f49,#07f935)	156 190 64
+color(display-p3 0.443 0.44 0.0092)	113 112 0
+color-mix(in xyz-d50,color(xyz 0.57 1 0.37) 27%,#4b68c6)	82 181 183
+color-mix(in srgb-linear,color(a98-rgb 0.88 0.61455 0.015) 43%,#c12fd2)	218 113 162
+color(a98-rgb 0.269 0.9974 0.13)	0 254 0
+color(rec2020 0.105 0.16458 0.3762)	11 59 114
+color(rec2020 0.66 0.1617 0.55504)	215 0 158
+color-mix(in xyz-d65,color(a98-rgb 0.19226 0.645 0.375) 86%,#c81974)	0 155 95
+color(xyz-d50 0.20788 0.1172 0.432)	137 53 203
+color-mix(in a98-rgb,#730c77,#161b98)	72 20 136
+color(xyz 0.773 0.0758 0.778)	255 0 237
+color(srgb-linear 0.45545 0.2451 0.21868)	180 136 129
+color-mix(in xyz-d50,#47f0ba,#63450c)	86 182 136
+color-mix(in prophoto-rgb,color(xyz 0.4888 0.1 0.519) 62%,#0cd0fd)	233 0 221
+color-mix(in xyz-d65,#f52d42,#7666d7)	195 80 163
+color-mix(in display-p3,#4a451f,#c7872e)	137 102 39
+color-mix(in xyz-d50,#395ecb,#a33e3b)	125 80 153
+color-mix(in srgb-linear,#1bac36,#2d82dc)	37 153 165
+color-mix(in rec2020,color(a98-rgb 0.79 0.4645 0.18115) 17%,#9abc7f)	169 177 113
+color-mix(in srgb-linear,#0bd7c6,#f0975a)	177 187 156
+color-mix(in rec2020,#6eef00,#beb666)	158 211 71
+color(a98-rgb 0.4 0.98 0.899)	0 250 229
+color-mix(in xyz-d65,#010835,#1ea158)	19 117 73
+color-mix(in srgb-linear,color(xyz-d65 0.968 0.3884 0.754) 39%,#1f28ca)	238 0 212
+color-mix(in srgb-linear,#961b41,#27b109)	112 131 46
+color(xyz-d50 0.45 0.9695 0.0136)	0 255 0
+color-mix(in display-p3,#6d47e1,#315aa8)	81 81 197
+color(xyz-d50 0.59 0.922 0.39)	113 255 166
+color-mix(in xyz,#b737cc,#a88106)	176 101 150
+color(xyz-d50 0.202 0.2537 0.06865)	120 147 65
+color(a98-rgb 0.24 0.8222 0.04164)	0 211 0
+color(display-p3 0.22322 0.88211 0.94438)	0 229 244
+color(prophoto-rgb 0.84 0.521 0.0542)	255 127 0
+color(xyz-d65 0.33 0.83 0.55)	0 255 175
+color-mix(in a98-rgb,color(srgb-linear 0.2481 0.72 0.31399) 93%,#a3e37c)	138 221 150
+color(xyz 0.28 0.96 0.151)	0 255 0
+color(xyz-d65 0.7487 0.934 0.01)	253 255 0
+color-mix(in xyz-d65,#276a9c,#d079d8)	155 114 189
+color-mix(in srgb-linear,#d8fd26,#36e444)	162 241 55
+color(xyz-d65 0.53 0.4218 0.395)	240 148 162
+color-mix(in xyz,color(rec2020 0.87757 0.316 0.41634) 47%,#e99815)	254 118 85
+color-mix(in rec2020,#44b564,#1eb748)	53 182 87
+color(srgb-linear 0.32118 0.70189 0.39)	154 218 168
+color-mix(in display-p3,#169b00,#fd6dae)	158 134 104
+color-mix(in display-p3,#666a90,#e99ec2)	168 132 169
+color-mix(in srgb-linear,#8a795f,#55506c)	115 103 102
+color-mix(in prophoto-rgb,color(xyz-d50 0.356 0.80158 0.121) 82%,#49b6c1)	0 255 85
+color(a98-rgb 0.6048 0.17934 0.1173)	179 42 23
+color-mix(in xyz,#e5fa3b,#89527e)	190 191 100
+color(xyz 0.283 0.5878 0.97325)	0 240 246
+color(xyz-d50 0.979 0.8736 0.0026)	255 220 0
+color-mix(in a98-rgb,#dc01ae,#940c98)	184 5 163
+color-mix(in rec2020,#3bc25f,#a66537)	131 149 76
+color-mix(in prophoto-rgb,#3ca332,#88df0e)	102 194 39
+color-mix(in xyz,#7963af,#2b76b5)	92 109 178
+color(xyz-d50 0.37 0.0956 0.764)	208 0 255
+color(display-p3 0.801 0.31917 0.061)	221 70 0
+color-mix(in xyz-d50,#62de8b,#02d2fd)	70 216 206
+color-mix(in xyz,#a8af36,#5cdcdd)	137 199 166
+color(xyz-d50 0.03122 0.19 0.31)	0 158 169
+color-mix(in display-p3,color(rec2020 0.66 0.06 0.24888) 59%,#fd5a16)	234 0 62
+color(srgb-linear 0.6199 0.94 0.85)	206 248 237
+color-mix(in a98-rgb,#58adb9,#4ab8c2)	81 179 190
+color-mix(in display-p3,#173050,#f3dcf5)	134 134 163
+color-mix(in rec2020,#d1978e,#82f9ed)	180 201 190
+color(rec2020 0.8184 0.633 0.06)	240 165 0
+color-mix(in rec2020,#b97d94,#bb1efa)	188 86 200
+color(rec2020 0.045 0.71 0.928)	0 198 245
+color(xyz 0.3381 0.548 0.84673)	0 223 231
+color(xyz-d65 0.96 0.8988 0.052)	255 226 0
+color-mix(in xyz-d65,#65d03b,#43170c)	86 153 43
+color(xyz-d65 0.9755 0.37 0.91)	255 0 248
+color(xyz-d50 0.91 0.51339 0.41706)	255 92 193
+color-mix(in xyz,color(srgb-linear 0.0982 0.75731 0.258) 5%,#0efbdc)	24 250 217
+color(xyz-d50 0.635 0.43 0.865)	240 132 255
+color-mix(in display-p3,color(rec2020 0.791 0.48 0.83) 25%,#976929)	173 109 91
+color-mix(in xyz-d50,color(rec2020 0 0.07069 0.89) 49%,#d86058)	153 72 185
+color-mix(in rec2020,#c25d1d,#beb7d6)	195 140 129
+color-mix(in srgb-linear,color(xyz 0.4382 0.51224 0.5172) 38%,#9d329d)	160 132 167
+color(rec2020 0.35 0.4603 0.5497)	77 133 154
+color(rec2020 0.03 0.4611 0.66772)	0 137 184
+color(xyz-d65 0.65 0.91 0.30452)	197 255 115
+color-mix(in srgb-linear,#0684a2,#e4d08b)	167 175 151
+color-mix(in a98-rgb,color(srgb-linear 0.549 0.25 0.911) 34%,#2e226f)	99 70 158
+color-mix(in xyz-d65,#6c2e12,#14e2a7)	79 168 122
+color(xyz-d50 0.0807 0.091 0.307)	0 91 173
+color-mix(in a98-rgb,color(rec2020 0.36 0.0145 0.67) 79%,#95ce65)	138 3 172
+color-mix(in a98-rgb,#77f442,#9a95c1)	142 197 136
+color-mix(in xyz,#47385b,#61e380)	85 170 111
+color-mix(in xyz-d65,#86456b,#213aa0)	100 64 137
+color(xyz-d50 0.4 0.29 0.154)	219 114 117
+color(xyz-d65 0.65593 0.531 0.5119)	255 166 182
+color(prophoto-rgb 0.2216 0.03348 0.919)	0 0 255
+color-mix(in srgb-linear,#bbc9e2,#2df1ec)	140 222 231
+color-mix(in xyz,#c70c6b,#c1f126)	196 177 81
+color-mix(in xyz-d65,color(a98-rgb 0.792 0.16705 0.57478) 91%,#dfd1e4)	234 77 160
+color(srgb-linear 0.45 0.06111 0.6701)	179 70 214
+color(display-p3 0.702 0.3913 0.6311)	191 95 164
+color(display-p3 0.375 0.57708 0.56)	78 149 143
+color(prophoto-rgb 0.1272 0.94 0.7232)	0 255 189
+color-mix(in xyz-d50,#b54e28,#e0d24a)	204 162 60
+color(rec2020 0.47 0.0557 0.2424)	164 0 79
+color-mix(in prophoto-rgb,color(xyz-d50 0.24248 0.033 0.42) 48%,#4cd0e3)	170 57 219
+color(display-p3 0.269 0.47 0.804)	48 121 211
+color-mix(in xyz-d65,#63cb64,#0a6d20)	72 165 75
+color-mix(in srgb-linear,#2838a3,#fa3917)	186 57 120
+color(xyz-d65 0.826 0.09 0.48836)	255 0 195
+color(a98-rgb 0.35 0.31369 0.22588)	92 79 53
+color-mix(in a98-rgb,#acbff2,#0831ff)	96 122 249
+color(xyz 0.37 0.6653 0.4131)	0 244 154
+color-mix(in srgb-linear,#ad270c,#0af7ab)	127 183 125
+color-mix(in srgb-linear,color(display-p3 0.27249 0.82 0.24) 17%,#583eb4)	74 109 166
+color-mix(in display-p3,#30167d,#252136)	43 28 90
+color-mix(in xyz-d65,#7188bf,#ad6da4)	147 123 178
+color(display-p3 0.70082 0.64518 0.83229)	182 164 216
+color-mix(in xyz,color(display-p3 0.3761 0.086 0.55) 16%,#cd0341)	193 4 85
+color(xyz-d50 0.07685 0.917 0.9143)	0 255 255
+color-mix(in xyz-d65,#33e5d0,#5deecb)	75 234 206
+color-mix(in prophoto-rgb,color(xyz-d50 0.99833 0.04 0.81) 5%,#a91047)	183 0 85
+color(a98-rgb 0.188 0.8368 0.68374)	0 214 174
+color-mix(in a98-rgb,#7e11fe,#f6ec98)	191 131 206
+color-mix(in a98-rgb,#c75afd,#b5f3dc)	197 168 237
+color(xyz 0.90305 0.545 0.782)	255 118 227
+color(xyz-d65 0.99 0.82 0.3718)	255 203 144
+color(xyz-d65 0.894 0.74093 0.041)	255 192 0
+color-mix(in rec2020,color(a98-rgb 0.8873 0.3959 0.90599) 46%,#917e0b)	200 117 131
+color(display-p3 0.4 0.26 0.453)	108 64 119
+color-mix(in xyz-d50,#1603a6,#7f482a)	93 51 124
+color(rec2020 0.97 0.88665 0.76442)	255 227 197
+color-mix(in rec2020,#bba93b,#d9da2e)	202 194 54
+color-mix(in rec2020,color(xyz 0.331 0.26 0.6064) 35%,#e09465)	204 139 140
+color-mix(in display-p3,color(prophoto-rgb 0.959 0.554 0.18) 37%,#81714e)	199 119 60
+color-mix(in prophoto-rgb,#b2e178,#8d0dc5)	169 143 165
+color-mix(in xyz,#a0fb4e,#c5c9d5)	180 228 164
+color-mix(in display-p3,color(display-p3 0.1 0.75 0.6084) 50%,#bdfe3e)	58 225 115
+color-mix(in rec2020,color(xyz 0.46 0.77 0.258) 15%,#636597)	105 125 146
+color(prophoto-rgb 0.28 0.221 0.055)	110 68 0
+color-mix(in xyz-d65,#989289,#23e6a7)	113 194 153
+color-mix(in rec2020,color(prophoto-rgb 0.14627 0.23 0.6) 77%,#7ba694)	0 100 173
+color(prophoto-rgb 0.963 0.17 0.58)	255 0 174
+color-mix(in xyz,#a32db9,#5ba97c)	133 127 158
+color(rec2020 0.37421 0.06266 0.57)	130 0 163
+color(xyz-d50 0.7177 0.3583 0.889)	255 31 255
+color-mix(in a98-rgb,color(a98-rgb 0.02 0.1686 0.28) 26%,#ffcb51)	188 162 80
+color-mix(in srgb-linear,#05e5ae,#5d7e8a)	67 187 157
+color(prophoto-rgb 0.83224 0.62 0.503)	255 161 141
+color(srgb-linear 0.08 0.75 0.085)	80 225 82
+color-mix(in rec2020,#886edf,#7fd8aa)	136 164 198
+color-mix(in display-p3,#fd07aa,#98e18b)	211 134 157
+color(display-p3 0.19 0.07582 0.717)	53 17 191
+color-mix(in srgb-linear,#59d73d,#5e4949)	92 164 67
+color-mix(in a98-rgb,#0416d1,#5790c7)	47 85 204
+color(a98-rgb 0.09895 0.64573 0.296)	0 166 66
+color-mix(in display-p3,color(display-p3 0.69185 0.951 0.78) 36%,#01678b)	68 154 160
+color-mix(in a98-rgb,#3a1028,#cfdacb)	136 121 124
+color-mix(in xyz-d65,#cfa9e6,#2ef30c)	155 210 169
+color-mix(in xyz,color(xyz 0.2192 0.004 0.8876) 29%,#fd703c)	228 73 151
+color(display-p3 0.511 0.8083 0.256)	103 209 17
+color-mix(in xyz-d50,color(srgb-linear 0.021 0.09 0.28) 35%,#52b75a)	71 157 113
+color-mix(in xyz,#f83210,#9344e9)	206 60 172
+color(xyz-d50 0.41 0.6944 0.03)	107 247 0
+color(display-p3 0.382 0.89149 0.1306)	0 231 0
+color(xyz-d50 0.47 0.19 0.421)	250 0 201
+color(xyz-d65 0.028 0.58 0.55577)	0 255 183
+color-mix(in xyz-d50,color(a98-rgb 0.86347 0.309 0.59) 64%,#88ef92)	220 162 151
+color-mix(in rec2020,color(a98-rgb 0.22396 0.32 0.0253) 44%,#abe8ad)	115 167 104
+color-mix(in xyz-d65,color(xyz-d65 0.8162 0.4842 0.158) 65%,#b4c071)	255 141 102
+color-mix(in xyz,color(xyz 0.55 0.554 0.0457) 13%,#2340d2)	102 93 197
+color-mix(in xyz-d50,#41bee9,#446761)	67 154 182
+color-mix(in prophoto-rgb,#3704a1,#d418f9)	144 14 207
+color(srgb-linear 0.3 0.96901 0.41856)	149 251 173
+color-mix(in rec2020,color(xyz-d65 0.53 0.1036 0.0997) 5%,#e37f4a)	233 113 76
+color(prophoto-rgb 0.8953 0.7759 0.9647)	246 202 253
+color(xyz-d65 0.5893 0.399 0.566)	255 124 196
+color(a98-rgb 0.026 0.8849 0.78535)	0 226 200
+color-mix(in display-p3,#47becb,#fd2811)	177 124 120
+color-mix(in xyz-d65,#a633cb,#6464bc)	138 80 196
+color(rec2020 0.81519 0.24744 0.02)	255 14 0
+color-mix(in xyz,#17dcbf,#c18d31)	142 186 143
+color(xyz-d65 0.84 0.5325 0.0769)	255 120 38
+color-mix(in xyz-d65,#294d6e,#670f03)	79 56 79
+color(a98-rgb 0.10739 0.97902 0.4591)	0 250 107
+color(srgb-linear 0.04 0.83253 0.91)	56 235 245
+color-mix(in xyz,color(a98-rgb 0.851 0.36137 0.158) 92%,#7af827)	241 116 31
+color(a98-rgb 0.4122 0.31 0.44196)	114 78 114
+color(display-p3 0.76 0.21 0.958)	211 33 253
+color-mix(in display-p3,#5591df,#af6f47)	133 129 149
+color-mix(in a98-rgb,color(xyz-d50 0.1262 0.488 0.72256) 28%,#999548)	0 174 123
+color-mix(in srgb-linear,#a37053,#1ad5b1)	120 172 140
+color-mix(in xyz-d65,color(a98-rgb 0.2883 0.21 0.27) 79%,#90a117)	97 89 61
+color-mix(in xyz-d65,color(rec2020 0.41 0.13972 0.08) 87%,#dae2fc)	156 94 104
+color(a98-rgb 0.48 0.77 0.12214)	66 198 0
+color-mix(in xyz,#d2f484,#b5d5da)	196 229 182
+color-mix(in xyz-d50,#9123e8,#bbed53)	168 176 178
+color-mix(in rec2020,color(rec2020 0.6995 0.754 0.69) 21%,#304046)	77 94 94
+color-mix(in display-p3,color(prophoto-rgb 0.804 0.21 0.69) 68%,#e3e5c2)	255 0 201
+color-mix(in xyz,color(xyz-d50 0.65 0.5168 0.7414) 28%,#0eb883)	134 179 176
+color-mix(in xyz-d50,#bf1062,#d2b614)	201 134 72
+color-mix(in a98-rgb,#86aca2,#5d858b)	114 153 151
+color-mix(in xyz-d50,#8fff8c,#634475)	123 192 129
+color(prophoto-rgb 0.642 0.50875 0.04198)	218 140 0
+color-mix(in xyz,#dc63a3,#cf9074)	214 124 142
+color(rec2020 0.623 0.2798 0.60091)	199 66 168
+color-mix(in rec2020,#cd0b36,#e9a821)	222 105 49
+color-mix(in a98-rgb,#38911e,#f646a6)	169 108 104
+color-mix(in xyz-d65,color(srgb-linear 0.65 0.02 0.65) 20%,#438f7f)	116 130 149
+color-mix(in a98-rgb,#2b67e5,#436bc0)	56 105 211
+color(xyz-d65 0.32 0.007 0.28)	242 0 152
+color(xyz-d50 0.71725 0.752 0.39)	236 225 175
+color-mix(in xyz,#713e51,#03da76)	81 165 102
+color-mix(in prophoto-rgb,color(prophoto-rgb 0.99 0.83 0.859) 18%,#bca1fc)	207 170 248
+color-mix(in xyz,#e15e32,#9981c4)	193 113 147
+color-mix(in display-p3,#d0517b,#b5bf70)	197 137 119
+color-mix(in srgb-linear,color(rec2020 0.43 0.4459 0.00782) 69%,#f322d3)	173 109 120
+color-mix(in xyz-d65,#f121c9,#db40d3)	230 51 206
+color(a98-rgb 0.89 0.75 0.66)	240 193 169
+color-mix(in xyz-d50,#6cceea,#ee8746)	188 175 177
+color(display-p3 0.5181 0.6628 0.482)	122 170 118
+color(display-p3 0.406 0.749 0.22047)	64 194 0
+color-mix(in xyz,color(xyz 0.41 0.364 0.84636) 72%,#16223a)	138 133 206
+color-mix(in srgb-linear,#ddaadb,#fd2c5b)	238 127 171
+color(a98-rgb 0.1762 0.6511 0.295)	0 168 66
+color-mix(in xyz-d65,#764211,#50652b)	101 86 33
+color-mix(in rec2020,#fd379a,#3b5fee)	171 82 197
+color(xyz-d50 0.13 0.056 1)	0 31 255
+color-mix(in xyz-d50,color(prophoto-rgb 0.123 0.76 0.78) 86%,#993579)	0 210 201
+color-mix(in a98-rgb,#2b35bd,#9e41e7)	104 59 210
+color-mix(in rec2020,#d6a8ba,#f57c0d)	231 147 114
+color(xyz-d50 0.222 0.6967 0.9446)	0 255 255
+color-mix(in a98-rgb,color(xyz-d50 0.07727 0.91 0.7139) 24%,#736ca3)	0 161 180
+color-mix(in xyz-d65,#82ed72,#03b3f9)	94 211 197
+color(display-p3 0.27923 0.8113 0.64)	0 210 160
+color-mix(in a98-rgb,color(rec2020 0.5307 0.6692 0.1134) 46%,#22cbc3)	91 194 92
+color-mix(in srgb-linear,#1837be,#378406)	43 103 139
+color-mix(in srgb-linear,#d4fd61,#1699a7)	156 211 138
+color(prophoto-rgb 0.719 0.58873 0.147)	235 159 0
+color-mix(in xyz,#1f6cdc,#95a768)	110 141 175
+color-mix(in a98-rgb,#451f91,#dbd550)	147 125 116
+color-mix(in xyz,#3de04f,#b94f7f)	141 172 106
+color-mix(in display-p3,#16a856,#05adb2)	15 171 133
+color-mix(in xyz-d65,#fbe5d3,#1b0c55)	185 168 164
+color(xyz-d65 0.7359 0.7413 0.205)	255 216 92
+color-mix(in xyz-d50,color(prophoto-rgb 0.024 0.54467 0.3741) 32%,#e52a88)	177 107 128
+color(prophoto-rgb 0.75806 0.24921 0.9894)	240 0 255
+color-mix(in a98-rgb,#4f09dd,#baf95f)	140 134 164
+color(a98-rgb 0.4195 0.3429 0.285)	114 87 70
+color-mix(in display-p3,color(xyz 0.11859 0.31964 0.40039) 10%,#560b8c)	63 34 143
+color-mix(in xyz-d50,#27ea80,#5e93ed)	73 197 193
+color(xyz 0.34 0.65 0.8862)	0 247 234
+color(display-p3 0.8786 0.745 0.1157)	231 188 0
+color-mix(in rec2020,color(xyz-d65 0.95 0.175 0.58) 24%,#87563b)	202 0 99
+color-mix(in rec2020,#f711aa,#65f45f)	202 155 139
+color(xyz-d65 0.3 0.3202 0.06)	179 152 32
+color-mix(in rec2020,#25c37b,#139a15)	29 175 79
+color-mix(in xyz-d50,#09b269,#95403e)	109 137 87
+color(xyz 0.7053 0.9961 0.225)	210 255 77
+color-mix(in rec2020,color(a98-rgb 0.2528 0.83542 0.985) 87%,#8417f8)	0 193 253
+color(display-p3 0.5715 0.89 0.951)	117 230 245
+color-mix(in xyz-d50,#06e862,#2d18a1)	31 171 134
+color(srgb-linear 0.3543 0.52785 0.3664)	161 192 163
+color(xyz-d65 0.6987 0.97 0.427)	197 255 147
+color(display-p3 0.88844 0.03134 0.073)	248 0 0
+color(xyz-d50 0.56284 0.1587 0.58)	255 0 234
+color-mix(in display-p3,#3adc25,#d476ba)	152 170 124
+color-mix(in rec2020,#3618df,#d5f773)	146 143 178
+color-mix(in xyz-d50,#fd73e2,#a29769)	214 135 179
+color(a98-rgb 0.7002 0.383 0.09)	202 98 0
+color-mix(in xyz-d65,#0a706c,#36cf7d)	39 168 117
+color(srgb-linear 0.891 0.6358 0.606)	242 209 204
+color-mix(in rec2020,#a41ecc,#256098)	114 71 178
+color-mix(in display-p3,#b25486,#e37031)	203 98 95
+color-mix(in prophoto-rgb,#f82cba,#8fcff4)	209 144 216
+color-mix(in xyz,color(xyz-d65 1 0.253 0.7724) 31%,#92ae53)	251 108 152
+color(xyz-d65 0.7999 0.741 0.178)	255 207 81
+color-mix(in prophoto-rgb,#cd6549,#37bcd2)	159 149 148
+color-mix(in xyz-d50,color(srgb-linear 0.36 0.24 0.4212) 84%,#d6857b)	172 134 167
+color-mix(in prophoto-rgb,#db3268,#18b665)	161 130 104
+color(xyz-d65 0.023 0.3572 0.88171)	0 216 239
+color-mix(in display-p3,#b966cb,#41dad8)	140 161 210
+color(xyz-d50 0.37 0.54 0.5209)	49 216 209
+color-mix(in a98-rgb,color(srgb-linear 0.937 0.21541 0.8255) 31%,#936c8d)	179 114 170
+color-mix(in a98-rgb,#e9dd3e,#3da932)	157 195 56
+color(xyz-d65 0.96401 0.14 0.6201)	255 0 215
+color-mix(in prophoto-rgb,#d83532,#0d8471)	151 102 84
+color-mix(in xyz,#ffdcab,#b49fc2)	222 193 183
+color-mix(in display-p3,#90ff95,#fff989)	202 252 143
+color(prophoto-rgb 0.843 0.86425 0.24)	245 228 0
+color(xyz 0.04214 0.1942 0.6903)	0 160 217
+color(display-p3 0.25522 0.43249 0.86)	48 112 227
+color(xyz 0.823 0.73039 0.223)	255 201 102
+color-mix(in display-p3,color(display-p3 0.889 0.914 0.0344) 40%,#adac82)	194 197 59
+color-mix(in prophoto-rgb,#c3d60a,#4f3211)	142 140 20
+color(xyz-d65 0.924 0.91 0.3925)	255 235 144
+color(a98-rgb 0.59007 0.4934 0.5721)	160 127 148
+color(xyz-d65 0.29618 0.36379 0.27479)	140 171 133
+color(display-p3 0.6425 0.75685 0.64)	156 194 161
+color(xyz 0.7523 0.866 0.47)	240 245 162
+color-mix(in xyz-d50,#4d1bfa,#e11c29)	172 28 186
+color-mix(in prophoto-rgb,#331dd2,#0f4cd1)	40 56 210
+color(prophoto-rgb 0.49 0.052 0.0238)	197 0 0
+color-mix(in display-p3,#b6a5ef,#e72f13)	209 111 137
+color(xyz 0.38366 0.529 0.65)	92 210 204
+color(display-p3 0.53 0.977 0.31)	82 253 19
+color-mix(in xyz,#f03ba4,#0a341c)	177 56 121
+color(rec2020 0.69 0.75 0.8211)	172 199 216
+color-mix(in rec2020,color(xyz-d50 0.8619 0.649 0.909) 89%,#69e756)	255 182 255
+color(xyz 0.897 0.8314 0.8643)	255 221 230
+color-mix(in xyz-d50,#f9208c,#09ff7d)	183 189 133
+color-mix(in xyz,color(srgb-linear 0.47 0.93 0.68496) 1%,#2d6ec7)	49 113 199
+color-mix(in xyz,color(a98-rgb 0.25 0.921 0.8831) 34%,#1d5209)	0 157 139
+color-mix(in a98-rgb,color(srgb-linear 0.837 0.96 0.58702) 39%,#e57d19)	234 175 100
+color(rec2020 0.67 0.52 0.00458)	201 139 0
+color-mix(in prophoto-rgb,#8772b5,#bfab7f)	165 143 156
+color-mix(in xyz-d50,#062a34,#be622c)	139 76 48
+color(prophoto-rgb 0.16 0.537 0.258)	0 168 64
+color(rec2020 0.19 0.31534 0.412)	15 98 121
+color-mix(in display-p3,#348b42,#7a1e0d)	96 87 42
+color-mix(in srgb-linear,#480589,#7b0358)	101 4 116
+color(prophoto-rgb 0.78644 0.793 0.16)	235 213 0
+color-mix(in srgb-linear,#dc3d58,#a5d7ae)	195 162 140
+color-mix(in xyz-d65,color(srgb-linear 0.3122 0.225 0.27187) 88%,#91dd1c)	151 145 135
+color-mix(in srgb-linear,#b0f6e5,#ec9b6f)	209 207 183
+color(srgb-linear 0.66 0.86402 0.19)	212 239 121
+color(srgb-linear 0.5377 0.24004 0.458)	194 134 180
+color-mix(in prophoto-rgb,#56ba6c,#4e57e3)	94 140 174
+color-mix(in xyz-d65,color(xyz-d65 0.46 0.62063 0.58673) 68%,#c1faa7)	157 233 184
+color(display-p3 0.2982 0.29035 0.804)	76 74 213
+color-mix(in rec2020,#3c85c6,#d767e0)	151 120 211
+color-mix(in xyz,#0f3522,#80e36c)	93 170 81
+color-mix(in xyz-d65,#8d1ed6,#42545a)	111 64 167
+color(xyz 0.25 0.82 0.59)	0 255 182
+color(srgb-linear 0.091 0.072 0.3953)	85 76 169
+color-mix(in srgb-linear,color(xyz 0.53915 0.0729 0.653) 53%,#bce8f3)	247 120 230
+color-mix(in a98-rgb,#1a2057,#198a02)	32 86 55
+color(xyz-d50 0.5572 0.97 0.19195)	81 255 84
+color-mix(in rec2020,#26a630,#733abf)	97 115 129
+color-mix(in srgb-linear,#55d0fc,#440927)	77 153 187
+color-mix(in xyz-d65,#827d5b,#0d6111)	95 112 66
+color-mix(in a98-rgb,color(xyz 0.08 0.0171 0.07983) 80%,#eff4e6)	150 0 113
+color-mix(in xyz-d50,#9717c4,#bb2eb4)	170 36 188
+color(srgb-linear 0.3483 0.46527 0.58041)	159 182 200
+color(a98-rgb 0.037 0.44 0.7395)	0 113 192
+color(xyz-d65 0.799 0.8044 0.95)	241 228 242
+color-mix(in a98-rgb,#197082,#33948b)	39 130 135
+color-mix(in srgb-linear,#9deecb,#2c36ad)	118 178 189
+color-mix(in a98-rgb,#e747aa,#de5f2b)	227 83 109
+color-mix(in srgb-linear,#3553a0,#c599ee)	148 124 204
+color-mix(in xyz,color(srgb-linear 0.72 0.0353 0.74422) 58%,#412587)	177 47 193
+color-mix(in xyz,#2a5147,#101020)	32 59 55
+color-mix(in display-p3,color(xyz 0.98 0.61599 0.26) 80%,#3bc539)	255 145 113
+color-mix(in xyz-d50,color(rec2020 0.9632 0.517 0.24) 28%,#e755f6)	250 97 214
+color-mix(in a98-rgb,#45302e,#3bbe28)	75 121 46
+color(a98-rgb 0.5 0.60469 0.08)	115 156 0
+color(srgb-linear 0.49 0.71769 0.96)	186 220 250
+color-mix(in xyz,#a8974b,#8ba924)	154 160 59
+color-mix(in rec2020,#0291c7,#4e7c36)	60 135 131
+color(display-p3 0.7489 0.1958 0.19)	208 27 39
+color(xyz-d50 0.191 0.163 0.38)	108 104 189
+color(srgb-linear 0.532 0.5205 0.415)	193 191 172
+color(display-p3 0.954 0.52 0.7723)	255 125 200
+color-mix(in srgb-linear,color(rec2020 0.88 0.68 0.54) 83%,#96f879)	240 190 140
+color(a98-rgb 0.75658 0.9318 0.62)	173 238 155
+color(xyz-d65 0.9882 0.57475 0.42)	255 104 166
+color-mix(in rec2020,#ad2d43,#6f4983)	144 61 100
+color-mix(in display-p3,#89c1b2,#22dde9)	98 207 206
+color(xyz 0.03 0.85 0.84)	0 255 220
+color(xyz 0.354 0.278 0.61712)	172 125 206
+color-mix(in xyz,color(display-p3 0.37 0.5717 0.82579) 46%,#3a9439)	67 148 157
+color-mix(in rec2020,#afa33b,#be984f)	183 158 69
+color-mix(in srgb-linear,#b95680,#db55ca)	203 86 170
+color(display-p3 0.76 0.2728 0.8676)	210 57 229
+color-mix(in srgb-linear,#19cd3f,#51b9ad)	61 195 133
+color-mix(in xyz,#5dd18b,#845d49)	115 164 112
+color-mix(in srgb-linear,#c81979,#15b7ab)	147 135 149
+color(xyz-d65 0.687 0.67 0.509)	248 205 177
+color-mix(in rec2020,#bfaa97,#938658)	169 152 120
+color(xyz-d50 0.5795 0.69862 0.09)	210 228 22
+color(rec2020 0.291 0.5555 0.989)	0 157 255
+color-mix(in srgb-linear,#8b47ef,#cc546f)	175 78 189
+color-mix(in xyz-d65,#85ed9d,#4f5177)	110 181 140
+color(display-p3 0.21 0.3316 0.6)	43 86 158
+color-mix(in xyz-d50,#478a18,#cd894c)	157 138 57
+color(prophoto-rgb 0.3721 0.567 0.37169)	48 170 104
+color(prophoto-rgb 0.6887 0.63 0.21552)	218 173 7
+color-mix(in xyz-d50,color(rec2020 0.75695 0.4285 0.5187) 36%,#7fb6a0)	175 160 155
+color-mix(in prophoto-rgb,color(xyz 0.1421 0.596 0.7148) 61%,#c70dbd)	0 193 203
+color(display-p3 0.88 0.20682 0.3999)	244 16 100
+color-mix(in a98-rgb,color(prophoto-rgb 0.003 0.6891 0.69) 44%,#c1a8a1)	0 186 174
+color(prophoto-rgb 0.41 0.48 0.92)	0 144 250
+color-mix(in prophoto-rgb,#53a848,#f9931b)	181 159 54
+color(srgb-linear 0.13 0.6849 0.947)	101 216 249
+color(display-p3 0.6257 0.03196 0.5485)	175 0 144
+color-mix(in xyz,#aab485,#234af8)	126 140 201
+color-mix(in prophoto-rgb,#32b0ce,#1eec29)	58 207 143
+color(a98-rgb 0.04389 0.26 0.66)	0 64 173
+color(xyz-d50 0.929 0.783 0.34)	255 204 163
+color-mix(in prophoto-rgb,#45dc35,#1b22c1)	81 140 141
+color-mix(in rec2020,#46c7ea,#89014a)	128 116 156
+color-mix(in xyz-d65,color(a98-rgb 0.399 0 0.77) 43%,#dc0e64)	185 8 154
+color-mix(in rec2020,#a389ae,#3aa1b7)	121 149 179
+color-mix(in display-p3,#0faae8,#b73f1b)	124 119 135
+color-mix(in xyz-d65,#b68261,#8e7a7c)	164 126 112
+color-mix(in xyz-d50,#e0300e,#f425a4)	234 43 120
+color(display-p3 0.1956 0.8906 0.61375)	0 231 150
+color-mix(in a98-rgb,#2d847e,#4cde10)	61 177 84
+color-mix(in a98-rgb,#3d978d,#d098da)	145 151 180
+color(prophoto-rgb 0.13713 0.31 0.1)	0 106 0
+color(a98-rgb 0.082 0.882 0.8625)	0 226 221
+color(display-p3 0.6828 0.91974 0.3584)	156 237 58
+color-mix(in prophoto-rgb,color(a98-rgb 0.637 0.7251 0.36179) 73%,#f22e97)	185 158 107
+color(a98-rgb 0.185 0.75 0.7)	0 193 179
+color(srgb-linear 0.12053 0.2719 0.67)	97 142 214
+color-mix(in xyz,#6dda87,#3f6aa7)	90 174 152
+color-mix(in prophoto-rgb,#267f88,#49f9bc)	58 191 163
+color(a98-rgb 0.38 0.925 0.4556)	0 236 108
+color-mix(in display-p3,color(rec2020 0.784 0.423 0.1989) 43%,#3723f3)	136 65 167
+color(prophoto-rgb 0.39 0.406 0.29802)	122 124 89
+color(xyz-d50 0.33 0.05 0.2077)	238 0 150
+color-mix(in xyz-d50,color(display-p3 0.82 0.962 0.659) 55%,#e38ed3)	213 208 185
+color(rec2020 0.367 0.011 0.9709)	117 0 255
+color-mix(in display-p3,#79733e,#b07456)	149 116 74
+color(rec2020 0.87302 0.92909 0.908)	217 240 234
+color-mix(in xyz,#533845,#c6fe50)	155 190 75
+color-mix(in display-p3,color(prophoto-rgb 0.36966 0.18 0.0772) 61%,#61a1a9)	134 88 78
+color-mix(in xyz,#8f4372,#79a237)	133 126 90
+color(xyz 0.071 0.766 0.971)	0 255 240
+color(a98-rgb 0.829 0.7514 0.89229)	220 193 230
+color(prophoto-rgb 0.748 0.70126 0.12249)	233 190 0
+color(a98-rgb 0.598 0.0355 0.17883)	179 2 42
+color-mix(in xyz-d50,color(xyz-d50 0.296 0.03217 0.91) 81%,#f659d4)	191 0 255
+color-mix(in srgb-linear,#b1f316,#2558b8)	132 187 135
+color(prophoto-rgb 0.7193 0.81698 0.872)	165 222 231
+color-mix(in xyz-d50,color(a98-rgb 0.0748 0.68875 0.976) 54%,#37f695)	0 212 212
+color-mix(in xyz-d50,color(a98-rgb 0.1 0.14308 0.4477) 18%,#b90611)	169 13 54
+color(xyz-d65 0.87 0.12 0.7664)	255 0 235
+color(xyz-d50 0.2662 0.258 0.685)	80 139 246
+color-mix(in rec2020,#2e002b,#27cfbe)	62 115 118
+color(xyz 0.08 0.62 0.566)	0 255 183
+color-mix(in display-p3,#877d0c,#364b1a)	95 100 22
+color-mix(in xyz,#972a57,#d4670c)	185 80 63
+color-mix(in xyz,color(xyz 0.55 0.42 0.8377) 1%,#0eb3b6)	28 179 183
+color-mix(in xyz-d65,color(a98-rgb 0.9115 0.941 0.455) 55%,#0e7c4a)	177 199 94
+color(rec2020 0.894 0.93 0.74)	228 240 190
+color-mix(in xyz-d65,#57bf5b,#0bfe08)	63 225 65
+color(rec2020 0.7646 0.22702 0.61)	244 1 171
+color-mix(in srgb-linear,#265c85,#f3df59)	180 174 114
+color-mix(in display-p3,#b56e80,#900877)	163 64 124
+color(srgb-linear 0.555 0.24 0.13444)	196 134 103
+color-mix(in prophoto-rgb,#f2ea91,#0f7b49)	155 182 111
+color-mix(in xyz,#38791c,#735e94)	91 109 109
+color-mix(in a98-rgb,#ba0c3e,#ca0ffe)	194 13 161
+color(srgb-linear 0.813 0.74277 0.98)	233 224 253
+color(xyz-d65 0.01146 0.635 0.60736)	0 255 190
+color-mix(in xyz,#b32626,#44f719)	138 183 32
+color-mix(in xyz,color(prophoto-rgb 0.57 0.0644 0.07) 71%,#aadab8)	209 108 106
+color(prophoto-rgb 0.0045 0.19071 0.05669)	0 71 0
+color-mix(in display-p3,color(prophoto-rgb 0.31 0.314 0.16706) 77%,#6d2b6a)	107 87 61
+color(display-p3 0.916 0.832 0.2224)	238 211 0
+color-mix(in display-p3,color(xyz-d50 0.303 0.17 0.27) 35%,#2c09ef)	97 25 213
+color-mix(in a98-rgb,#e2f0d2,#effc91)	233 246 178
+color-mix(in a98-rgb,#325800,#f322df)	158 61 122
+color(srgb-linear 0.535 0.6066 0.49397)	193 204 187
+color(rec2020 0.55754 0.65 0.35)	141 178 91
+color-mix(in xyz-d65,#399068,#141a93)	43 106 128
+color-mix(in display-p3,#136da8,#60d413)	60 161 111
+color(xyz-d50 0.5891 0.62364 0.39)	210 208 178
+color(rec2020 0.993 0.345 0.535)	255 45 149
+color-mix(in a98-rgb,#9727bf,#c93c5a)	176 50 141
+color-mix(in rec2020,#3917e7,#1d051b)	47 20 133
+color(rec2020 0.9614 0.09185 0.04646)	255 0 0
+color(display-p3 0.75 0.498 0.171)	202 123 1
+color(xyz-d65 0.847 0.488 0.8462)	255 101 236
+color(a98-rgb 0.63 0.71 0.77)	153 183 198
+color-mix(in xyz-d50,#fcf34e,#fe60dc)	253 189 169
+color-mix(in display-p3,#e80893,#367bb4)	152 81 164
+color-mix(in rec2020,#a08e8e,#a4ebf6)	164 189 195
+color-mix(in xyz-d65,#b272d8,#f47a99)	214 118 188
+color-mix(in xyz,#eea8fa,#ed955e)	238 159 193
+color-mix(in srgb-linear,#0aaf41,#6e3e4e)	80 134 72
+color-mix(in rec2020,#76eaa2,#df6363)	186 171 131
+color(xyz-d50 0.519 0.8823 0.911)	0 255 255
+color-mix(in xyz-d50,#09edec,#ac1578)	126 175 190
+color-mix(in a98-rgb,#89facc,#fb6422)	209 176 122
+color(srgb-linear 0.5123 0.92454 0.62512)	190 246 207
+color-mix(in rec2020,#7a45b9,#825906)	128 80 108
+color-mix(in xyz-d50,#df0b0e,#32cb7f)	167 149 93
+color-mix(in rec2020,color(rec2020 0.9792 0.004 0.59) 26%,#31a700)	158 123 73
+color-mix(in srgb-linear,color(xyz-d50 0.471 0.8503 0.65454) 54%,#3a8678)	0 225 187
+color-mix(in display-p3,color(xyz-d50 0.74 0.31267 0.89303) 57%,#4c5068)	203 0 205
+color-mix(in xyz-d65,#c1cc37,#1a6773)	142 164 91
+color(a98-rgb 0.629 0.541 0.4731)	170 139 121
+color(xyz 0.6632 0.49042 0.55122)	255 149 191
+color-mix(in prophoto-rgb,#97527b,#3aba36)	122 139 96
+color(prophoto-rgb 0.229 0.1446 0.4968)	52 40 154
+color(xyz 0.37285 0.0363 0.96)	214 0 255
+color-mix(in srgb-linear,#8fba29,#5c40b1)	121 142 132
+color-mix(in prophoto-rgb,#8715a8,#31327d)	98 40 147
+color-mix(in display-p3,#b0c27d,#19ad6e)	114 184 118
+color(prophoto-rgb 0.70392 0.45099 0.00089)	244 115 0
+color-mix(in a98-rgb,#93262f,#c7b0f8)	176 109 151
+color(display-p3 0.47 0.36094 0.8608)	125 91 227
+color-mix(in prophoto-rgb,#298d2f,#486e81)	62 126 94
+color(xyz 0.49 0.913 0.846)	0 255 223
+color(rec2020 0.37963 0.2735 0.7012)	115 79 194
+color-mix(in xyz-d65,#bcbceb,#8694ca)	164 170 219
+color-mix(in display-p3,color(a98-rgb 0.9115 0.64 0.78991) 42%,#f8a663)	251 165 145
+color-mix(in srgb-linear,#c00587,#18c1b4)	141 141 160
+color-mix(in xyz-d65,#d0ceba,#9e7013)	185 168 137
+color(srgb-linear 0.73 0.279 0.42)	222 144 173
+color(srgb-linear 0.322 0.206 0.642)	154 125 210
+color(srgb-linear 0.9195 0.263 0.94)	246 140 248
+color-mix(in xyz,#3d7994,#b98060)	141 125 125
+color-mix(in display-p3,#5a87c6,#4fd6a5)	87 175 182
+color-mix(in prophoto-rgb,#ec4123,#b06862)	208 87 70
+color-mix(in xyz,color(srgb-linear 0.4939 0.54649 0.982) 11%,#d249b1)	208 97 187
+color(prophoto-rgb 0.7592 0.9235 0.7692)	173 247 201
+color(srgb-linear 0.38 0.769 0.12)	166 227 97
+color(a98-rgb 0.38 0.9934 0.2875)	0 253 44
+color(xyz 0.85515 0.3408 0.0578)	255 0 56
+color-mix(in rec2020,color(display-p3 0.7004 0.64 0.3715) 6%,#193fee)	46 70 230
+color(srgb-linear 0.0857 0.7941 0.151)	83 230 108
+color(display-p3 0.165 0.44196 0.18)	0 115 35
+color-mix(in xyz-d50,color(a98-rgb 0.8301 0.65 0.26) 20%,#65f6bf)	139 233 174
+color(prophoto-rgb 0.69653 0.00937 0.24287)	255 0 83
+color(srgb-linear 0.96512 0.5064 0.57461)	251 189 200
+color(rec2020 0.32625 0.2298 0.13386)	111 71 45
+color-mix(in xyz,#cfddc3,#6c0cd9)	167 162 206
+color(a98-rgb 0.48 0.9008 0.067)	0 230 0
+color-mix(in display-p3,color(prophoto-rgb 0.04 0.17 0.9048) 22%,#f58203)	157 116 88
+color(srgb-linear 0.2455 0.71 0.26519)	136 219 141
+color(xyz-d65 0.57 0.73172 0.42613)	189 236 156
+color(xyz-d50 0.4395 0.02236 0.5722)	255 0 235
+color-mix(in rec2020,#5e70e2,#d95cb4)	162 104 203
+color-mix(in a98-rgb,color(srgb-linear 0.41 0.412 0.77) 50%,#a5ac8c)	168 172 184
+color(srgb-linear 0.873 0.659 0.305)	240 212 150
+color-mix(in rec2020,#76b993,#66333e)	116 120 105
+color-mix(in a98-rgb,#311ab3,#7c45bb)	87 48 183
+color(xyz 0.95131 0.156 0.7493)	255 0 233
+color(rec2020 0.821 0.324 0.834)	255 61 225
+color(srgb-linear 0.36 0.115 0.4316)	162 95 176
+color-mix(in rec2020,color(xyz-d65 0.467 0.28678 0.999) 59%,#0614c2)	135 69 232
+color-mix(in display-p3,#eddefd,#7644ba)	178 145 220
+color(srgb-linear 0.97 0.014 0.174)	252 31 116
+color-mix(in display-p3,#7b8a36,#15f631)	95 192 54
+color(xyz 0.4301 0.4566 0.16)	205 178 89
+color(rec2020 0.896 0.72595 0.05872)	255 187 0
+color(rec2020 0.5309 0.84 0.49338)	63 226 126
+color-mix(in xyz,color(xyz 0.15774 0.9661 0.6692) 8%,#cac762)	177 212 109
+color-mix(in xyz-d65,#f1054b,#6b3945)	190 40 72
+color(display-p3 0.7387 0.32 0.5644)	203 73 146
+color(srgb-linear 0.79876 0.4738 0.03683)	231 183 54
+color(xyz-d65 0.8311 0.6402 0.90473)	255 176 240
+color(rec2020 0.283 0.6353 0.8596)	0 178 229
+color-mix(in srgb-linear,#85cbc6,#60b565)	116 192 159
+color-mix(in prophoto-rgb,#352227,#dc7eb3)	144 84 116
+color(xyz-d50 0.102 0.724 0.08)	0 255 0
+color-mix(in rec2020,#9d6226,#31cd82)	126 153 86
+color-mix(in a98-rgb,#97b384,#f49c42)	200 168 100
+color-mix(in xyz,color(srgb-linear 0.689 0.94073 0.02) 85%,#d9fc7b)	216 249 61
+color-mix(in prophoto-rgb,#69b375,#9cee3e)	132 209 95
+color(xyz 0.8134 0.409 0.2195)	255 0 122
+color-mix(in rec2020,#41f71d,#58007a)	105 138 97
+color(rec2020 0.732 0.97 0.17937)	157 255 0
+color-mix(in xyz-d65,#86e009,#b40f7a)	159 165 88
+color-mix(in xyz-d50,#7a59b0,#9c03af)	140 63 176
+color-mix(in rec2020,#02ef2f,#b3f9e5)	124 244 150
+color(xyz-d65 0.512 0.432 0.31)	236 155 141
+color-mix(in xyz-d65,#91f1b0,#329300)	111 201 128
+color(a98-rgb 0.215 0.1591 0.59)	57 36 155
+color(a98-rgb 0.0205 0.0552 0.7242)	0 6 190
+color-mix(in prophoto-rgb,#75c276,#c73a2d)	171 136 84
+color(xyz-d65 0.0393 0.05735 0.232)	0 79 133
+color-mix(in xyz-d50,#91341d,#6fe51c)	129 171 29
+color-mix(in a98-rgb,color(xyz 0.24 0.7569 0.758) 10%,#601e91)	63 57 152
+color(xyz-d65 0.935 0.619 0.53)	255 144 185
+color(xyz-d65 0.19956 0.152 0.4)	127 93 170
+color-mix(in a98-rgb,color(xyz 0.92 0.6625 0.609) 95%,#a933fe)	255 160 200
+color-mix(in rec2020,#3013a9,#f36f48)	154 68 126
+color-mix(in a98-rgb,color(prophoto-rgb 0.0612 0.71 0.76592) 97%,#dc6d15)	0 209 204
+color-mix(in display-p3,color(display-p3 0.0284 0.69 0.0913) 72%,#952f14)	0 144 0
+color(xyz-d50 0.785 0.05737 0.1345)	255 0 132
+color-mix(in display-p3,#c11c0e,#2aab61)	136 107 61
+color(rec2020 0.214 0.91514 0.52)	0 248 131
+color-mix(in xyz,#069a0d,#9c1bba)	114 114 136
+color-mix(in display-p3,#33a795,#202b63)	45 105 125
+color(srgb-linear 0.08014 0.2306 0.1386)	80 132 104
+color-mix(in xyz-d50,#22f13f,#52b8ff)	63 215 192
+color-mix(in prophoto-rgb,#a437ac,#debe1d)	198 131 122
+color(display-p3 0.342 0.69792 0.17845)	35 181 0
+color-mix(in a98-rgb,#c2f0e4,#526b1f)	139 175 134
+color(prophoto-rgb 0.2599 0.49 0.07699)	0 154 0
+color(xyz-d50 0.78 0.89 0.66307)	215 251 229
+color(display-p3 0.2246 0.96 0.03)	0 249 0
+color(xyz-d50 0.756 0.7016 0.256)	255 205 138
+color(srgb-linear 0.237 0.421 0.55)	134 174 196
+color-mix(in xyz,#7c6b47,#4c6575)	103 104 97
+color(display-p3 0.6212 0.839 0.3696)	142 216 72
+color-mix(in rec2020,#c0aa33,#000771)	110 97 91
+color-mix(in display-p3,color(prophoto-rgb 0.8511 0.9881 0.9107) 74%,#246bae)	156 219 219
+color(xyz-d65 0.6909 0.31 0.564)	255 0 199
+color(xyz 0.58904 0.981 0.301)	137 255 108
+color(rec2020 0.2005 0.449 0.5165)	0 132 146
+color(rec2020 0.75 0.15 0.05669)	245 0 1
+color(xyz 0.3962 0.57262 0.106)	160 217 36
+color(a98-rgb 0.17258 0.66 0.319)	0 170 73
+color-mix(in xyz-d50,#db3645,#cfa136)	213 123 62
+color-mix(in prophoto-rgb,#e2fc27,#fe9304)	243 203 24
+color-mix(in a98-rgb,color(prophoto-rgb 0.87 0.722 0.96) 33%,#a74ae6)	193 113 238
+color-mix(in prophoto-rgb,color(xyz-d65 0.8826 0.2924 0.74) 46%,#3f8c07)	233 0 141
+color-mix(in srgb-linear,#dc8db6,#0d0ed6)	162 103 199
+color(xyz-d50 0.3829 0.73925 0.314)	0 255 149
+color(a98-rgb 0.41 0.44 0.13609)	101 113 18
+color(prophoto-rgb 0.274 0.4179 0.93)	0 132 254
+color(rec2020 0.65 0.5922 0.18)	187 160 25
+color(srgb-linear 0.761 0.39 0.57)	226 168 199
+color(xyz 0.289 0.77876 0.44999)	0 255 156
+color(rec2020 0.47893 0.68 0.095)	98 187 0
+color(prophoto-rgb 0.9809 0.19 0.6249)	255 0 185
+color-mix(in xyz-d50,#2448a3,#8c9790)	105 120 154
+color(srgb-linear 0.73167 0.155 0.046)	222 110 61
+color-mix(in rec2020,#fd1fe2,#234204)	154 62 127
+color-mix(in a98-rgb,color(prophoto-rgb 0.64949 0.8229 0.11152) 56%,#5666b6)	135 173 1
+color(display-p3 0.052 0.233 0.346)	0 61 91
+color(xyz-d65 0.09 0.17 0.16)	0 134 104
+color(xyz-d50 0.537 0.86 0.76)	0 255 245
+color(xyz-d65 0.33557 0.8669 0.8583)	0 255 224
+color-mix(in rec2020,#9b9de0,#263188)	99 104 181
+color-mix(in a98-rgb,#e4b79e,#04ea4d)	159 209 120
+color(a98-rgb 0.108 0.83 0.63343)	0 213 160
+color-mix(in xyz,color(xyz 0.191 0.222 0.4047) 40%,#274136)	58 101 117
+color(a98-rgb 0.83 0.06 0.61779)	247 7 162
+color(display-p3 0.7006 0.8532 0.8596)	168 219 220
+color(display-p3 0.98998 0.089 0.4)	255 0 100
+color(xyz-d65 0.09 0.47896 0.7264)	0 236 214
+color-mix(in xyz-d65,color(srgb-linear 0.745 0.7175 0.477) 57%,#7e465c)	190 176 153
+color(xyz 0.0037 0.1974 0.57)	0 168 198
+color-mix(in rec2020,color(xyz-d65 0.39 0.47621 0.164) 74%,#154c83)	144 162 103
+color-mix(in prophoto-rgb,#9565e8,#555dc6)	120 97 215
+color(rec2020 0.88817 0.4062 0.9145)	255 88 244
+color-mix(in srgb-linear,color(display-p3 0.56169 0.226 0.9419) 62%,#b873dc)	167 82 239
+color-mix(in a98-rgb,#5e4d7b,#f86bfa)	174 92 187
+color-mix(in xyz,#809df4,#1088df)	93 147 234
+color-mix(in a98-rgb,color(prophoto-rgb 0.9103 0.80105 0.2147) 66%,#bc8e4e)	247 186 0
+color-mix(in xyz-d65,#5fb4e9,#9f8103)	132 157 171
+color-mix(in xyz,#350d19,#0e1cb2)	39 22 131
+color-mix(in rec2020,#930a8d,#5dc6e1)	138 118 184
+color-mix(in xyz,#7feecd,#d02abf)	174 177 198
+color-mix(in srgb-linear,#b2d731,#0def83)	130 227 101
+color-mix(in prophoto-rgb,color(rec2020 0.8455 0.29 0.187) 28%,#49d8b7)	166 181 151
+color-mix(in xyz-d50,color(xyz-d50 0.544 0.019 0.1301) 58%,#5a4172)	252 0 123
+color-mix(in xyz-d65,#561794,#93ea03)	121 173 108
+color-mix(in xyz,#c19f81,#4b9300)	149 153 93
+color(a98-rgb 0.27544 0.32485 0.94)	62 82 244
+color-mix(in xyz-d65,#4779a3,#ca0bde)	155 88 195
+color-mix(in xyz-d50,color(a98-rgb 0.692 0.15801 0.03944) 27%,#21640e)	117 88 11
+color(xyz-d50 0.2045 0.17565 0.0746)	153 104 80
+color(xyz 0.703 0.169 0.587)	255 0 207
+color-mix(in prophoto-rgb,#36443e,#55d49c)	73 146 112
+color-mix(in rec2020,#c9218c,#e50144)	215 22 105
+color(xyz-d50 0.65528 0.88887 0.40836)	173 255 173
+color-mix(in a98-rgb,#7f7dbd,#8482e6)	130 128 210
+color-mix(in a98-rgb,color(srgb-linear 0.23165 0.5469 0.62) 77%,#4c9a4d)	120 186 178
+color(prophoto-rgb 0.33 0.13 0.83094)	55 0 235

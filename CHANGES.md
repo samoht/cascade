@@ -843,6 +843,11 @@ They are the reason to minify again, and are grouped by what they touch.
   budget, here `lab(53.3 -12.3 -44.5)`. `oklch(62.8123% .12345 29.23)` prints
   as `oklch(.628 31%29)`. A wide-gamut `color()` keeps the nearest rounding
   (#1649).
+- **A wide-gamut colour folds to what Chromium paints.** Chromium converts the
+  `color()` spaces other than `srgb` in 32-bit floats with a 2.2 power for
+  `a98-rgb`, so `color-mix(in a98-rgb,red,blue)` paints a red of 128 where
+  CSS Color 4 computes 128.518 and its folded colour paints 129. A fold or a
+  rounding now keeps the bytes both arithmetics give, or the call stays (#1655).
 
 ##### Gradients and images
 
