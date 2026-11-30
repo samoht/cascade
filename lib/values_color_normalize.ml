@@ -1011,14 +1011,44 @@ and kept_mix ~lossless ~enforce_spec ~in_space ~hue ~color1 ~percent1 ~color2
         if Float.abs (a -. 50.) < 0.0001 then (none, none) else (percent1, none)
     | _ -> (percent1, percent2)
   in
-  Mix
-    {
-      in_space;
-      hue;
-      color1 = normalize_color ~lossless ~enforce_spec color1;
-      percent1;
-      rest = [ (normalize_color ~lossless ~enforce_spec color2, percent2) ];
-    }
+  let color1, color2 =
+    kept_operands ~lossless ~enforce_spec ~in_space ~hue ~color1 ~percent1
+      ~color2 ~percent2
+  in
+  Mix { in_space; hue; color1; percent1; rest = [ (color2, percent2) ] }
+
+(* An operand's respelling keeps the bytes the operand paints, not those the mix
+   paints: [color(a98-rgb .65 .90418 .5425)] respelt [.65 .904 .543] paints
+   alike, but mixed 79% with [#fedb6b] in display-p3 it moves Chromium's blue
+   byte from 128 to 129. A mix whose operands' respelling does not keep what it
+   paints keeps their lossless spelling. *)
+and kept_operands ~lossless ~enforce_spec ~in_space ~hue ~color1 ~percent1
+    ~color2 ~percent2 =
+  let operands lossless =
+    ( normalize_color ~lossless ~enforce_spec color1,
+      normalize_color ~lossless ~enforce_spec color2 )
+  in
+  let ((c1, c2) as respelt) = operands lossless in
+  (* What the mix paints in each colour scheme, a [light-dark()] operand giving
+     its branch to each. *)
+  let paint color1 color2 =
+    let branches = function Light_dark (l, d) -> [ l; d ] | c -> [ c; c ] in
+    List.map2
+      (fun color1 color2 ->
+        Option.map
+          (fun (folded, engine) -> painted ~engine folded)
+          (folded_mix ~in_space ~hue ~color1 ~percent1 ~color2 ~percent2))
+      (branches color1) (branches color2)
+  in
+  let source = paint color1 color2 in
+  if lossless || List.exists Option.is_none source then respelt
+  else if
+    List.for_all2
+      (fun p s ->
+        match (p, s) with Some p, Some s -> paints_alike p s | _ -> false)
+      (paint c1 c2) source
+  then respelt
+  else operands true
 
 and normalize_mix_color ~lossless ~enforce_spec ~in_space ~hue ~color1 ~percent1
     ~color2 ~percent2 =
@@ -1099,8 +1129,15 @@ and light_dark_mix ~lossless ~enforce_spec ~in_space ~hue ~color1 ~percent1
   | _ when lossless -> None
   | None, None -> None
   | b1, b2 -> (
-      let l1, d1 = Option.value b1 ~default:(c1, c1) in
-      let l2, d2 = Option.value b2 ~default:(c2, c2) in
+      (* Each branch mixes as written, so [kept_operands] judges its respelling
+         against the mix. *)
+      let split raw b =
+        match raw with
+        | Light_dark (l, d) -> (l, d)
+        | _ -> Option.value b ~default:(raw, raw)
+      in
+      let l1, d1 = split color1 b1 in
+      let l2, d2 = split color2 b2 in
       let mix color1 color2 =
         normalize_mix_color ~lossless ~enforce_spec ~in_space ~hue ~color1
           ~percent1 ~color2 ~percent2

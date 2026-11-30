@@ -1270,6 +1270,22 @@ let shortest_spelling_painting_alike () =
   let optimizes ~into input = decl_optimizes ~prop:"color" ~into input in
   optimizes ~into:"lab(53.3-12.3-44.5/.5)" "lab(53.29 -12.26 -44.56/.5)"
 
+(* An operand respelt alone keeps its own bytes, not the mix's. Chromium 153
+   paints [color-mix(in display-p3,color(a98-rgb .65 .90418 .5425) 79%,#fedb6b)]
+   as 159,229,128 on a canvas, and the same mix over [color(a98-rgb .65 .904
+   .543)], which paints alike alone, as 159,229,129. *)
+let mix_operand_keeps_the_mix_bytes () =
+  let optimizes ~into input = decl_optimizes ~prop:"color" ~into input in
+  optimizes
+    ~into:"color-mix(in display-p3,color(a98-rgb .65 .90418 .5425) 79%,#fedb6b)"
+    "color-mix(in display-p3, color(a98-rgb 0.65 0.90418 0.5425) 79%, #fedb6b)";
+  optimizes
+    ~into:
+      "color-mix(in display-p3,light-dark(color(a98-rgb .65 .90418 .5425),red) \
+       79%,#fedb6b)"
+    "color-mix(in display-p3, light-dark(color(a98-rgb 0.65 0.90418 0.5425), \
+     red) 79%, #fedb6b)"
+
 let suite =
   ( "values_color",
     [
@@ -1320,4 +1336,6 @@ let suite =
         tree_counting_in_colour_channel;
       test_case "shortest spelling painting alike" `Quick
         shortest_spelling_painting_alike;
+      test_case "mix operand keeps the mix bytes" `Quick
+        mix_operand_keeps_the_mix_bytes;
     ] )
