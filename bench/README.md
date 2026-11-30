@@ -8,11 +8,10 @@ installed `_opam/bin/cascade` may be stale:
 dune build bin/main.exe
 ```
 
-## `differential/run.sh` -- one differential suite
+## `differential/run.sh`: the differential suite
 
-The differential suite replaces per-fix scratch drivers. Its named profiles
-share build orchestration, deterministic observations, normalization and
-reporting:
+Each profile compares two builds, or one build against itself, over the same
+inputs:
 
 ```bash
 # Compare serialisation/inlining over the interop corpus.
@@ -36,20 +35,20 @@ bench/differential/run.sh hashseed
 # Render-check every committed HTML fixture through an external minifier.
 bench/differential/run.sh render --tool lightningcss --output /tmp/render-diff
 
-# The existing interleaved SatCSS performance and byte comparison.
+# The interleaved SatCSS time and byte comparison of corpus_sweep.sh.
 bench/differential/run.sh corpus -b ./old/main.exe
 ```
 
-`outputs` and `candidates` expect the suite to exist in both compared trees;
-stack a work branch on the suite commit before measuring it. They run the same
-driver built against each tree and fail on the first differing record stream.
-`render` reuses `test/inline`'s pinned-browser computed-style comparison and
-writes raw and canonically filtered TSV artifacts. It reports the external
-tool version; set `MINIFIER_VERSION` when using an opaque `--command`. Add `--pages` only after
-`test/inline/fetch.sh` has frozen the optional real-page corpus. External tools
-are developer dependencies and are never part of ordinary `dune test`.
+`outputs` and `candidates` build `bench/differential/driver.ml` in both trees
+and fail on the first record where the two streams differ. `render` reuses
+`test/inline`'s pinned-browser comparison of computed styles and writes raw and
+canonically filtered TSV files. `--tool` takes `lightningcss`, `cascade`,
+`csso`, `cleancss` or `esbuild` and reports its version; `--command CMD` runs
+any other minifier, with `MINIFIER_VERSION` naming it. Add `--pages` only after
+`test/inline/fetch.sh` has frozen the optional real-page corpus. `dune test`
+runs none of these tools.
 
-## `corpus_sweep.sh` -- minify all 504 SatCSS fixtures
+## `corpus_sweep.sh`: minify all 504 SatCSS fixtures
 
 ```bash
 bench/corpus_sweep.sh                      # every fixture
@@ -59,14 +58,14 @@ bench/corpus_sweep.sh -j 4                 # 4 files at a time
 bench/corpus_sweep.sh github guardian      # only matching fixtures
 ```
 
-Reports total CPU time, raw and gzip bytes, and the slowest fixtures. Use it
-to check that an optimiser change holds across the corpus: a change measured
-on one or two stylesheets tracks their shape rather than CSS in general. With
-`-b` it interleaves the two binaries file by file, so machine load affects
-both alike, and reports whether their output is byte-identical -- a change
-that moves both the time and the bytes is a trade, not a speedup.
+It reports total CPU time, raw and gzip bytes, and the slowest fixtures. Use
+it to check that an optimiser change holds across the corpus, since a change
+measured on one or two stylesheets tracks their shape. With `-b` it interleaves
+the two binaries file by file, so machine load affects both alike, and reports
+whether their output is byte-identical. A change that moves the bytes as well
+as the time trades one for the other.
 
-## `blog_tables.sh` -- every table in the blog post
+## `blog_tables.sh`: every table in the blog post
 
 ```bash
 bench/blog_tables.sh             # all sections
@@ -84,30 +83,37 @@ and against a perturbed copy, then on synthetic sheets of 1k, 5k and 20k rules
 (`DIFF_SIZES` overrides the sizes); the growth between sizes reads the
 complexity. It needs only `hyperfine` and `cascade`.
 
-Requirements on `PATH`: `hyperfine`, `cascade` (or `CASCADE=<path>`), `csso`,
-`lightningcss`, `esbuild`, `postcss` + `cssnano`. The `cssnano` binary published
-on npm is `cssnano-cli`, which pins cssnano 3.10.0 (2017); the script drives the
-current plugin through `postcss-cli` instead.
+The other sections need `hyperfine`, `csso`, `lightningcss`, `esbuild` and
+`postcss` with `cssnano` on `PATH`. `CASCADE=<path>` replaces the default
+`_build/default/bin/main.exe`. The `cssnano` binary published on npm is
+`cssnano-cli`, which pins cssnano 3.10.0 (2017); the script drives the current
+plugin through `postcss-cli` instead.
 
-## `minifier_comparison.sh` -- cross-minifier size and speed
+## `minifier_comparison.sh`: size and speed against other minifiers
 
 ```bash
 RUNS=5 CASCADE=_build/default/bin/main.exe bench/minifier_comparison.sh
 ```
 
-## `source-order/bench_source_order.ml` -- rule-graph allocation scaling
+It reports raw, gzip and brotli bytes and the median wall clock over `RUNS`
+(3 by default) for cascade, csso, lightningcss, esbuild and cssnano. Here
+`CASCADE` defaults to the `cascade` on `PATH`.
+
+## `source-order/bench_source_order.ml`: rule-graph allocation
 
 ```bash
 dune exec bench/source-order/bench_source_order.exe
 ```
 
-Reports allocated words per graph build while doubling same-specificity rule
-sets. Its four shapes separate distinct declarations from identical ones and
-class selectors from ID and type selectors, making regressions in source-order
-candidate indexing visible without including parse or startup allocation.
+It reports the words allocated per graph build while it doubles a set of rules
+of one specificity. Its four shapes separate distinct declarations from
+identical ones and class selectors from ID and type selectors. Parse and
+startup allocation are subtracted, so a regression in the indexing of
+source-order candidates shows. It also counts the nodes expanded when every
+ordered pair of nodes is asked which comes first.
 
 ## Corpus
 
-The SatCSS corpus (Hague, Lin, Hong; TOPLAS 2019) is regenerated locally rather
-than vendored: the upstream repository carries no licence to redistribute the
-website CSS snapshots. See [satcss/](satcss/).
+The SatCSS corpus (Hague, Lin, Hong; TOPLAS 2019) is regenerated locally,
+because the upstream repository carries no licence to redistribute the website
+CSS snapshots. See [satcss/](satcss/).
