@@ -319,6 +319,13 @@ let normalize_expected ~category ~id expected =
       fixture ~category ~id
         ~upstream:"a{color:color(srgb-linear .2159 .0451 1.5312/.877)}"
         ~cascade:"a{color:color(srgb-linear .216 .045 1.531/.877)}" upstream
+  | "colors", "0051" ->
+      (* Chromium 153 paints the source 255,0,39 on a canvas and the oracle's
+         [.888 .012 .123] 255,0,38; [.124], also three decimals and within the
+         Oklab budget, paints 255,0,39. *)
+      fixture ~category ~id
+        ~upstream:"a{color:color(prophoto-rgb .888 .012 .123)}"
+        ~cascade:"a{color:color(prophoto-rgb .888 .012 .124)}" upstream
   | "colors", "0053" ->
       (* CSS Color 4 sec. 10.9: [xyz] and [xyz-d65] are spec-equivalent aliases.
          The shorter alias is the better minified spelling. The rounded
