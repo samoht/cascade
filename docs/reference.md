@@ -1,8 +1,8 @@
 # Cascade reference
 
 This page holds the precise behaviour behind the [README](../README.md): every
-option, what each rewrite assumes, and the exact rules of the comparison. Read
-the README first; come here to check a detail.
+option, what each rewrite assumes and the rules of the comparison. Read the
+README first; come here to check a detail.
 
 ## Minification
 
@@ -13,7 +13,7 @@ the README first; come here to check a detail.
 | `-m, --minify` | Minify the output. Local linear rewrites always run; the expensive global factoring fixpoint runs only when its preflight predicts useful savings. The top-level pipeline makes one pass at every size, and each step finishes in it what it starts, so minifying the output again returns it. |
 | `--objective=transfer\|raw` | Size metric `--minify` optimises for. `transfer` (default) weighs each rewrite by an estimate of the compressed bytes it saves (see [How rule merging scales](#how-rule-merging-scales)), and merges rules with one body only where they print within 128 rules of each other, because a selector moved away from its neighbours stops compressing against them; `raw` weighs rewrites by their raw bytes and merges at any distance. `raw` also drives the factoring fixpoint to convergence, the right objective when the output ships uncompressed (inline style attributes, email HTML), at a large multiple of the default's wall clock. Has no effect without `--minify`. |
 | `--lossless` | Disable bounded approximation under `--minify`. Exact rewrites still run, but repeating static numeric arithmetic stays as `calc()`, and static modern colour-space values and `color-mix()` stay functional. Otherwise-independent declarations retain their authored order instead of being sorted for compression. Has no effect without `--minify`. |
-| `--enforce-spec` | Drop the evergreen-browser baseline target. Cascade still serialises to the shortest form the CSS text and the specs prove on their own, so it keeps every vendor-prefixed declaration, the `min-`/`max-` spelling of a media or container feature, the author's `:not(:dir(ltr))` and `input:not(:enabled)`, the number form of an `oklab`/`oklch` axis, and the quotes around a multi-word font family, and it folds a `color-mix()` of one item to its colour, which CSS Color 5 grants and Chrome drops. It also has the parser keep a rule over a pseudo-class no target reads, and holds it to the ident code points CSS Syntax 3 lists; those parts act without `--minify` too. |
+| `--enforce-spec` | Drop the evergreen-browser baseline target. Cascade still serialises to the shortest form the CSS text and the specs prove on their own, so it keeps a vendor-prefixed declaration written beside its unprefixed twin, the `min-`/`max-` spelling of a media or container feature, the author's `:not(:dir(ltr))` and `input:not(:enabled)`, the number form of an `oklab`/`oklch` axis, and the quotes around a multi-word font family, and it folds a `color-mix()` of one item to its colour, which CSS Color 5 grants and Chrome drops. It also has the parser keep a rule over a pseudo-class no target reads, and holds it to the ident code points CSS Syntax 3 lists; those parts act without `--minify` too. |
 | `--scope=fragment\|stylesheet` | How much surrounding CSS context to assume. `fragment` (default) treats the input as an excerpt; `stylesheet` asserts the input is the whole author CSS graph, allowing Cascade to synthesise shorthands that reset omitted longhands because there are no unseen author declarations to overwrite. |
 | `--closed-world` | Assume you know the exact HTML and that no element ever matches two clashing selectors, so the optimiser may merge rules it would otherwise keep apart. Unsafe: the page can render wrong if such an element appears, including one a script adds at runtime. See [Scope](#scope). Has no effect without `--minify`. |
 | `--flatten-nesting` | Desugar nested rules into flat top-level rules. `--minify` already does for the default targets and under `--enforce-spec`, since Chrome 111 and Safari 16.4 read no nesting; the flag also flattens for library callers whose targets parse it. Has no effect without `--minify`. |
@@ -21,7 +21,7 @@ the README first; come here to check a detail.
 | `--import-root=DIR` | Restrict `--inline-imports` to the canonical root and its descendants. Lexical `..` and symlink escapes are rejected; relative roots are resolved from the current working directory. |
 | `--inline-vars` | Substitute `var(--name)` references with their declared values, then drop unused custom properties. Closed-world: assumes no runtime mutation of the variables it inlines. |
 | `--keep-vars=NAMES` | Comma-separated custom-property names to preserve under `--inline-vars`. |
-| `--profile` | Print to stderr, after the run, the time spent reading, optimising and printing. A table of the global factoring fixpoint follows, one row per iteration with the rules, bytes and time on each side. The committed savings, in estimated compressed bytes under `--objective=transfer`, and the preflight's own counters close it. Has no effect without `--minify`. |
+| `--profile` | Print to stderr, after the run, the time spent reading, optimising and printing. A table of the global factoring fixpoint follows, one row per run with the rules in and out, the bytes in and saved, and the time. The committed savings, in estimated compressed bytes under `--objective=transfer`, and the preflight's own counters close it. Has no effect without `--minify`. |
 | `-q, --quiet` | Print errors only: no parse warning and no note. |
 | `-v, --verbose` | Print every parse warning in full; a warning whose message was already printed for the file is otherwise counted under the first. Twice (`-vv`) also prints the optimiser's step tracing. |
 
@@ -31,9 +31,8 @@ in both pretty and minified output.
 
 ### Policy
 
-Cascade picks the shortest spelling that renders the same at every choice
-point. Where the CSS specifications and the browsers' error recovery allow
-several valid serialisations, it chooses the shortest.
+Where the CSS specifications and the browsers' error recovery allow several
+serialisations that render the same, cascade chooses the shortest.
 
 What `--minify` preserves is observational equality over the target browsers,
 defined in [invariants.md](invariants.md#definitions): in every document and
@@ -45,7 +44,7 @@ becomes `background:0 0`, one byte shorter and painting the same in every
 case, while `getComputedStyle` reports `background-position` as `0% 0%` for
 the input and `0px 0px` for the output. A custom property is the exception:
 `var()` substitutes its tokens, so its value is kept as written, apart from
-whitespace.
+whitespace and the quotes and escapes of a string.
 
 ### What runs
 
@@ -95,16 +94,14 @@ Rule-level rewrites:
 - Media Queries 4 range syntax when shorter (`(min-width:48px)` ->
   `(width>=48px)`).
 
-These rules apply wherever cascade has a typed CSS value. An unregistered
-custom-property value stays an opaque token stream, with one exception: a
-substream whose type is fixed by its own syntax. A complete colour function
-(`oklab(...)`, `color-mix(...)`, `rgb(...)`) or a hex colour (`#abc`) is a
-colour in every `var()` substitution site, so it folds to its shortest
-spelling. The same holds for a constant math function whose units fix its
-dimension: a `calc()` reducing to an `<angle>` or `<time>` (`calc(1deg * 0)`
--> `0deg`) folds, while a `<percentage>` or a `calc()` that still references a
-`var()` stays verbatim. The colour fold never produces a bare colour keyword,
-because a name like `red` is also a valid `<custom-ident>`.
+These rules apply wherever cascade has a typed CSS value. A custom property's
+value is a token stream, and no number, colour or math function inside it is
+respelled: `--z:1.0`, `--c:rgb(255 0 0)` and `--w:calc(1px + 2px)` stay,
+since `var()` substitutes the tokens and a slot may read `1.0` and `1`
+differently. A string prints in double quotes with its escapes resolved,
+which is the same token. Under `--scope=stylesheet` a property registered
+with `@property` takes its registered type, so `--c:rgb(255 0 0)` under a
+`<color>` registration becomes `--c:red`.
 
 Whitespace inside an opaque value is folded only where it is insignificant. A
 `)` closing a non-substitution function or a block is a hard token boundary,
@@ -148,9 +145,10 @@ and after it, wherever else the sheet prints it.
 
 Applying a candidate updates the graph; when the queue drains, the candidates
 of the neighbourhood the commits touched are worked out again, and every
-candidate whose refusal no longer stands is queued again, at every size. The output is a topological order of the final graph, with the first
-source appearance as the tie-break, so rules keep their source order wherever
-the cascade does not force another.
+candidate whose refusal no longer stands is queued again, at every size. The
+output is a topological order of the final graph, with the first source
+appearance as the tie-break, so rules keep their source order wherever the
+cascade does not force another.
 
 The graph keeps that order as rewrites land, in an order-maintenance list
 (Dietz and Sleator; the list labelling of Bender et al.) that tells which of
@@ -173,25 +171,25 @@ candidates are runs of up to 24 neighbouring members of a bucket, in the order
 they print, wherever that is; a bucket with more than 256 such runs offers
 none. One budget of 256 subsets per kind is spent on the buckets in the order
 their first members print, then by size, then by where the key's declaration
-stands in that first member. Under `--objective=raw` a bucket of up to 12 members
-is tried whole, less one member and as runs of neighbours, a larger one as up
-to 32 runs, and no budget is shared. Subsets that factor the same declarations
-out of the same rules are one candidate. The test for a rule standing between the members of a
-merge reads the printed order, and the provider of a default is the member
-printed first. Equal savings rank by rewrite kind, then by the produced rules
-one by one, shortest first and then by their text, then by the slots of the
-consumed rules when the candidate was queued, earliest first; never by a hash
-or the order of a table.
+stands in that first member. Under `--objective=raw` a bucket of up to 12
+members is tried whole, less one member and as runs of neighbours, a larger
+one as up to 32 runs, and no budget is shared. Subsets that factor the same
+declarations out of the same rules are one candidate. The test for a rule
+standing between the members of a merge reads the printed order, and the
+provider of a default is the member printed first. Equal savings rank by
+rewrite kind, then by the produced rules one by one, shortest first and then
+by their text, then by the slots of the consumed rules when the candidate was
+queued, earliest first; never by a hash or the order of a table.
 
 Rules with one body form a bucket too. Under `--objective=transfer` its
 members merge in runs, read in the order they print, since the estimate sees a
 selector's text but not its neighbours: a selector moved far from the rules
 it shares text with stops compressing against them, and without the bound the
-corpus output grows by 1.1% under gzip. A run starts at the first
-member no earlier run holds. It takes every member printed within 128 rules of
-that one, counting only the rules that print. A commit anywhere changes how many
-rules print between two members, so every time the queue drains each bucket of
-two or more members is split again, and offered again where its runs changed.
+corpus output grows by 1.1% under gzip. A run starts at the first member no
+earlier run holds. It takes every member printed within 128 rules of that one,
+counting only the rules that print. A commit anywhere changes how many rules
+print between two members, so every time the queue drains each bucket of two
+or more members is split again, and offered again where its runs changed.
 While at most 129 rules print, no run can be split. Under `--objective=raw` a
 bucket merges whole.
 
@@ -205,11 +203,11 @@ checked or factored again to confirm it.
 
 The pipeline makes one pass, at every size, and nothing runs to confirm it.
 Each step finishes what it starts in that pass instead: a block merge
-optimizes again the rule runs it joins, a hoist joins the blocks it leaves
+optimises again the rule runs it joins, a hoist joins the blocks it leaves
 adjacent, a dead nested rule takes the blocks it empties, a shorthand
 composition deduplicates what it overrides, and the compatibility prefixes are
 the ones a second pass would settle on, and a rule run that nesting changes is
-optimized again. The corpus tests check that optimizing the output again
+optimised again. The corpus tests check that optimising the output again
 returns it. Of the 504 SatCSS sheets and Tailwind's two, none changes on a
 second `--minify`.
 
@@ -265,7 +263,8 @@ The default targets are Chrome 111, Firefox 128, Safari 16.4 and iOS Safari
   release in the compatibility data cascade ships. An earlier declaration of
   a property is dropped only when every such browser that reads it reads the
   later one, so `a{width:1px;width:stretch}` keeps `width:1px` for Chrome 111
-  to 137, Firefox and Safari, which drop `stretch`. This holds under `--enforce-spec` too.
+  to 137, Firefox and Safari, which drop `stretch`. This holds under
+  `--enforce-spec` too.
 - A `min-`/`max-` media or container feature becomes the range syntax,
   `(min-width: 700px)` to `(width >= 700px)`.
 - Nesting is flattened, `.a{color:red;.b{color:blue}}` to
@@ -281,21 +280,24 @@ The default targets are Chrome 111, Firefox 128, Safari 16.4 and iOS Safari
   (`api.CSSNestedDeclarations`) and is flattened under older targets, since
   releases before nested declarations rules read it in another order.
 - An `oklab` or `oklch` axis takes the percentage spelling where it is
-  shorter, `oklch(.7 .304 20)` to `oklch(.7 76% 20)`.
+  shorter, `oklch(.7 .304 20)` to `oklch(.7 76%20)`.
 - A rule whose selector holds, outside `:is()` and `:where()`, a pseudo-class
   no target reads is dropped by the reader, with or without `--minify`, and a
   warning names it, since every target drops the whole rule (Selectors 4
   section 3.9). The list comes from MDN's browser-compat-data, Firefox's
-  selector parser and Chrome and WebKit: `:-o-prefocus`,
-  `:-moz-submit-invalid`, `:selected`, `:-moz-any-link`, `:-ms-fullscreen`,
-  `:-ms-full-screen`, `:-o-full-screen`, `:full-screen`, and the
-  pseudo-element names written with one colon, such as
-  `:-webkit-input-placeholder` and `:selection`, that only the CSS 2.1 four
-  (`:before`, `:after`, `:first-line`, `:first-letter`) may take.
-  `:-moz-placeholder` is not one: Firefox still reads it.
+  selector parser and Chrome and WebKit. It holds `:-o-prefocus`,
+  `:-moz-submit-invalid`, `:-moz-any-link`, `:-moz-locale-dir()`,
+  `:-ms-fullscreen`, `:-ms-full-screen` and `:-o-full-screen`. It also holds
+  every name without a vendor prefix that the compatibility data does not
+  record, such as `:selected` and `:full-screen`, and the pseudo-element names
+  written with one colon, such as `:-webkit-input-placeholder` and
+  `:selection`, that only the CSS 2.1 four (`:before`, `:after`,
+  `:first-line`, `:first-letter`) may take. Any other prefixed name may be an
+  engine's own, as `:-moz-only-whitespace` is, so its rule stays as written.
+  `:-moz-placeholder` stays too, since Firefox still reads it.
 
 `--enforce-spec` removes all of these, and the reader keeps such a rule as
-written, apart from every other selector. It also keeps the quotes around a
+written, in a rule of its own. It also keeps the quotes around a
 multi-word font family, and it holds the parser to the ident code points CSS
 Syntax 3 lists rather than accepting anything above U+007F; the two reader
 parts apply even without `--minify`.
@@ -357,9 +359,9 @@ Order that the cascade depends on stays significant: two writes of the same
 property, a shorthand and its longhand, a vendor-prefixed fallback that
 matters, and two `@layer` blocks of one layer.
 
-A prefixed declaration that the
-[WHATWG Compatibility Standard](https://compat.spec.whatwg.org/#css-legacy-name-aliases)
-section 3.4.1 lists as a legacy alias is the same property as its unprefixed
+A prefixed declaration that the [WHATWG Compatibility
+Standard](https://compat.spec.whatwg.org/#css-legacy-name-aliases) section
+3.4.1 lists as a legacy alias is the same property as its unprefixed
 twin, so `-webkit-transform` beside an identical `transform` normalises to
 `transform` alone. A prefix the list does not name, such as the `-moz-`
 spellings or `-webkit-user-select`, is a property of its own, and so is a
@@ -382,23 +384,27 @@ Numbers follow the same precision as minification. An exact quotient such as
 `calc(28/14)` equals `2` in either mode. By default `calc(28/18)` equals
 cascade's six-figure `1.55556`; under `--lossless` it equals no finite decimal.
 
-For browsers, the comparison assumes the targets `--minify` uses: a
-`@supports` guard every target satisfies is unwrapped, a prefix a target
-needs is added on both sides and one no target needs is dropped from both, a
-colour fallback every target reads past is dead, a `-ms-` or `-o-`
-declaration, which no target reads, is dropped from both, and so is a rule
-whose selector no target reads ([Target browsers](#target-browsers)).
+For browsers, the comparison assumes the targets `--minify` uses:
+
+- a `@supports` guard every target satisfies is unwrapped;
+- a prefix a target needs is added on both sides, and one no target needs is
+  dropped from both;
+- a colour fallback every target reads past is dead;
+- a `-ms-` or `-o-` declaration, which no target reads, is dropped from both;
+- a rule whose selector no target reads is dropped from both
+  ([Target browsers](#target-browsers)).
+
 Adding a prefix a target needs is the comparator's side of the one rendering
 change `--minify` makes on purpose ([M1 and M2](invariants.md#master-guarantees)):
 `.a{user-select:none}` compares equal to its minified
 `.a{-webkit-user-select:none;user-select:none}`, though Safari applies only
-the second.
-Each target stands for its version and every later one in the data, so a
-`@supports` guard no target satisfies stays: `@supports (field-sizing:content)` fails in
-Chrome 111 and holds from Chrome 123.
-`--enforce-spec` turns these off. An `@supports` guard that no browser can answer yes to, such as one
-over a `<general-enclosed>` term that CSS Conditional 3 section 6.1 makes
-false, selects nothing on either side, and its block is dropped from both.
+the second. Each target stands for its version and every later one in the
+data, so a `@supports` guard only some of those releases satisfy stays:
+`@supports (field-sizing:content)` fails in Chrome 111 and holds from Chrome
+123. `--enforce-spec` turns these off. An `@supports` guard that no browser
+can answer yes to, such as one over a `<general-enclosed>` term that CSS
+Conditional 3 section 6.1 makes false, selects nothing on either side, and
+its block is dropped from both.
 
 `canonical` exits 0 only when every target browser renders the two files
 alike, in the sense of [invariants.md](invariants.md#master-guarantees). It
@@ -414,19 +420,18 @@ compares the text each side dropped. If that text matches byte for byte, it
 cannot hide a difference and the exit is 0. If it differs, the exit is 2,
 because one side dropped a rule the other did not.
 
-A rule dropped because its selector holds a pseudo-class no target reads is
-not counted against the verdict in `canonical` mode: every target drops it too,
-and the comparison judges for those targets. Under `--enforce-spec` the reader
-keeps that rule on both sides, so a sheet that lost it differs and the exit is
-1. A pseudo-class cascade does not know at all is not on that list, and a rule
-lost to it still withholds the verdict.
+A rule dropped because its selector holds a pseudo-class no target reads
+([Target browsers](#target-browsers)) is not counted against the verdict:
+every target drops it too, and the comparison judges for those targets. Under
+`--diff=canonical --enforce-spec` the reader keeps that rule on both sides, so
+a sheet that lost it differs and the exit is 1.
 
 A declaration cascade cannot read is handled differently. The verdict takes
 one the reader refuses as one every target drops; a refused declaration that
-a target keeps is a reader bug, which the harnesses below look for. It is dropped on that side,
-a parse warning is printed, and the verdict is taken over what remains. The
-report and the `--json` document count the unreadable declarations and rules
-on each side.
+a target keeps is a reader bug, which the harnesses below look for. It is
+dropped on that side, a parse warning is printed, and the verdict is taken
+over what remains. The report and the `--json` document count the unreadable
+declarations and rules on each side.
 
 Two browser harnesses test the reader against Chromium in both directions.
 `test/spec/browser/accept_set` asks the browser about values generated for
@@ -532,10 +537,10 @@ on the rule that happens to use it would be confined to that rule.
 
 ### Structure
 
-`Css.optimize ?targets ?judge ?flatten_nesting ?aggressive ?lossless
-?enforce_spec ?scope` is the main entry point. Structural transforms (`fold`,
-`map`, `sort`, `flatten_nesting`) and `Css.inline_imports` work on the same
-AST. `?judge` names the browsers for which a run decides `@supports` guards and
+`Css.optimize` is the main entry point, and `Css.minify` optimises and prints
+as `cascade --minify` does. Structural transforms (`fold`, `map`, `sort`,
+`flatten_nesting`) and `Css.inline_imports` work on the same AST. `?judge`
+names the browsers for which a run decides `@supports` guards and
 colour fallbacks, which the minifier never does on its own. The diff is in the
 `cascade.diff` sub-library (`Cascade_diff.Css_compare`,
 `Cascade_diff.Tree_diff`, `Cascade_diff.String_diff`).
