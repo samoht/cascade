@@ -1,10 +1,11 @@
 # Cascade
 
-Cascade is a CSS toolkit written in OCaml. One command-line tool, `cascade`,
-formats and minifies stylesheets, compares two stylesheets by what they do
-rather than how they are written, inlines a stylesheet into an HTML page, and
-removes the rules a set of pages never uses. The OCaml library it is built on
-is available too.
+Cascade is a CSS toolkit written in OCaml. Its command-line tool, `cascade`,
+has four commands. `fmt` formats and minifies a stylesheet, and `diff`
+compares two stylesheets by what they do rather than how they are written.
+`apply` inlines a stylesheet into an HTML page, and `prune` removes the rules
+a set of pages never uses. The OCaml library they are built on is available
+too.
 
 Cascade parses CSS into a typed syntax tree and works on that tree rather than
 on the text. The minifier can therefore reason about the cascade (which rule
@@ -22,10 +23,10 @@ cascade diff --diff=canonical style.css style.min.css
 
 The minified output renders the same, but it is not byte-for-byte what you
 wrote. By default it targets maintained evergreen browsers (Chrome 111,
-Firefox 128, Safari 16.4), may round a colour by up to 0.002 in the Oklab
-colour space, and normalises spellings, including custom-property strings a
-script could read back. For a more conservative result, turn off the rounding
-and the browser assumptions:
+Firefox 128, Safari 16.4) and may round a colour by up to 0.002 in the Oklab
+colour space. It also normalises spellings, including custom-property strings
+a script could read back. For a more conservative result, turn off the
+rounding and the browser assumptions:
 
 <!-- $MDX skip -->
 ```bash
@@ -77,16 +78,16 @@ The two assumptions described at the top each have a switch:
 
 Servers usually send CSS compressed, so by default the minifier makes the
 output as small as it can once compressed. It weighs each rewrite by an
-estimate of the gzip bytes it saves: a compressor encodes a selector or a
+estimate of the gzip bytes it saves. A compressor encodes a selector or a
 declaration printed shortly before in a few bytes, so lifting a declaration out
 of rules that repeat it saves little, and printing a selector a second time
 costs about as much. It merges rules with one body only where they print within
 128 rules of each other, since a selector moved away from its neighbours stops
 compressing against them. `--objective=raw` weighs rewrites by their raw bytes
 and merges at any distance instead, for CSS that ships uncompressed such as
-email HTML; it is noticeably slower. On
-the SatCSS corpus, `--minify` takes about 2.2 ms per KB of input, so a 200 KB
-stylesheet takes a few hundred milliseconds.
+email HTML; it is noticeably slower. On the SatCSS corpus, `--minify` takes
+about 2.2 ms per KB of input, so a 200 KB stylesheet takes a few hundred
+milliseconds.
 
 A few options trade safety for size, and are off by default:
 
@@ -110,10 +111,10 @@ What the parser cannot read it reports on standard error, in the form
 compilers use, and leaves out of the output:
 
 ```text
-style.css:12:3: warning: bad value for display: unknown display: box
+style.css:12:12: warning: bad value for display: unknown display: box
     display: box;
              ^^^
-  (40 more like this, at 57:3, 98:3, 131:3, ...)
+  (40 more like this, at 57:12, 98:12, 131:12, ...)
 style.css: 44 warnings, 4 shown; -v prints every one, -q none
 ```
 
@@ -126,7 +127,7 @@ so a build can gate on it.
 `cascade diff` parses both files and reports added, removed and changed rules
 and declarations. Here `a.css` is `.ocaml{all:unset}.ocaml{visibility:hidden}`
 and `b.css` has the same two rules in the other order, so the element ends up
-visible:
+visible and the exit status is 1:
 
 <!-- $MDX skip -->
 ```sh
@@ -135,12 +136,13 @@ cascade diff --diff=canonical a.css b.css
 
 ```text
 CSS: 42 chars vs 42 chars (0.0% diff)
-Changes: 1 modified rule
+Changes: 1 reordered rule
 
 --- a.css
 +++ b.css
+Rules reordered (1 rules):
 └─ .ocaml
-      - visibility: hidden
+      * all ↔ visibility
 ```
 
 `--diff` chooses what counts as a difference:
@@ -152,9 +154,9 @@ Changes: 1 modified rule
 - `canonical` minifies both sides the same way and compares the results. Two
   stylesheets are the same when every target browser gives every element the
   same used values and the same transitions and animations, however the rules
-  are written, grouped or ordered. Like the
-  minifier, it assumes current browsers and allows the same rounding;
-  `--enforce-spec` and `--lossless` turn those off.
+  are written, grouped or ordered. Like the minifier, it assumes current
+  browsers and allows the same rounding; `--enforce-spec` and `--lossless`
+  turn those off.
 
 `canonical` is the right mode for checking that a build step, a minifier or a
 refactor did not change the page. It can over-report: a difference it lists is
@@ -176,10 +178,10 @@ each file is judged alone. This needs node and a headless Chromium (set `NODE`
 and `CHROME`, or install one with `npx playwright install
 chromium-headless-shell`).
 
-`cascade diff` exits with 0 when the files are the same, 1 when they differ,
-and 2 when it could not decide: a browser was missing, or a file contained a
-rule cascade could not read and the two files dropped different text. A script
-should treat 2 as a failure.
+`cascade diff` exits with 0 when the files are the same and 1 when they
+differ. It exits with 2 when it could not decide: a browser was missing, or a
+file held a rule cascade could not read and the two files dropped different
+text. A script should treat 2 as a failure.
 
 ## Inlining styles into a page
 
@@ -278,8 +280,9 @@ source positions and theme resolution.
   `apply` and `prune`, work from the HTML they are given.
 - Comments and source positions are not kept through formatting. Library
   callers who need them can parse with `~preserve_source:true`.
-- The values of custom properties are left as written, apart from
-  whitespace, since their meaning depends on where they are used.
+- The values of custom properties are left as written, apart from whitespace
+  and the quotes and escapes of a string, since their meaning depends on
+  where they are used.
 
 The CSS modules cascade supports are listed in
 [docs/reference.md](docs/reference.md#css-coverage).

@@ -61,7 +61,7 @@ printer sets `Pp.exact` on the same operands. Reader and printer decide on one
 predicate over one tree, so a scaled number prints the digits that read back
 as its node and every other number prints the eight decimals that do: two
 spellings that print alike are still one node, and the output settles in one
-pass. The optimizer folds a scaled operand without rounding it, and leaves a
+pass. The optimiser folds a scaled operand without rounding it, and leaves a
 sum of two typed leaves there unfolded, since that fold rounds. A quotient
 Cascade computes keeps its six-figure budget beside a typed leaf, which is
 most often the literal it reads as (`calc(1/3*100%)`), and loses it beside a
@@ -84,11 +84,13 @@ tokens and reads the result again, and `Context.eval` does the same through
 takes the fewest decimals from three whose byte is the authored one under
 both readings.
 
-A custom property's tokens keep every spelling. Normalize removes only the
+A custom property's tokens keep their spelling. Normalize removes only the
 whitespace CSS reads as nothing (`canonicalize_math_whitespace_components`).
 The minified printer (`Parser.to_string_custom_minified`) writes each other
 token from its representation, so no number, sign, ident case, url quote,
-colour or `calc()` is respelled. It drops whitespace only between two tokens
+colour or `calc()` is respelled. A string is the exception: it prints in
+double quotes with its escapes resolved (`'\66oo'` as `"foo"`), which reads
+back as the same token. The printer drops whitespace only between two tokens
 that read back as the same two without it. A hash never ends a token by
 itself, since its name runs over every name code point.
 
@@ -127,14 +129,14 @@ free to fold inside. The normalisers keep what the test would refuse whole: a
 (`Trailing`), a gradient keeps a direction written before a `var()` first
 stop and never merges two `var()` stops, and `flex` keeps the unit of a zero
 basis after a `var()` factor: the factor may supply nothing, and a bare `0`
-after one factor is the shrink. That is the one respelling in place found to
-move a component to another slot. A zero length loses its unit only where no
+after one factor is the shrink. That is the one respelling in place that
+moves a component to another slot. A zero length loses its unit only where no
 `<number>` can stand, and beside a `var()` that slot may shift, which matters
 only where a neighbouring slot takes a number: `flex` does; `font` does not,
 since a `0` there cannot be a weight (its range starts at 1) and Chromium 153
-reads it as the size either way. `Context.eval` substitutes the
-references a context binds into such a stream and reads the result again, so a
-value that types once substituted evaluates as any other.
+reads it as the size either way. `Context.eval` substitutes the references a
+context binds into such a stream and reads the result again, so a value that
+types once substituted evaluates as any other.
 
 ## Colour folds
 
@@ -172,7 +174,7 @@ agrees with compare" in `fuzz/fuzz_declaration.ml`, check them.
 ## The canonical comparison
 
 Each side runs `Css.optimize ~regroup:false`, judged for the default targets
-unless `--enforce-spec` (`?judge`), then `Css.flatten_nesting`, the optimizer
+unless `--enforce-spec` (`?judge`), then `Css.flatten_nesting`, the optimiser
 again and `Css.canonicalize_rule_order`, and the two minified prints are
 compared byte for byte (`canonical_of_stylesheet` in
 `lib/diff/css_compare.ml`). Regrouping is off because it depends on how the
@@ -195,9 +197,8 @@ make:
   each (CSS Properties and Values API 1 sec. 3), which is the last valid one
   since the reader keeps no other as an `@property` (under `--enforce-spec`
   one a shipping engine drops stays as an unknown at-rule, which splits the
-  run), and a top-level `@layer a,b;`
-  name the following blocks already declare in that order (CSS Cascade 5 sec.
-  6.4.3);
+  run), and a top-level `@layer a,b;` name the following blocks already
+  declare in that order (CSS Cascade 5 sec. 6.4.3);
 - a legacy name alias (CSS Cascade 5 sec. 3.1, WHATWG Compatibility sec.
   3.4.1) read as its property where every release from the floors that parses
   one spelling of its value parses the other (`Declaration.fallback_for`, both
@@ -218,7 +219,7 @@ between its type selector and its first pseudo-element in one order
 Emission keeps the author's order, which nesting synthesis reads as a
 prefix.
 
-Beyond the optimizer's own deduplication, the projection deletes an
+Beyond the optimiser's own deduplication, the projection deletes an
 `@supports` guard false in every release of B, as one over a
 `<general-enclosed>` term is (CSS Conditional 3 sec. 6), a superseded
 registration or layer name, and, when judging, a prefix no target reads and
@@ -248,46 +249,50 @@ printed form projects to itself.
 ## Target decisions
 
 A target version is a floor: that release and every later one in the data.
+
 `Supports.implemented_by` decides an `@supports` guard over those releases
-when the run judges for targets (`?judge`): a declaration leaf is true from the
-first release that parses every production its declaration uses, value
-included, and is unknown in an engine whose releases disagree on it; `not`,
+when the run judges for targets (`?judge`). A declaration leaf is true from
+the first release that parses every production its declaration uses, value
+included, and is unknown in an engine whose releases disagree on it. `not`,
 `and` and `or` follow CSS Conditional 3 sec. 6's three-valued logic engine by
 engine, so the guard is unwrapped when true in every release and dropped when
-false in every one. `Supports.never_holds` answers for a
-`<general-enclosed>` term. `Declaration.fallback_for` decides whether an earlier
-declaration is dead: it is when, in each engine, the first release that
-parses it (`Declaration.first_release`) parses the later one too, so, a
-shipped production staying, no release from the floor to the newest in the
-data paints it. It is asked of the same floors (`Ctx.floors`) by in-rule
-deduplication (`Shorthand_dedup.deduplicate_step`), by same-selector
-shadowing across rules (`Cover.covered`, `Rule.drop_shadowed`) and by the
-projection (`Rule_order`), so whatever the minifier deletes the judge also
-counts dead. The data has no key for a vendor-prefixed or legacy keyword
-(`-webkit-box`, `-webkit-sticky`), so `fallback_for` keeps an earlier value of
-the property before a later one using such a keyword the earlier does not,
-rather than count the key as read; in-rule deduplication also keeps the pair
-in the other order (`Declaration.legacy_pair`). Both compare the prefixed
-words of the two values. `Declaration.composes` asks the same question of a
-shorthand against the declarations it replaces, and `Rule_index.splice`, the
-gate every indexed composer emits through, and the box and overflow folds of
-`Shorthand_box` refuse a composition it rejects. Any other production the
-dataset names no key for
-counts as parsed, except the ones `Declaration.first_release` knows a recorded
-release drops, a `clamp()` bound of `none` and a CSS-wide keyword the dataset
-does not name (`revert-rule`): their first release is `Support.Unrecorded`, so
-a fallback before them stays and a guard over them is undecided.
-`Merge.compatible` lists two selectors only when every engine
-rather than count the key as read; it compares the prefixed words of the two
-values. A prefixed value before one every floor parses (`display:flex`) is
-dead in B and goes, inside one rule as across two. `Merge.compatible` lists two selectors only when every engine
-ships them in the same release. The projection splits a selector list into
-one rule per branch only when `Merge.listable` says every release reads its
-branches alike (`Rule_order.expand_lists`); any other list stays one rule.
-When judging, it first drops a rule each target engine drops in every
-release (`Merge.parsed_by_none`, `Rule_order.drop_unparsed_rules`): only the
-recorded facts about prefixed names settle that, never an unshipped key,
-since the data records a partial implementation as none.
+false in every one. `Supports.never_holds` answers for a `<general-enclosed>`
+term.
+
+`Declaration.fallback_for` decides whether an earlier declaration is dead. It
+is when, in each engine, the first release that parses it
+(`Declaration.first_release`) parses the later one too, so, a shipped
+production staying, no release from the floor to the newest in the data paints
+it. It is asked of the same floors (`Ctx.floors`) by in-rule deduplication
+(`Shorthand_dedup.deduplicate_step`), by same-selector shadowing across rules
+(`Cover.covered`, `Rule.drop_shadowed`) and by the projection (`Rule_order`),
+so whatever the minifier deletes the judge also counts dead.
+
+The data has no key for a vendor-prefixed or legacy keyword (`-webkit-box`,
+`-webkit-sticky`). `fallback_for` compares the prefixed words of the two
+values and keeps an earlier value of the property before a later one using
+such a keyword the earlier does not, where counting the key as read would
+drop it. A prefixed value before one every floor parses (`display:flex`) is
+dead in B and goes, inside one rule as across two. Any other production the
+dataset names no key for counts as parsed, except the ones
+`Declaration.first_release` knows a recorded release drops, a `clamp()` bound
+of `none` and a CSS-wide keyword the dataset does not name (`revert-rule`):
+their first release is `Support.Unrecorded`, so a fallback before them stays
+and a guard over them is undecided.
+
+`Declaration.composes` asks the same question of a shorthand against the
+declarations it replaces. `Rule_index.splice`, the gate every indexed composer
+emits through, and the box and overflow folds of `Shorthand_box` refuse a
+composition it rejects.
+
+`Merge.compatible` lists two selectors only when every engine ships them in
+the same release. The projection splits a selector list into one rule per
+branch only when `Merge.listable` says every release reads its branches alike
+(`Rule_order.expand_lists`); any other list stays one rule. When judging, it
+first drops a rule each target engine drops in every release
+(`Merge.parsed_by_none`, `Rule_order.drop_unparsed_rules`). Only the recorded
+facts about prefixed names settle that. An unshipped key does not, since the
+data records a partial implementation as none.
 
 ## Cost models
 
@@ -305,7 +310,7 @@ counts nested content" check it.
 
 ## Typed property decisions
 
-The optimizer decides on the property, with two exceptions that read its
+The optimiser decides on the property, with two exceptions that read its
 name. `Shorthand.read_by_no_target` matches a `-ms-`, `-o-` or `-khtml-`
 prefix and the names `font-smooth` and `font-smoothing`, typed properties
 such as `-ms-transform` included, and the projection drops such a declaration
@@ -313,6 +318,7 @@ when it judges for targets (`Rule_order.canonical_vendor_aliases`). The
 vendor-twin drop of an untyped prefixed declaration (`text_vendor_alias_twin`
 in `lib/shorthand_dedup.ml`) strips the prefix from its name and compares the
 rest with the twin's name.
+
 `Properties.is_vendor_prefixed` and `Properties.legacy_alias` match the
 property GADT with no wildcard, so a new constructor fails the build until it
 is classified. Each legacy name alias of the WHATWG Compatibility Standard
@@ -331,29 +337,33 @@ comparison.
 ## Rewrites that move rules
 
 Factoring a default value into a shared block keeps a rule's own declaration
-when an earlier overlapping rule writes a different value. Whether nesting may
-stay is `Ctx.parses_nesting`: every engine of the floors at or past
-`css.selectors.nesting` in the compat data, and never under `--enforce-spec`.
-Otherwise `Optimize.stylesheet` runs `Flatten.block` before the pipeline;
-when it holds but `Ctx.parses_nested_declarations` does not (every engine of
-the floors at or past `api.CSSNestedDeclarations`),
+when an earlier overlapping rule writes a different value.
+
+Whether nesting may stay is `Ctx.parses_nesting`: every engine of the floors
+at or past `css.selectors.nesting` in the compat data, and never under
+`--enforce-spec`. Otherwise `Optimize.stylesheet` runs `Flatten.block` before
+the pipeline. When it holds but `Ctx.parses_nested_declarations` does not
+(every engine of the floors at or past `api.CSSNestedDeclarations`),
 `Flatten.rules_with_nested_declarations` still flattens each rule holding a
-nested declarations rule. The `&` relaxation and synthesis run only when it holds. Nesting synthesis
-is adjacent-only, within one cascade context, with an exact selector extension
-under a non-list parent that carries no pseudo-element, leaving no `&` in what
-remains of the child, since sec. 4 has that `&` name `:scope` or the enclosing
-rule, and only when it shortens the output. Every composition goes through `Nest.substitute`, which
-splices in for `&` only the parent branches without a pseudo-element and
-stands `:is()` of the parent for an `&` left with none, a selector
-`Nest.keep_readable_branches` then drops.
-In an `@scope` block `Flatten` composes under the parent with the implied
-root spelled out (`& <parent>`, which sec. 3.5.1 weighs at zero) and prints
-the bare composition when the nested selector starts with its parent
+nested declarations rule. The `&` relaxation and synthesis run only when
+`Ctx.parses_nesting` holds.
+
+Nesting synthesis is adjacent-only, within one cascade context, with an exact
+selector extension under a non-list parent that carries no pseudo-element. It
+leaves no `&` in what remains of the child, since CSS Nesting 1 sec. 4 has
+that `&` name `:scope` or the enclosing rule, and it runs only when it
+shortens the output.
+Every composition goes through `Nest.substitute`, which splices in for `&`
+only the parent branches without a pseudo-element and stands `:is()` of the
+parent for an `&` left with none, a selector `Nest.keep_readable_branches`
+then drops. In an `@scope` block `Flatten` composes under the parent with the
+implied root spelled out (`& <parent>`, which sec. 3.5.1 weighs at zero) and
+prints the bare composition when the nested selector starts with its parent
 (`Nest.parent_first`); `Nest.merge_lone` merges there only in that case.
 
 A rule holding `revert-rule` (`Declaration.rolls_back_rule`, which the reader
 makes true by keeping every such declaration as tokens) is a run of its own in
-the optimizer (`Optimize.rolls_back`, read where a run is collected, rejoined
+the optimiser (`Optimize.rolls_back`, read where a run is collected, rejoined
 and split after nested rules are lifted) and a barrier in the projection
 (`Rule_order.element_rules`). `Cover.covered` and the projection's shadowing
 never let such a declaration cover an earlier rule's write, and

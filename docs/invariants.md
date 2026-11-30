@@ -11,8 +11,8 @@ implementation keeps them.
 - **B, the browser set.** In the default mode, B is every release of each
   target engine from its floor to the newest release in the compatibility data
   cascade ships, under default settings. The floors are Chrome 111, Firefox
-  128, Safari 16.4 and iOS Safari 16.4. B is dated and finite, so a deletion made
-  on target grounds is checked again when the data is refreshed. Under
+  128, Safari 16.4 and iOS Safari 16.4. B is dated and finite, so a deletion
+  made on target grounds is checked again when the data is refreshed. Under
   `--enforce-spec`, B is every conforming implementation, and no rewrite or
   deletion rests on what a particular browser parses.
 - **Parses and types.** A browser *parses* a rule, selector or declaration
@@ -99,8 +99,8 @@ implementation keeps them.
   `attr()`, a typed leaf, or a math function holding one), stands in a
   divisor holding one, stands in an argument of `pow()`, `sqrt()`, `exp()`,
   `log()`, `tan()`, `asin()`, `acos()`, `atan2()`, `sign()`, `round()`,
-  `mod()` or `rem()` holding one, or stands inside any of those:
-  with `--k:100000000`, Chromium 158 computes
+  `mod()` or `rem()` holding one, or stands inside any of those. With
+  `--k:100000000`, Chromium 158 computes
   `calc(.123456789px*var(--k) - 12345678px)` as .890625px and
   `calc(.12345679px*var(--k) - 12345678px)` as 1px, and Chromium 153 moves
   `pow(var(--k), 1.234567894)` by 1.41 at `--k:1000000` against its
@@ -109,7 +109,7 @@ implementation keeps them.
   `hypot()`, `sin()`, `cos()` or `atan()` that is not itself scaled, which
   passes the rounding through at a weight of at most one.
   `Values_calc.operands_scaled` is the one decision reader, printer and
-  optimizer share.
+  optimiser share.
 - **Token boundaries are safe.** Elided whitespace never joins two tokens into
   one or splits one into two. Inside a math function the whitespace around
   `+` and `-` is kept (CSS Values 4 sec. 10.8), and so is the whitespace
@@ -129,8 +129,9 @@ implementation keeps them.
 - **A zero loses its unit only where the grammar reads it as a length.** A
   bare `0` replaces a zero length only at a whole `<length>` slot with no
   `<number>` or `<percentage>` alternative, never inside a math function,
-  where CSS Values 4 sec. 10.9 types it as a `<number>`. CSS Flexbox 1 sec. 7.1 reads a
-  unitless zero in `flex` as a flex factor, so `flex:0px` keeps its unit.
+  where CSS Values 4 sec. 10.9 types it as a `<number>`. CSS Flexbox 1 sec.
+  7.1 reads a unitless zero in `flex` as a flex factor, so `flex:0px` keeps
+  its unit.
 - **An integer past the `int` range reads as the end of it.** CSS Values 4
   sec. 5 converts a value past the supported range to the closest one
   supported, and every browser in B clamps an integer far below 2^62, so the
@@ -177,10 +178,16 @@ implementation keeps them.
   `--enforce-spec` an `@property` the current sec. 3 reads and a shipping
   engine drops is kept, and its name has no known type.
 - **A colour keeps its interpolation class.** CSS Color 4 sec. 13.3
-  interpolates two legacy sRGB colours in gamma-encoded sRGB and other colours
-  in Oklab, so a colour that can be interpolated keeps a spelling of its
-  class. A missing component (`none`) folds to zero only where the colour is
-  not interpolated (sec. 4.4 and 13.4).
+  interpolates two legacy sRGB colours (hex, named, `rgb()`, `hsl()`,
+  `hwb()`) in gamma-encoded sRGB and other colours in Oklab, so a colour that
+  can be interpolated keeps a spelling of its class. A missing component
+  (`none`), the alpha included, folds to zero only where the colour is not
+  interpolated (sec. 4.4 and 13.4). Any colour value can be interpolated, by
+  a gradient, a `color-mix()` reading it through `currentcolor`, an
+  animation's implicit keyframe, or a transition any sheet, user style or
+  script declares. The minifier and the comparator therefore keep both in
+  every mode, `--scope=stylesheet` included. A `color-mix()` is a colour of
+  its interpolation space (CSS Color 5 sec. 3) and has no legacy spelling.
 - **A colour channel on the edge of a byte is kept as written.** A colour
   channel paints as one of 256 bytes. It is decidable when its number
   quantises to one byte read as a double, as the nearest 32-bit float and at
@@ -194,17 +201,6 @@ implementation keeps them.
   as nothing, and equals only its own spelling; substituting its `var()`
   reads it again. Only Chromium is measured; for Firefox and Safari the rule
   is conservative.
-  interpolates two legacy sRGB colours (hex, named, `rgb()`, `hsl()`,
-  `hwb()`) in gamma-encoded sRGB and other colours in Oklab, so a colour that
-  can be interpolated keeps a spelling of its class. A missing component
-  (`none`), the alpha included, folds to zero only where the colour is not
-  interpolated (sec. 4.4 and 13.4). Any colour value can be: a gradient, a
-  `color-mix()` reading it through `currentcolor`, an animation's implicit
-  keyframe, or a transition any sheet, user style or script declares, so the
-  minifier and the comparator keep both in every mode, `--scope=stylesheet`
-  included. A
-  `color-mix()` is a colour of its interpolation space (CSS Color 5 sec. 3),
-  never a legacy one.
 
 ## Declaration layer
 
@@ -230,10 +226,10 @@ implementation keeps them.
   rules out author CSS outside the sheet, so such a shorthand is built there
   only when no other rule of the sheet, in any block, and no user-agent rule
   or presentational hint of the HTML rendering section (sec. 15) sets one of
-  them. Without the flag it is not built.
-  So `border-width`, `border-style` and `border-color`, or the four side
-  shorthands, become `border` only under `--scope=stylesheet`, since `border`
-  also resets `border-image` (CSS Backgrounds 3 sec. 4.4).
+  them. Without the flag it is not built. So `border-width`, `border-style`
+  and `border-color`, or the four side shorthands, become `border` only under
+  `--scope=stylesheet`, since `border` also resets `border-image` (CSS
+  Backgrounds 3 sec. 4.4).
 - **A shorthand replaces longhands only where every browser in B that reads
   them reads it.** A browser that drops a shorthand at parse time drops every
   slot it writes, where the longhands lost one each, so composition and the
@@ -364,15 +360,12 @@ Each row names the tests that check a statement. A browser harness under
 | M3 | The release criterion, over 504 SatCSS sheets and Tailwind's output under both objectives |
 | M4 | `test/fixpoint` (its `spellings` corpus holds the second pass still); `optimize_factor` "pp minify is idempotent"; `test/test_optimize.ml` "optimize preserves physical identity on a fixed point" |
 | M5 | The release criterion, run under both objectives |
-| M6 | `test/test_css_compare_values.ml` "canonical numeric precision modes"; the css-minify-tests colour fixtures |
 | Printer round trip | `test/fixpoint` "values"; `test/test_declaration_identity.ml` "hex spellings have one node", "number spellings have one node"; `fuzz/fuzz_supports.ml` "generated tree reparses" (`@supports` conditions of nested `not`, `and` and `or`) |
 | M6 | `test/test_css_compare_values.ml` "canonical numeric precision modes"; `test/test_declaration_identity.ml` "colour channels beside a var()" (the alpha rounding); the css-minify-tests colour fixtures |
-| Printer round trip | `test/fixpoint` "values"; `test/test_declaration_identity.ml` "hex spellings have one node", "number spellings have one node" |
 | Number budget | `pp` "float int boundary", "float large decimal reparses", "float large decimal in stylesheet"; fuzz `pp` "string_of_float rounds by its stated rule" |
 | Scaled numbers | `stylesheet_calc` "calc product keeps its digits", "math function argument keeps its digits" |
 | Token boundaries | `fuzz/fuzz_parser.ml` "component-value token boundaries roundtrip"; `test/test_lexer.ml` "spec token boundary edges"; `test/test_declaration_identity.ml` "custom property tokens stay" (a hash before a url) |
 | Integer range | `test/cli/fmt_int_range.t`; `cursor` "integer precision"; `declaration_validity` "integer precision" |
-| Token boundaries | `fuzz/fuzz_parser.ml` "component-value token boundaries roundtrip"; `test/test_lexer.ml` "spec token boundary edges" |
 | Strings, URLs, idents | `pp` "string printers round-trip"; fuzz `pp` "string printers read back"; `selector` "identifiers escape control characters"; `stylesheet_families` "spec cssom 1 2.1 control characters in names" |
 | Custom-property tokens | `test/test_declaration_identity.ml` "custom declarations ignore offsets", "custom property tokens stay"; `test/test_css_compare_values.ml` "canonical custom color-mix tokens" and the other custom-stream cases; the `test/fixpoint` `spellings` corpus |
 | Normalisation | `test/fixpoint` "normal form" and its `spellings` corpus; `test/test_declaration_identity.ml` "number spellings have one node" |
@@ -386,9 +379,7 @@ Each row names the tests that check a statement. A browser harness under
 | Zero operands | `values_math` "spec math zero operands" |
 | Signed percentage basis | `values_math` "spec math signed percentage basis" |
 | Whitespace beside a substitution | `values_math` "spec math var whitespace" |
-| Undecidable channels | `test/test_declaration_identity.ml` "undecidable colour channels stay"; `test/test_css_compare_values.ml` "canonical undecidable colour channel"; the `test/fixpoint` `spellings` corpus |
 | Undecidable channels | `test/test_declaration_identity.ml` "undecidable colour channels stay", "colour channels beside a var()"; `test/test_css_compare_values.ml` "canonical undecidable colour channel"; the `test/fixpoint` `spellings` corpus |
-| Interpolation class | `test/test_css_compare_values.ml` "canonical missing components under interpolation", "under a transition"; no test of the legacy/Oklab class yet |
 | Interpolation class | `values_color` "fold keeps interpolation class", "alpha none is missing"; `test/test_css_compare_values.ml` "interpolation class is a difference", "missing alpha is a difference", "canonical missing components under interpolation", "under a transition" |
 | Substitution keeps its place | `declaration_shorthand` "spec variables 3 substitution takes no slot", "background leading var slot"; `test/test_optimize.ml` "var() colour functions preserved"; `test/test_css_compare_values.ml` "canonical shadow colour var fallback alpha" |
 | Substitution never invalid | `values_math` "spec math substitution never invalid" |
@@ -405,7 +396,6 @@ Each row names the tests that check a statement. A browser harness under
 | `revert-rule` | `test/test_optimize_boundaries.ml` "spec cascade 7.3.6 revert-rule keeps its rule"; `test/test_css_compare_structure.ml` "canonical keeps a revert-rule apart" |
 | Selector lists | `test_compatible_past_the_floors` in `test/test_merge.ml`; `equal_canonical_targets` in `test/test_css_compare_structure.ml` (a list a browser reads apart is one rule, a list no target parses is no rule) |
 | Forgiving `:is()` | `optimize_factor` "is keeps an argument some target drops"; `css_compare_structure` "canonical :is() keeps an argument some target drops" |
-| Nesting | `test_nesting_follows_the_floors`, `test_nested_declarations_are_flattened` in `test/test_nest.ml`; `test/test_optimize_boundaries.ml` "conditional boundary blocks nesting synthesis" |
 | Nesting | `test_nesting_follows_the_floors`, `test_nested_declarations_follow_the_floors` in `test/test_nest.ml`; the nested-declarations seeds of `test/render/render_diff.ml`; `test/test_optimize_boundaries.ml` "conditional boundary blocks nesting synthesis" |
 | Nested selectors | `test_nesting_selector_names_no_pseudo_element`, `test_pseudo_element_parent_drops_invalid_compound` in `test/test_flatten.ml`; `test_rules_keep_a_pseudo_element_parent_flat` in `test/test_nest.ml`; `canonical_nested_and_flattened_selectors_are_equal` in `test/test_css_compare_structure.ml`; `test_scope_keeps_the_implied_root`, `test_nested_scope_roots_under_the_parent` in `test/test_flatten.ml`; `test_merge_lone_in_scope`, `test_nesting_selector_is_not_reparented` in `test/test_nest.ml` |
 | At-rule identity | `test/test_optimize_origins.ml` "spec cascade 6.4 keyframes name collisions are layered", "spec cascade 6.4 conditional layer declarations stay nested"; `test/test_optimize_boundaries.ml` "spec cascade 2 import keeps substitution point"; `test/test_css_compare_structure.ml` "canonical name-defining rules move"; `test_distant_media_keeps_a_definition_in_place` in `test/test_block.ml` |
