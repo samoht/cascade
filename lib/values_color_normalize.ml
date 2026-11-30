@@ -350,12 +350,21 @@ let engine_bytes space xyz =
   | Fold _ as fold -> Some fold
   | Ambiguous | Out_of_gamut -> None
 
+(* A [color(srgb ...)] past the gamut is the one [srgb] colour Chromium does not
+   paint as CSS Color 4 decides it: it clamps the channels where CSS Color 4
+   gamut maps, so [color(srgb 1.093 -.227 -.15)] paints 255,0,0. *)
 let engine_verdict (c : color) =
+  let bytes space components =
+    match (predefined space, coordinates ~none:(Some 0.) components) with
+    | Some space, Some xyz -> engine_bytes space xyz
+    | _ -> None
+  in
   match c with
-  | Color { space; components; _ } when departs c -> (
-      match (predefined space, coordinates ~none:(Some 0.) components) with
-      | Some space, Some xyz -> engine_bytes space xyz
-      | _ -> None)
+  | Color { space; components; _ } when departs c -> bytes space components
+  | Color { space = Srgb; components; _ } -> (
+      match srgb_verdict_of_color c with
+      | Out_of_gamut -> bytes Srgb components
+      | verdict -> Some verdict)
   | _ -> Some (srgb_verdict_of_color c)
 
 let painted ?engine c =
@@ -401,7 +410,7 @@ let engine_operand into (c : color) =
 
 (* What Chromium paints for a two-colour mix in [space]: [None] when cascade
    does not reproduce its conversion of an operand or cannot decide the bytes,
-   and the CSS verdict of [folded] when neither the space nor an operand
+   and what it paints for [folded] when neither the space nor an operand
    departs. *)
 let mix_engine space color1 color2 ~p1 ~p2 folded =
   let reproduced =
@@ -417,7 +426,7 @@ let mix_engine space color1 color2 ~p1 ~p2 folded =
     match predefined space with Some Srgb | None -> false | Some _ -> true
   in
   if departs_space || departs color1 || departs color2 then reproduced
-  else Some (srgb_verdict_of_color folded)
+  else engine_verdict folded
 
 (* A fold computes coefficients that can print longer than the call it replaces,
    and the two are one colour, so the shorter is kept. *)
