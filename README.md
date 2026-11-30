@@ -24,9 +24,9 @@ cascade diff --diff=canonical style.css style.min.css
 The minified output renders the same, but it is not byte-for-byte what you
 wrote. By default it targets maintained evergreen browsers (Chrome 111,
 Firefox 128, Safari 16.4) and may round a colour by up to 0.002 in the Oklab
-colour space. It also normalises spellings, the quotes of a string in a
-custom property included, which a script could read back. For a more
-conservative result, turn off the rounding and the browser assumptions:
+colour space. It also normalises spellings, including custom-property strings
+a script could read back. For a more conservative result, turn off the
+rounding and the browser assumptions:
 
 <!-- $MDX skip -->
 ```bash
