@@ -1,4 +1,4 @@
-## 1.3.0 (unreleased)
+## 1.3.0 (30/11/2026)
 
 1.2.1 could minify a sheet into one that renders differently, and `cascade diff
 --diff=canonical` could not tell a change in rendering from a change in
