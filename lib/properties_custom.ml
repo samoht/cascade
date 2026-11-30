@@ -210,8 +210,13 @@ let string_of_kind_value : type a. a kind -> a -> string =
   | Gradient_position -> Pp.to_string pp_gradient_position value
   | _ -> "initial"
 
+(* A custom property's value is the token stream a [var()] substitutes (CSS
+   Variables 1 sec. 2.1), so minifying it changes whitespace only. A typed value
+   prints losslessly there: no colour rounding and no chroma number spelled as a
+   percentage, either of which is a different token. *)
 let pp_custom_property_value ctx = function
-  | Typed { kind; value } -> pp_value ctx (kind, value)
+  | Typed { kind; value } ->
+      pp_value { ctx with Pp.lossless = true } (kind, value)
   | Tokens value -> pp_value ctx (Value, value)
 
 let components_of_custom_property_value = function

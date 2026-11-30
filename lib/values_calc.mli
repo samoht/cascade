@@ -51,7 +51,8 @@ val pp_math_arg : math_arg Pp.t
 (** [pp_math_arg] pretty-prints a numeric math argument. *)
 
 val pp_math_fn : Pp.ctx -> math_fn -> unit
-(** [pp_math_fn] pretty-prints a numeric math function call. *)
+(** [pp_math_fn] pretty-prints a numeric math function call. An argument
+    {!with_scaled_numbers} scales prints the shortest digits of its doubles. *)
 
 val eval_math_fn : math_fn -> float option
 (** [eval_math_fn fn] evaluates a CSS Values 4 (ED) sec. 9.1 numeric math
@@ -83,16 +84,21 @@ val static_number : 'a calc -> bool
 (** [static_number c] is whether every leaf of [c] is a number known at minify
     time. A typed leaf may hold a substitution of its own, so it is not one. *)
 
-val with_scaled_factors : 'a calc -> exact:'a calc -> 'a calc
-(** [with_scaled_factors c ~exact] is [c] with every factor of a product or
-    quotient whose other factor is not {!static_number} taken from [exact], the
-    same expression read with every number at the double of all its digits: a
-    substitution multiplies the rounding of such a factor by any amount. *)
+val with_scaled_numbers : 'a calc -> exact:'a calc -> 'a calc
+(** [with_scaled_numbers c ~exact] is [c] with every scaled operand taken from
+    [exact], the same expression read with every number at the double of all its
+    digits. An operand is scaled where an unknown can scale or amplify its
+    rounding: a factor whose other factor is not {!static_number}, a divisor
+    that is not, and an argument of [pow()], [sqrt()], [exp()], [log()],
+    [tan()], [asin()], [acos()], [atan2()], [sign()], [round()], [mod()] or
+    [rem()] holding a [var()]. A sum and the arguments of the other math
+    functions pass the rounding through unscaled. *)
 
 val pp_calc_contents : 'a Pp.t -> 'a calc Pp.t
 (** [pp_calc_contents pp] pretty-prints the body of a [calc()] using [pp] for
-    leaves. A factor that {!with_scaled_factors} reads exactly prints the
-    shortest digits of its doubles ({!Pp.exact}). *)
+    leaves. An operand that {!with_scaled_numbers} reads exactly prints the
+    shortest digits of its doubles ({!Pp.exact}), and so does one in a math
+    function {!pp_math_fn} prints. *)
 
 val round_computed : float -> float
 (** [round_computed f] is [f] at the six significant figures of a serialised

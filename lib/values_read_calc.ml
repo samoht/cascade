@@ -340,6 +340,24 @@ and comparison_of_args : type a. Cursor.t -> math_fn -> math_arg list -> a calc
       Num v
   | _ -> Math_fn fn
 
+(* The lexer reads a number past eight decimals at its eight-decimal value,
+   which an unknown can scale or amplify. A product or a math function holding
+   such a number and an unknown is read again with every number at its double,
+   and each operand the unknown scales takes that reading. *)
+let exact_scaled_numbers : type a.
+    Cursor.t -> Cursor.snapshot -> a calc -> (Cursor.t -> a calc) -> a calc =
+ fun t start read read_again ->
+  match Cursor.consumed t start with
+  | Some cvs when List.exists (Component.exists_number Token.snapped) cvs -> (
+      let sub =
+        Cursor.sub t (List.map (Component.map_numbers Token.authored) cvs)
+      in
+      match read_again sub with
+      | exact when Cursor.is_done sub -> with_scaled_numbers read ~exact
+      | _ -> read
+      | exception Cursor.Parse_error _ -> read)
+  | _ -> read
+
 let rec read_calc_expr : type a. (Cursor.t -> a) -> Cursor.t -> a calc =
  fun read_a t ->
   Cursor.ws t;
@@ -374,25 +392,8 @@ and read_calc_term : type a. (Cursor.t -> a) -> Cursor.t -> a calc =
   let term = read_calc_term_tail read_a t (read_calc_factor read_a t) in
   match term with
   | Expr (_, (Mul | Div), _) when not (static_number term) ->
-      exact_scaled_factors read_a t start term
-  | _ -> term
-
-(* The lexer reads a number past eight decimals at its eight-decimal value,
-   which a substitution beside it multiplies. A product holding such a number
-   and an unresolved factor is read again with every number at its double, and
-   each factor the unresolved one scales takes that reading. *)
-and exact_scaled_factors : type a.
-    (Cursor.t -> a) -> Cursor.t -> Cursor.snapshot -> a calc -> a calc =
- fun read_a t start term ->
-  match Cursor.consumed t start with
-  | Some cvs when List.exists (Component.exists_number Token.snapped) cvs -> (
-      let sub =
-        Cursor.sub t (List.map (Component.map_numbers Token.authored) cvs)
-      in
-      match read_calc_term_tail read_a sub (read_calc_factor read_a sub) with
-      | exact when Cursor.is_done sub -> with_scaled_factors term ~exact
-      | _ -> term
-      | exception Cursor.Parse_error _ -> term)
+      exact_scaled_numbers t start term (fun sub ->
+          read_calc_term_tail read_a sub (read_calc_factor read_a sub))
   | _ -> term
 
 and read_calc_term_tail : type a.
@@ -436,6 +437,14 @@ and read_calc_parenthesized : type a. (Cursor.t -> a) -> Cursor.t -> a calc =
   Parens (Cursor.parens (fun inner -> read_calc_expr read_a inner) t)
 
 and read_calc_numeric_function : type a. Cursor.t -> a calc =
+ fun t ->
+  let start = Cursor.save t in
+  match read_calc_numeric_call t with
+  | Math_fn fn as call when math_fn_contains_var fn ->
+      exact_scaled_numbers t start call read_calc_numeric_call
+  | call -> call
+
+and read_calc_numeric_call : type a. Cursor.t -> a calc =
  fun t ->
   match Cursor.peek t with
   | Some (Component.Func { node = { name; _ }; _ }) -> (

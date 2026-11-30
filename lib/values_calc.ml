@@ -72,30 +72,110 @@ let calc_operand_value : type a. a calc -> a calc = function
 let calc_num : type a. float -> a calc =
  fun f -> if Float.is_nan f then Math_const Nan else Num (Pp.printed f)
 
-let rec minify_angle_arg : angle_arg -> angle_arg = function
+let rec math_arg_contains_var = function
+  | Lit _ | Dim _ | Const _ -> false
+  | Var_arg _ -> true
+  | Op (l, _, r) -> math_arg_contains_var l || math_arg_contains_var r
+  | Parens_arg inner -> math_arg_contains_var inner
+  | Math_call fn -> math_fn_contains_var fn
+
+and angle_arg_contains_var : angle_arg -> bool = function
+  | Deg _ | Rad _ | Turn _ | Grad _ -> false
+  | Numeric_arg arg -> math_arg_contains_var arg
+  | Operation (l, _, r) -> angle_arg_contains_var l || angle_arg_contains_var r
+  | Grouped inner -> angle_arg_contains_var inner
+
+and math_fn_contains_var = function
+  | Sin a | Cos a | Tan a -> angle_arg_contains_var a
+  | Asin a | Acos a | Atan a | Sqrt a | Exp a | Sign_n a | Abs_n a ->
+      math_arg_contains_var a
+  | Atan2 (a, b)
+  | Log (a, Some b)
+  | Pow (a, b)
+  | Round_n (_, a, b)
+  | Mod_n (a, b)
+  | Rem_n (a, b) ->
+      math_arg_contains_var a || math_arg_contains_var b
+  | Log (a, None) -> math_arg_contains_var a
+  | Hypot args | Min_n args | Max_n args ->
+      List.exists math_arg_contains_var args
+  | Clamp_n (a, b, c) ->
+      Option.fold ~none:false ~some:math_arg_contains_var a
+      || math_arg_contains_var b
+      || Option.fold ~none:false ~some:math_arg_contains_var c
+
+(* How a number's rounding reaches the result of the calculation it stands in.
+   CSS Values 4 sec. 5.3 makes a number a real number, and the eight-decimal
+   budget holds only where nothing unknown at minify time sets the weight that
+   rounding reaches the result with. A number is scaled where an unknown (a
+   [var()], [sibling-index()], or a typed leaf that may hold an [attr()]) can
+   set it: as a factor beside an unknown, in a divisor holding one, and in any
+   argument of a function that {!amplifies} once it holds one. A sum, and
+   [min()], [max()], [clamp()], [abs()], [hypot()], [sin()], [cos()] and
+   [atan()], pass the rounding through at a weight of at most one, so their
+   operands are scaled only where they are. Reader, printer and optimizer decide
+   with these, over [static_l] and [static_r], whether each operand is free of
+   an unknown. *)
+let operands_scaled ~scaled ~static_l ~static_r = function
+  | Add | Sub -> (scaled, scaled)
+  | Mul -> (scaled || not static_r, scaled || not static_l)
+  | Div -> (scaled || not static_r, scaled || not (static_l && static_r))
+
+(* A function an argument can give an unbounded derivative ([pow()], [sqrt()],
+   [exp()], [log()], [tan()], [asin()], [acos()], and [atan2()], the angle of a
+   quotient), or one whose result jumps where an argument crosses a point an
+   unknown can move it to ([sign()], [round()], [mod()], [rem()]). *)
+let amplifies : math_fn -> bool = function
+  | Pow _ | Sqrt _ | Exp _ | Log _ | Tan _ | Asin _ | Acos _ | Atan2 _
+  | Sign_n _ | Round_n _ | Mod_n _ | Rem_n _ ->
+      true
+  | Sin _ | Cos _ | Atan _ | Abs_n _ | Hypot _ | Min_n _ | Max_n _ | Clamp_n _
+    ->
+      false
+
+let args_scaled ~scaled fn = scaled || (amplifies fn && math_fn_contains_var fn)
+let scaled_ctx ctx scaled = if scaled then Pp.exact ctx else ctx
+
+let math_args_scaled ~scaled l op r =
+  operands_scaled ~scaled
+    ~static_l:(not (math_arg_contains_var l))
+    ~static_r:(not (math_arg_contains_var r))
+    op
+
+let angle_args_scaled ~scaled l op r =
+  operands_scaled ~scaled
+    ~static_l:(not (angle_arg_contains_var l))
+    ~static_r:(not (angle_arg_contains_var r))
+    op
+
+(* A sum this folds in a scaled position keeps the double it computes. *)
+let rec minify_angle_arg ~scaled : angle_arg -> angle_arg = function
   | Operation (l0, op, r0) as arg -> (
-      let l = minify_angle_arg l0 in
-      let r = minify_angle_arg r0 in
+      let scaled_l, scaled_r = angle_args_scaled ~scaled l0 op r0 in
+      let l = minify_angle_arg ~scaled:scaled_l l0 in
+      let r = minify_angle_arg ~scaled:scaled_r r0 in
+      let fold v = if scaled then v else Pp.printed v in
       match (l, op, r) with
-      | Deg a, Add, Deg b -> Deg (Pp.printed (a +. b))
-      | Deg a, Sub, Deg b -> Deg (Pp.printed (a -. b))
-      | Rad a, Add, Rad b -> Rad (Pp.printed (a +. b))
-      | Rad a, Sub, Rad b -> Rad (Pp.printed (a -. b))
-      | Turn a, Add, Turn b -> Turn (Pp.printed (a +. b))
-      | Turn a, Sub, Turn b -> Turn (Pp.printed (a -. b))
-      | Grad a, Add, Grad b -> Grad (Pp.printed (a +. b))
-      | Grad a, Sub, Grad b -> Grad (Pp.printed (a -. b))
+      | Deg a, Add, Deg b -> Deg (fold (a +. b))
+      | Deg a, Sub, Deg b -> Deg (fold (a -. b))
+      | Rad a, Add, Rad b -> Rad (fold (a +. b))
+      | Rad a, Sub, Rad b -> Rad (fold (a -. b))
+      | Turn a, Add, Turn b -> Turn (fold (a +. b))
+      | Turn a, Sub, Turn b -> Turn (fold (a -. b))
+      | Grad a, Add, Grad b -> Grad (fold (a +. b))
+      | Grad a, Sub, Grad b -> Grad (fold (a -. b))
       | _ -> if l == l0 && r == r0 then arg else Operation (l, op, r))
   | Grouped inner as arg -> (
-      match minify_angle_arg inner with
+      match minify_angle_arg ~scaled inner with
       | Operation _ as inner' -> if inner' == inner then arg else Grouped inner'
       | inner -> inner)
   | arg -> arg
 
 (* The angle argument of [sin()], [cos()] and [tan()] folds its own sums. *)
-let minify_trig_fn (fn : math_fn) : math_fn =
+let minify_trig_fn ~scaled (fn : math_fn) : math_fn =
+  let scaled = args_scaled ~scaled fn in
   let arg a rebuild =
-    let a' = minify_angle_arg a in
+    let a' = minify_angle_arg ~scaled a in
     if a' == a then fn else rebuild a'
   in
   match fn with
@@ -135,9 +215,10 @@ let rec pp_math_arg ctx = function
   | Const c -> pp_math_const ctx c
   | Var_arg v -> pp_var pp_math_arg ctx v
   | Op (l, op, r) ->
-      pp_math_arg ctx l;
+      let scaled_l, scaled_r = math_args_scaled ~scaled:false l op r in
+      pp_math_arg (scaled_ctx ctx scaled_l) l;
       pp_calc_op ctx op;
-      pp_math_arg ctx r
+      pp_math_arg (scaled_ctx ctx scaled_r) r
   | Parens_arg inner ->
       Pp.char ctx '(';
       pp_math_arg ctx inner;
@@ -145,6 +226,7 @@ let rec pp_math_arg ctx = function
   | Math_call fn -> pp_math_fn ctx fn
 
 and pp_math_fn ctx fn =
+  let ctx = scaled_ctx ctx (args_scaled ~scaled:false fn) in
   let call name args =
     Pp.string ctx name;
     Pp.char ctx '(';
@@ -212,9 +294,10 @@ and pp_angle_arg ctx arg =
   | Grad f -> Pp.unit ctx f "grad"
   | Numeric_arg arg -> pp_math_arg ctx arg
   | Operation (l, op, r) ->
-      pp_angle_arg ctx l;
+      let scaled_l, scaled_r = angle_args_scaled ~scaled:false l op r in
+      pp_angle_arg (scaled_ctx ctx scaled_l) l;
       pp_calc_op ctx op;
-      pp_angle_arg ctx r
+      pp_angle_arg (scaled_ctx ctx scaled_r) r
   | Grouped inner ->
       Pp.char ctx '(';
       pp_angle_arg ctx inner;
@@ -576,38 +659,6 @@ let typed_math_fn : type a. (string -> float -> a option) -> math_fn -> a calc =
   | Some (Scalar v) -> Num v
   | None -> Math_fn fn
 
-let rec math_arg_contains_var = function
-  | Lit _ | Dim _ | Const _ -> false
-  | Var_arg _ -> true
-  | Op (l, _, r) -> math_arg_contains_var l || math_arg_contains_var r
-  | Parens_arg inner -> math_arg_contains_var inner
-  | Math_call fn -> math_fn_contains_var fn
-
-and angle_arg_contains_var : angle_arg -> bool = function
-  | Deg _ | Rad _ | Turn _ | Grad _ -> false
-  | Numeric_arg arg -> math_arg_contains_var arg
-  | Operation (l, _, r) -> angle_arg_contains_var l || angle_arg_contains_var r
-  | Grouped inner -> angle_arg_contains_var inner
-
-and math_fn_contains_var = function
-  | Sin a | Cos a | Tan a -> angle_arg_contains_var a
-  | Asin a | Acos a | Atan a | Sqrt a | Exp a | Sign_n a | Abs_n a ->
-      math_arg_contains_var a
-  | Atan2 (a, b)
-  | Log (a, Some b)
-  | Pow (a, b)
-  | Round_n (_, a, b)
-  | Mod_n (a, b)
-  | Rem_n (a, b) ->
-      math_arg_contains_var a || math_arg_contains_var b
-  | Log (a, None) -> math_arg_contains_var a
-  | Hypot args | Min_n args | Max_n args ->
-      List.exists math_arg_contains_var args
-  | Clamp_n (a, b, c) ->
-      Option.fold ~none:false ~some:math_arg_contains_var a
-      || math_arg_contains_var b
-      || Option.fold ~none:false ~some:math_arg_contains_var c
-
 let rec calc_contains_var : type a. a calc -> bool = function
   | Var _ -> true
   | Val _ -> false
@@ -620,22 +671,6 @@ let rec calc_contains_var : type a. a calc -> bool = function
    them their meaning. The printer's precedence rules reconstruct parentheses
    exactly where serialization still needs them. This is an AST normalization,
    so a non-normalized value keeps every authored [Parens] node. *)
-let rec normalize_calc_parens : type a. a calc -> a calc =
- fun calc ->
-  match calc with
-  | Parens inner -> normalize_calc_parens inner
-  | Nested inner ->
-      let inner' = normalize_calc_parens inner in
-      if inner' == inner then calc else Nested inner'
-  | Expr (left, op, right) ->
-      let left' = normalize_calc_parens left in
-      let right' = normalize_calc_parens right in
-      if left' == left && right' == right then calc else Expr (left', op, right')
-  | Math_fn fn ->
-      let fn' = minify_trig_fn fn in
-      if fn' == fn then calc else Math_fn fn'
-  | Val _ | Var _ | Num _ | Math_const _ | Sibling_index | Sibling_count -> calc
-
 let rec static_number : type a. a calc -> bool = function
   | Num _ | Math_const _ -> true
   | Expr (l, _, r) -> static_number l && static_number r
@@ -643,29 +678,131 @@ let rec static_number : type a. a calc -> bool = function
   | Math_fn fn -> not (math_fn_contains_var fn)
   | Val _ | Var _ | Sibling_index | Sibling_count -> false
 
-(* A factor prints its numbers at the shortest digits of their doubles unless
-   the other factor is a number known at minify time, as the reader reads them
-   ([Values_read_calc]). *)
-let factor_ctx ctx ~other = if static_number other then ctx else Pp.exact ctx
+let calc_operands_scaled ~scaled l op r =
+  operands_scaled ~scaled ~static_l:(static_number l)
+    ~static_r:(static_number r) op
 
-let rec with_scaled_factors : type a. scaled:bool -> a calc -> a calc -> a calc
+(* Drop authored grouping nodes while retaining the expression tree that gives
+   them their meaning. The printer's precedence rules reconstruct parentheses
+   exactly where serialization still needs them. This is an AST normalization,
+   so a non-normalized value keeps every authored [Parens] node. A trig sum it
+   folds in a scaled position keeps its double ({!operands_scaled}). *)
+let rec normalize_calc_parens : type a. scaled:bool -> a calc -> a calc =
+ fun ~scaled calc ->
+  match calc with
+  | Parens inner -> normalize_calc_parens ~scaled inner
+  | Nested inner ->
+      let inner' = normalize_calc_parens ~scaled inner in
+      if inner' == inner then calc else Nested inner'
+  | Expr (left, op, right) ->
+      let scaled_l, scaled_r = calc_operands_scaled ~scaled left op right in
+      let left' = normalize_calc_parens ~scaled:scaled_l left in
+      let right' = normalize_calc_parens ~scaled:scaled_r right in
+      if left' == left && right' == right then calc else Expr (left', op, right')
+  | Math_fn fn ->
+      let fn' = minify_trig_fn ~scaled fn in
+      if fn' == fn then calc else Math_fn fn'
+  | Val _ | Var _ | Num _ | Math_const _ | Sibling_index | Sibling_count -> calc
+
+let normalize_calc_parens calc = normalize_calc_parens ~scaled:false calc
+
+let same_op a b =
+  match (a, b) with
+  | Add, Add | Sub, Sub | Mul, Mul | Div, Div -> true
+  | (Add | Sub | Mul | Div), _ -> false
+
+(* [read] with every number {!operands_scaled} marks scaled taken from [exact],
+   the same tree read at the double of all its digits. *)
+let rec with_scaled_arg ~scaled read exact =
+  if scaled then exact
+  else
+    match (read, exact) with
+    | Op (l, op, r), Op (l', op', r') when same_op op op' ->
+        let scaled_l, scaled_r = math_args_scaled ~scaled l op r in
+        Op
+          ( with_scaled_arg ~scaled:scaled_l l l',
+            op,
+            with_scaled_arg ~scaled:scaled_r r r' )
+    | Parens_arg inner, Parens_arg inner' ->
+        Parens_arg (with_scaled_arg ~scaled inner inner')
+    | Math_call fn, Math_call fn' -> Math_call (with_scaled_fn ~scaled fn fn')
+    | ( (Lit _ | Dim _ | Const _ | Var_arg _ | Op _ | Parens_arg _ | Math_call _),
+        _ ) ->
+        read
+
+and with_scaled_angle ~scaled read exact =
+  if scaled then exact
+  else
+    match (read, exact) with
+    | Operation (l, op, r), Operation (l', op', r') when same_op op op' ->
+        let scaled_l, scaled_r = angle_args_scaled ~scaled l op r in
+        Operation
+          ( with_scaled_angle ~scaled:scaled_l l l',
+            op,
+            with_scaled_angle ~scaled:scaled_r r r' )
+    | Grouped inner, Grouped inner' ->
+        Grouped (with_scaled_angle ~scaled inner inner')
+    | Numeric_arg a, Numeric_arg a' ->
+        Numeric_arg (with_scaled_arg ~scaled a a')
+    | ( ( Deg _ | Rad _ | Turn _ | Grad _ | Operation _ | Grouped _
+        | Numeric_arg _ ),
+        _ ) ->
+        read
+
+(* A function that {!amplifies} holding an unknown is scaled whole; one that
+   passes its arguments through, and one free of an unknown, is merged argument
+   by argument. *)
+and with_scaled_fn ~scaled read exact =
+  if args_scaled ~scaled read then exact
+  else
+    let arg = with_scaled_arg ~scaled:false in
+    let angle = with_scaled_angle ~scaled:false in
+    let args l l' =
+      if List.compare_lengths l l' = 0 then List.map2 arg l l' else l
+    in
+    let bound a a' =
+      match (a, a') with Some a, Some a' -> Some (arg a a') | _ -> a
+    in
+    match (read, exact) with
+    | Sin a, Sin a' -> Sin (angle a a')
+    | Cos a, Cos a' -> Cos (angle a a')
+    | Atan a, Atan a' -> Atan (arg a a')
+    | Abs_n a, Abs_n a' -> Abs_n (arg a a')
+    | Hypot l, Hypot l' -> Hypot (args l l')
+    | Min_n l, Min_n l' -> Min_n (args l l')
+    | Max_n l, Max_n l' -> Max_n (args l l')
+    | Clamp_n (lo, v, hi), Clamp_n (lo', v', hi') ->
+        Clamp_n (bound lo lo', arg v v', bound hi hi')
+    | ( ( Sin _ | Cos _ | Tan _ | Asin _ | Acos _ | Atan _ | Atan2 _ | Sqrt _
+        | Exp _ | Log _ | Pow _ | Hypot _ | Sign_n _ | Abs_n _ | Round_n _
+        | Mod_n _ | Rem_n _ | Min_n _ | Max_n _ | Clamp_n _ ),
+        _ ) ->
+        read
+
+let rec with_scaled_numbers : type a. scaled:bool -> a calc -> a calc -> a calc
     =
  fun ~scaled read exact ->
   if scaled then exact
   else
-    let factors op l r l' r' =
-      Expr
-        ( with_scaled_factors ~scaled:(not (static_number r)) l l',
-          op,
-          with_scaled_factors ~scaled:(not (static_number l)) r r' )
-    in
     match (read, exact) with
-    | Expr (l, Mul, r), Expr (l', Mul, r') -> factors Mul l r l' r'
-    | Expr (l, Div, r), Expr (l', Div, r') -> factors Div l r l' r'
-    | _ -> read
+    | Expr (l, op, r), Expr (l', op', r') when same_op op op' ->
+        let scaled_l, scaled_r = calc_operands_scaled ~scaled l op r in
+        Expr
+          ( with_scaled_numbers ~scaled:scaled_l l l',
+            op,
+            with_scaled_numbers ~scaled:scaled_r r r' )
+    | Parens inner, Parens inner' ->
+        Parens (with_scaled_numbers ~scaled inner inner')
+    | Nested inner, Nested inner' ->
+        Nested (with_scaled_numbers ~scaled inner inner')
+    | Math_fn fn, Math_fn fn' -> Math_fn (with_scaled_fn ~scaled fn fn')
+    | ( ( Var _ | Val _ | Num _ | Math_const _ | Sibling_index | Sibling_count
+        | Expr _ | Nested _ | Parens _ | Math_fn _ ),
+        _ ) ->
+        read
 
-let with_scaled_factors read ~exact =
-  with_scaled_factors ~scaled:false read exact
+let with_scaled_numbers read ~exact =
+  with_scaled_numbers ~scaled:false read exact
 
 let pp_calc_contents : type a. a Pp.t -> a calc Pp.t =
  fun pp_value ctx calc ->
@@ -700,12 +837,11 @@ let pp_calc_contents : type a. a Pp.t -> a calc Pp.t =
           op_prec < parent_prec || (right_of_noncommut && op_prec <= parent_prec)
         in
         if needs_parens then Pp.char ctx '(';
-        let left_ctx, right_ctx =
-          match op with
-          | Mul | Div ->
-              (factor_ctx ctx ~other:right, factor_ctx ctx ~other:left)
-          | Add | Sub -> (ctx, ctx)
+        let scaled_l, scaled_r =
+          calc_operands_scaled ~scaled:false left op right
         in
+        let left_ctx = scaled_ctx ctx scaled_l in
+        let right_ctx = scaled_ctx ctx scaled_r in
         pp_calc_inner ~parent_prec:op_prec ~right_of_noncommut:false left_ctx
           left;
         pp_calc_op ctx op;
@@ -910,22 +1046,25 @@ let is_scaled = function
   | Unscaled -> false
   | By_typed_leaf | By_substitution -> true
 
-(* A fold inside a scaled factor keeps the double it computes: the printer
-   writes that factor's numbers exactly ({!factor_ctx}). *)
+(* A fold inside a scaled operand keeps the double it computes: the printer
+   writes that operand's numbers exactly ({!operands_scaled}). *)
 let folded_num : type a. scaling:scaling -> float -> a calc =
  fun ~scaling f ->
   if not (is_scaled scaling) then calc_num f
   else if Float.is_nan f then Math_const Nan
   else Num f
 
-(* How the operands of [left op right] are scaled, in a factor scaled by
-   [scaling]: a factor of a product whose other factor is not a number known at
-   minify time is, as {!with_scaled_factors} reads it. *)
+(* How the operands of [left op right] are scaled, in an operand scaled by
+   [scaling]: {!operands_scaled}, graded by what scales them. *)
 let operands_scaling ~scaling left op right =
   match op with
-  | Mul | Div ->
+  | Mul ->
       ( max_scaling scaling (scaling_by right),
         max_scaling scaling (scaling_by left) )
+  | Div ->
+      ( max_scaling scaling (scaling_by right),
+        max_scaling scaling (max_scaling (scaling_by left) (scaling_by right))
+      )
   | Add | Sub -> (scaling, scaling)
 
 let rec eval_calc_inner : type a.

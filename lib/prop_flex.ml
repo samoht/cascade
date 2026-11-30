@@ -211,6 +211,10 @@ let rec normalize_flex_basis ?(ctx = default_calc_ctx) (value : flex_basis) :
           match eval_calc ~ctx c with
           | Val v when negative v -> Calc (Val v)
           | Val v -> normalize_flex_basis ~ctx v
+          (* A product with a zero factor folds to a bare [0]; the operands were
+             a basis, so the result is a zero length, never the number [calc(0)]
+             the property refuses. *)
+          | Num z when Float.equal z 0. -> Zero
           | folded -> if folded == c then value else Calc folded))
   | Dimension { value = n; unit; _ } -> (
       match flex_basis_of_unit n (String.lowercase_ascii unit) with
