@@ -158,8 +158,12 @@ rather than the answer: each coefficient may take the exact value rounded
 down or up at no more decimals than the rounding kept, and the colour takes
 the shortest such spelling that paints those bytes in both, as a double and
 as a 32-bit float, within the 0.002 OKLab budget. A value whose own move
-leaves the budget is dropped before the search. A static `color-mix()` or
-relative colour folds to the colour it computes to, a `color(srgb ...)` for an
+leaves the budget is dropped before the search. Where CSS Color 4 places the
+colour out of gamut and Chromium's bytes are known, a rounding that moves those
+bytes first tries the other rounding of each coefficient at the same precision,
+so the result is its own rounding and a second pass keeps it. A static
+`color-mix()` or relative colour folds to the colour it computes to, a
+`color(srgb ...)` for an
 sRGB mix, and the fold is kept only when it prints no longer than the call.
 A mix that involves a departing space verdicts on what Chromium paints for
 the mix itself, which is not always what it paints for the colour the mix

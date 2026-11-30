@@ -596,26 +596,25 @@ let near exact =
     | Some o, Some p -> Color_space.oklab_distance o p <= fold_budget
     | _ -> false
 
-(* Whether the values [value] written into [rounded]'s slots paint [bytes] when
-   an engine reads each number as a double and as its nearest 32-bit float, the
-   two readings [decidable_channels] weighs, and in Chromium's arithmetic,
-   within the fold budget. *)
-let paints ~bytes ~near rounded slots value =
+(* Whether the values [value] written into [rounded]'s slots keep the CSS
+   verdict [css] when an engine reads each number as a double and as its nearest
+   32-bit float, the two readings [decidable_channels] weighs, and paint the
+   bytes [engine] in Chromium's arithmetic, within the fold budget. *)
+let paints ~css ~engine ~near rounded slots value =
   let write read =
     List.fold_left2 (fun c s v -> s.set (read v) c) rounded slots value
   in
-  let fold = Color_space.Fold bytes in
-  let alike c = Color_space.equal_srgb_fold (srgb_verdict_of_color c) fold in
+  let alike c = Color_space.equal_srgb_fold (srgb_verdict_of_color c) css in
   let double = write Fun.id in
   near double && alike double
   && alike (write single_of_float)
   && Option.equal Color_space.equal_srgb_fold (engine_verdict double)
-       (Some fold)
+       (Some (Color_space.Fold engine))
 
-(* The shortest respelling of [rounded] that paints the bytes [bytes] the exact
-   colour does. [rounded] paints them, so it is the answer when nothing shorter
-   does. *)
-let shortest_alike ~bytes ~exact rounded =
+(* The shortest respelling of [rounded] that paints what the exact colour does:
+   the CSS verdict [css] and Chromium's bytes [engine]. [rounded] paints them,
+   so it is the answer when nothing shorter does. *)
+let shortest_alike ~css ~engine ~exact rounded =
   let slots = slots exact rounded in
   let near = near exact in
   (* A value whose own move, the other coefficients exact, leaves the budget
@@ -628,7 +627,7 @@ let shortest_alike ~bytes ~exact rounded =
         List.filter (fun (v, _) -> near (s.set v at_exact)) (candidates s))
       slots
   in
-  let paints = paints ~bytes ~near rounded slots in
+  let paints = paints ~css ~engine ~near rounded slots in
   (* Candidates go by the digits their numbers print, fewest first, which costs
      an addition each; a separator the printer elides or a percentage it prefers
      only moves the printed length, measured on the one that paints. *)
@@ -647,6 +646,35 @@ let shortest_alike ~bytes ~exact rounded =
       else None)
   |> Option.value ~default:rounded
 
+(* The other rounding of [rounded] at the precision it kept, fewest coefficients
+   moved first: each the exact value rounded down or up there, within the fold
+   budget, keeping the CSS verdict [css] and painting Chromium's bytes [engine].
+   Its coefficients are their own rounding, so a second pass keeps it. *)
+let neighbour ~css ~engine ~exact rounded =
+  let slots = slots exact rounded in
+  let near = near exact in
+  let at_exact = List.fold_left (fun c s -> s.set s.exact c) rounded slots in
+  let sides s =
+    let m = 10. ** float_of_int (decimals s.rounded) in
+    let down = Pp.printed (Float.floor (s.exact *. m) /. m) in
+    let up = Pp.printed (Float.ceil (s.exact *. m) /. m) in
+    let other = if Float.equal down s.rounded then up else down in
+    s.rounded
+    :: List.filter
+         (fun v -> (not (Float.equal v s.rounded)) && near (s.set v at_exact))
+         [ other ]
+  in
+  let moved value =
+    List.fold_left2
+      (fun n s v -> if Float.equal v s.rounded then n else n + 1)
+      0 slots value
+  in
+  let paints = paints ~css ~engine ~near rounded slots in
+  product (List.map sides slots)
+  |> List.stable_sort (fun a b -> Int.compare (moved a) (moved b))
+  |> List.find_opt paints
+  |> Option.map (List.fold_left2 (fun c s v -> s.set v c) rounded slots)
+
 (* Reduce a colour's coefficients to the fewest decimals [round] offers whose
    fold verdict is the exact colour's. An in-gamut colour whose byte is
    ambiguous must keep the precision that fixes which side of the half-integer
@@ -658,8 +686,13 @@ let shortest_alike ~bytes ~exact rounded =
 
    A verdict holds in both arithmetics, CSS Color 4's and Chromium's (see
    [painted]): a rounding keeps both, and the search runs only where the two
-   paint the same bytes. [engine] is what Chromium paints for the source when
-   that is not [c] itself, as for the mix [c] folds. *)
+   paint the same bytes. Where CSS Color 4 places the colour out of gamut and
+   Chromium's bytes are known, a rounding that moves those bytes gives way to
+   its other rounding at the same precision before a finer one:
+   [color(prophoto-rgb .88765 .01234 .12345)] rounds its blue to [.124], since
+   [.123] moves Chromium's blue byte, and four decimals would round to [.124] on
+   a second pass. [engine] is what Chromium paints for the source when that is
+   not [c] itself, as for the mix [c] folds. *)
 let verdict_preserving ?engine round ~lossless (c : color) : color =
   let exact = round ~extra:0 ~lossless:true c in
   let verdict = painted ?engine exact in
@@ -669,12 +702,20 @@ let verdict_preserving ?engine round ~lossless (c : color) : color =
       let rounded = round ~extra ~lossless c in
       if paints_alike (painted rounded) verdict then
         match verdict with
-        | { css = Fold bytes; engine = Some (Fold engine) }
-          when (not lossless)
-               && Color_space.equal_srgb_fold (Fold bytes) (Fold engine) ->
-            shortest_alike ~bytes ~exact rounded
+        | { css = Fold _ as css; engine = Some (Fold engine) }
+          when (not lossless) && Color_space.equal_srgb_fold css (Fold engine)
+          ->
+            shortest_alike ~css ~engine ~exact rounded
         | _ -> rounded
-      else finer (extra + 1)
+      else
+        let other =
+          match verdict with
+          | { css = Out_of_gamut as css; engine = Some (Fold engine) }
+            when not lossless ->
+              neighbour ~css ~engine ~exact rounded
+          | _ -> None
+        in
+        match other with Some c -> c | None -> finer (extra + 1)
   in
   finer 0
 
