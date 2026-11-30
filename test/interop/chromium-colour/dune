@@ -1,0 +1,15 @@
+(test
+ (name test)
+ (libraries cascade alcotest fmt)
+ (deps
+  LICENSE
+  UPSTREAM.md
+  (source_tree traces)))
+
+; Refresh traces/wide-gamut.tsv from a headless Chromium canvas.
+
+(rule
+ (alias regen-traces)
+ (deps
+  (alias traces/regen))
+ (action (progn)))

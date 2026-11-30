@@ -400,6 +400,322 @@ let gamut_mapped_srgb_of_oklch ((l, chroma, h) : lch) : rgb =
         in
         search ~lo:0.0 ~hi:chroma ~lo_in_gamut:true clipped
 
+(* Chromium's arithmetic for the predefined spaces, which CSS Color 4 sec. 10
+   leaves to the engine's precision. Blink's [Color] keeps 32-bit floats and
+   converts through XYZ-D50 with skia's ICC-derived matrices and parametric
+   transfer functions (third_party/blink/renderer/platform/graphics/color.cc
+   [GetSkColorSpaceParams], skia/ext/skcms_ext.cc), so a98-rgb is a 2.2 power
+   where sec. 10.6 has 563/256, rec2020 a five-digit fit of sec. 10.8, and the
+   sRGB matrix the ICC one. Each step below is one float operation of that code,
+   rounded to single precision. *)
+
+type predefined =
+  | Srgb
+  | Srgb_linear
+  | Display_p3
+  | A98_rgb
+  | Prophoto_rgb
+  | Rec2020
+  | Xyz_d50
+  | Xyz_d65
+
+let single f = Int32.float_of_bits (Int32.bits_of_float f)
+let ( +! ) a b = single (a +. b)
+let ( -! ) a b = single (a -. b)
+let ( *! ) a b = single (a *. b)
+let ( /! ) a b = single (a /. b)
+let single3 (x, y, z) = (single x, single y, single z)
+let single_matrix (r0, r1, r2) = (single3 r0, single3 r1, single3 r2)
+
+(* skcms [Matrix3x3_apply]: each row a left-to-right sum of products. *)
+let single_mul ((a, b, c), (d, e, f), (g, h, i)) (x, y, z) =
+  ( (a *! x) +! (b *! y) +! (c *! z),
+    (d *! x) +! (e *! y) +! (f *! z),
+    (g *! x) +! (h *! y) +! (i *! z) )
+
+(* skcms [skcms_Matrix3x3_concat]: row [r] of [m n] is [n] transposed applied to
+   row [r] of [m]. *)
+let single_concat (m0, m1, m2) ((a, b, c), (d, e, f), (g, h, i)) =
+  let columns = ((a, d, g), (b, e, h), (c, f, i)) in
+  (single_mul columns m0, single_mul columns m1, single_mul columns m2)
+
+(* skcms [skcms_Matrix3x3_invert]: the cofactors in double precision, each entry
+   rounded to single once. *)
+let single_invert ((a00, a10, a20), (a01, a11, a21), (a02, a12, a22)) =
+  let b0 = (a00 *. a11) -. (a01 *. a10)
+  and b1 = (a00 *. a12) -. (a02 *. a10)
+  and b2 = (a01 *. a12) -. (a02 *. a11) in
+  let det = (b0 *. a22) -. (b1 *. a21) +. (b2 *. a20) in
+  let inv = 1.0 /. det in
+  let b0 = b0 *. inv and b1 = b1 *. inv and b2 = b2 *. inv in
+  let b3 = a20 *. inv and b4 = a21 *. inv and b5 = a22 *. inv in
+  ( ( single ((a11 *. b5) -. (a12 *. b4)),
+      single ((a12 *. b3) -. (a10 *. b5)),
+      single ((a10 *. b4) -. (a11 *. b3)) ),
+    ( single ((a02 *. b4) -. (a01 *. b5)),
+      single ((a00 *. b5) -. (a02 *. b3)),
+      single ((a01 *. b3) -. (a00 *. b4)) ),
+    (single b2, single (-.b1), single b0) )
+
+let fixed v = single (Float.of_int v *. (1.0 /. 65536.0))
+let fixed3 (a, b, c) = (fixed a, fixed b, fixed c)
+
+(* SkNamedGamut: each a linear-light space to XYZ-D50. *)
+let gamut_srgb =
+  ( fixed3 (0x6FA2, 0x6299, 0x24A0),
+    fixed3 (0x38F5, 0xB785, 0x0F84),
+    fixed3 (0x0390, 0x18DA, 0xB6CF) )
+
+let gamut_adobe_rgb =
+  ( fixed3 (0x9c18, 0x348d, 0x2631),
+    fixed3 (0x4fa5, 0xa02c, 0x102f),
+    fixed3 (0x04fc, 0x0f95, 0xbe9c) )
+
+let gamut_display_p3 =
+  single_matrix
+    ( (0.515102, 0.291965, 0.157153),
+      (0.241182, 0.692236, 0.0665819),
+      (-0.00104941, 0.0418818, 0.784378) )
+
+let gamut_rec2020 =
+  single_matrix
+    ( (0.673459, 0.165661, 0.125100),
+      (0.279033, 0.675338, 0.0456288),
+      (-0.00193139, 0.0299794, 0.797162) )
+
+(* skcms [skcms_AdaptToXYZD50]: Bradford from the white [(wx, wy)] to D50. *)
+let adapt_to_d50 wx wy =
+  let wx = single wx and wy = single wy in
+  let white = (wx /! wy, 1.0, (1.0 -! wx -! wy) /! wy) in
+  let d50 = (single 0.96422, 1.0, single 0.82521) in
+  let xyz_to_lms =
+    single_matrix
+      ( (0.8951, 0.2664, -0.1614),
+        (-0.7502, 1.7135, 0.0367),
+        (0.0389, -0.0685, 1.0296) )
+  in
+  let lms_to_xyz =
+    single_matrix
+      ( (0.9869929, -0.1470543, 0.1599627),
+        (0.4323053, 0.5183603, 0.0492912),
+        (-0.0085287, 0.0400428, 0.9684867) )
+  in
+  let s0, s1, s2 = single_mul xyz_to_lms white in
+  let d0, d1, d2 = single_mul xyz_to_lms d50 in
+  let scale = ((d0 /! s0, 0., 0.), (0., d1 /! s1, 0.), (0., 0., d2 /! s2)) in
+  single_concat lms_to_xyz (single_concat scale xyz_to_lms)
+
+(* skcms [skcms_PrimariesToXYZD50]. *)
+let primaries_to_d50 (rx, ry) (gx, gy) (bx, by) (wx, wy) =
+  let rx = single rx and ry = single ry and gx = single gx in
+  let gy = single gy and bx = single bx and by = single by in
+  let wx = single wx and wy = single wy in
+  let primaries =
+    ( (rx, gx, bx),
+      (ry, gy, by),
+      (1.0 -! rx -! ry, 1.0 -! gx -! gy, 1.0 -! bx -! by) )
+  in
+  let white = (wx /! wy, 1.0, (1.0 -! wx -! wy) /! wy) in
+  let x, y, z = single_mul (single_invert primaries) white in
+  let to_xyz =
+    single_concat primaries ((x, 0., 0.), (0., y, 0.), (0., 0., z))
+  in
+  single_concat (adapt_to_d50 wx wy) to_xyz
+
+let gamut_prophoto_rgb =
+  primaries_to_d50 (0.7347, 0.2653) (0.1596, 0.8404) (0.0366, 0.0001)
+    (0.34567, 0.35850)
+
+let gamut_xyz_d65 = adapt_to_d50 0.3127 0.3290
+let gamut_xyz_d50 = ((1., 0., 0.), (0., 1., 0.), (0., 0., 1.))
+
+(* A skcms transfer function: [c x + f] up to [d], [(a x + b)^g + e] above. *)
+type transfer = {
+  g : float;
+  a : float;
+  b : float;
+  c : float;
+  d : float;
+  e : float;
+  f : float;
+}
+
+let parametric ~g ~a ~b ~c ~d =
+  {
+    g = single g;
+    a = single a;
+    b = single b;
+    c = single c;
+    d = single d;
+    e = 0.;
+    f = 0.;
+  }
+
+let tf_srgb =
+  parametric ~g:2.4 ~a:(1. /. 1.055) ~b:(0.055 /. 1.055) ~c:(1. /. 12.92)
+    ~d:0.04045
+
+let tf_power g = parametric ~g ~a:1. ~b:0. ~c:0. ~d:0.
+
+let tf_rec2020 =
+  parametric ~g:2.22222 ~a:0.909672 ~b:0.0903276 ~c:0.222222 ~d:0.0812429
+
+let tf_linear = tf_power 1.
+
+let space_params = function
+  | Srgb -> (gamut_srgb, tf_srgb)
+  | Srgb_linear -> (gamut_srgb, tf_linear)
+  | Display_p3 -> (gamut_display_p3, tf_srgb)
+  | A98_rgb -> (gamut_adobe_rgb, tf_power 2.2)
+  | Prophoto_rgb -> (gamut_prophoto_rgb, tf_power 1.8)
+  | Rec2020 -> (gamut_rec2020, tf_rec2020)
+  | Xyz_d50 -> (gamut_xyz_d50, tf_linear)
+  | Xyz_d65 -> (gamut_xyz_d65, tf_linear)
+
+let single_pow x y = single (Float.pow x y)
+
+(* skia/ext/skcms_ext.cc [TransferFunction_eval], over the power [pow]. *)
+let eval_transfer pow t x =
+  let sign = if x < 0. then -1. else 1. in
+  let ax = Float.abs x in
+  if ax <= t.d then sign *. ((t.c *! ax) +! t.f)
+  else
+    let base = Float.max ((t.a *! ax) +! t.b) 0. in
+    if Float.equal t.g 1. then sign *. (base +! t.e)
+    else sign *. (pow base t.g +! t.e)
+
+(* skia/ext/skcms_ext.cc [TransferFunction_invert], over the power [pow]. *)
+let invert_transfer pow (s : transfer) =
+  let d = (s.c *! s.d) +! s.f in
+  let c, f = if d > 0. then (1. /! s.c, -.s.f /! s.c) else (0., 0.) in
+  let k = pow s.a (-.s.g) in
+  let inv =
+    { g = 1. /! s.g; a = k; b = -.k *! s.e; c; d; e = -.s.b /! s.a; f }
+  in
+  let inv =
+    if (inv.a *! inv.d) +! inv.b < 0. then { inv with b = -.inv.a *! inv.d }
+    else inv
+  in
+  let s1 = eval_transfer pow s 1. in
+  let sign = if s1 < 0. then -1. else 1. in
+  let s1 = s1 *. sign in
+  if s1 < inv.d then { inv with f = 1. -! (sign *. (inv.c *! s1)) }
+  else { inv with e = 1. -! (sign *. pow ((inv.a *! s1) +! inv.b) inv.g) }
+
+(* skcms [log2f_], [exp2f_] and [powf_], the approximations skcms evaluates its
+   own transfer functions with. *)
+let approx_log2 x =
+  let bits = Int32.bits_of_float x in
+  let e = single (Int32.to_float bits) *. (1.0 /. 8388608.0) in
+  let m =
+    Int32.float_of_bits
+      (Int32.logor (Int32.logand bits 0x007fffffl) 0x3f000000l)
+  in
+  e -! single 124.225514990
+  -! (single 1.498030302 *! m)
+  -! (single 1.725879990 /! (single 0.3520887068 +! m))
+
+let approx_exp2 x =
+  if x > 128. then Float.infinity
+  else if x < -127. then 0.
+  else
+    let fract = x -! Float.floor x in
+    let fbits =
+      8388608.0
+      *! (x +! single 121.274057500
+         -! (single 1.490129070 *! fract)
+         +! (single 27.728023300 /! (single 4.84252568 -! fract)))
+    in
+    if fbits < 0. then 0. else Int32.float_of_bits (Int32.of_float fbits)
+
+let approx_pow x y =
+  if x <= 0. then 0.
+  else if Float.equal x 1. then 1.
+  else approx_exp2 (approx_log2 x *! y)
+
+(* skcms [skcms_TransferFunction_eval] over the approximate power. *)
+let eval_transfer_approx t x =
+  let sign = if x < 0. then -1. else 1. in
+  let ax = Float.abs x in
+  if ax < t.d then sign *. ((t.c *! ax) +! t.f)
+  else sign *. (approx_pow ((t.a *! ax) +! t.b) t.g +! t.e)
+
+let srgb_inverse_matrix = single_invert gamut_srgb
+let srgb_encode = eval_transfer single_pow (invert_transfer single_pow tf_srgb)
+
+(* Blink's [Color::ToSRGB] for [color(srgb-linear ...)] still goes through
+   skcms's approximations (crbug.com/450045076). *)
+let srgb_linear_encode =
+  eval_transfer_approx (invert_transfer approx_pow tf_srgb)
+
+let engine_xyz50 space coords =
+  let m, t = space_params space in
+  let x, y, z = single3 coords in
+  let decode = eval_transfer single_pow t in
+  single_mul m (decode x, decode y, decode z)
+
+let engine_srgb space coords : rgb =
+  match space with
+  | Srgb -> single3 coords
+  | Srgb_linear ->
+      let r, g, b = single3 coords in
+      (srgb_linear_encode r, srgb_linear_encode g, srgb_linear_encode b)
+  | Display_p3 | A98_rgb | Prophoto_rgb | Rec2020 | Xyz_d50 | Xyz_d65 ->
+      let r, g, b =
+        single_mul srgb_inverse_matrix (engine_xyz50 space coords)
+      in
+      (srgb_encode r, srgb_encode g, srgb_encode b)
+
+(* Blink's [Color::ConvertToColorSpace] between two predefined spaces: through
+   XYZ-D50, or [ToSRGB] into sRGB. *)
+let engine_coords ~from space coords =
+  if from = space then single3 coords
+  else
+    match space with
+    | Srgb -> engine_srgb from coords
+    | Xyz_d50 -> engine_xyz50 from coords
+    | Srgb_linear | Xyz_d65 ->
+        let m, _ = space_params space in
+        single_mul (single_invert m) (engine_xyz50 from coords)
+    | Display_p3 | A98_rgb | Prophoto_rgb | Rec2020 ->
+        let m, t = space_params space in
+        let x, y, z = single_mul (single_invert m) (engine_xyz50 from coords) in
+        let encode = eval_transfer single_pow (invert_transfer single_pow t) in
+        (encode x, encode y, encode z)
+
+(* Blink's [Color::InterpolateColors] in a rectangular space: premultiply,
+   [Blend] each channel and the alpha, unpremultiply. *)
+let engine_mix ~progress ((x1, y1, z1), a1) ((x2, y2, z2), a2) =
+  let a1 = single a1 and a2 = single a2 in
+  let blend a b = single (a +. ((b -. a) *. progress)) in
+  let alpha = blend a1 a2 in
+  let channel v1 v2 =
+    let v = blend (v1 *! a1) (v2 *! a2) in
+    if Float.equal alpha 0. then v else v /! alpha
+  in
+  (channel x1 x2, channel y1 y2, channel z1 z2)
+
+(* How close a channel may come to a half-integer byte before the emulation
+   above, which reproduces Chromium 153's bytes, cannot say which way the engine
+   rounds: far wider than the few single-precision ulps a different [pow] or a
+   fused multiply-add moves it. *)
+let engine_window = 2e-3
+
+let engine_fold ((r, g, b) : rgb) : srgb_fold =
+  (* Skia's [to_unorm]: clamp, scale, add a half and truncate. Chromium maps no
+     [color()] into the sRGB gamut, so a channel past it clamps. *)
+  let channel v =
+    let x = Float.min 1. (Float.max 0. v) *! 255. in
+    let byte = Float.to_int (Float.floor (x +! 0.5)) in
+    let half = Float.floor x +. 0.5 in
+    if byte <> 0 && byte <> 255 && Float.abs (x -. half) < engine_window then
+      None
+    else Some byte
+  in
+  match (channel r, channel g, channel b) with
+  | Some r, Some g, Some b -> Fold (r, g, b)
+  | _ -> Ambiguous
+
 (* Hue interpolation. CSS Color 4 sec. 13.4. *)
 
 type hue_interpolation = Shorter | Longer | Increasing | Decreasing

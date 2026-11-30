@@ -1,0 +1,10 @@
+(rule
+ (alias regen)
+ (mode promote)
+ (enabled_if
+  (= %{env:REGEN=0} 1))
+ (targets wide-gamut.tsv)
+ (deps
+  (source_tree ../scripts))
+ (action
+  (run ../scripts/generate.sh .)))

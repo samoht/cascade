@@ -144,19 +144,31 @@ types once substituted evaluates as any other.
 sRGB colour folds to hex or a name through its sRGB bytes, and a Lab-family or
 `color()` colour stays in its own notation, its coefficients rounded to the
 canonical budget and up to five decimals finer where the coarser rounding
-would change the sRGB fold verdict (`verdict_preserving`). When the verdict
-is known bytes and the colour converts through the Lab family or no matrix,
-that rounding is a bound rather than the answer: each coefficient may take the
-exact value rounded down or up at no more decimals than the rounding kept, and
-the colour takes the shortest such spelling that paints the same bytes as a
-double and as a 32-bit float and lies within the 0.002 OKLab budget. A value
-whose own move leaves the budget is dropped before the search. A wide-gamut
-matrix keeps the nearest rounding, since Chromium's arithmetic drifts from
-CSS Color 4's past the conversion bound there. A static
-`color-mix()` or relative colour folds to the colour it computes to, a
-`color(srgb ...)` for an sRGB mix, and the fold is kept only when it prints no
-longer than the call. A `none` component is never resolved, so the canonical
-projection adds no colour normalisation of its own.
+would change the sRGB fold verdict (`verdict_preserving`). The verdict is
+taken in two arithmetics. CSS Color 4's, with its conversion bound, stands for
+every engine. Chromium's stands for what Chromium paints wherever its
+arithmetic departs: for every predefined `color()` space but `srgb`, CSS
+Color 4 sec. 10 leaves the precision to the engine, and Chromium converts in
+32-bit floats through XYZ-D50 with skia's ICC-derived matrices, a 2.2 power
+for a98-rgb where sec. 10.6 has 563/256, and skcms's approximate power for
+`srgb-linear` (`Color_space.engine_srgb`, which reproduces Chromium 153's canvas
+bytes on the 3000 colours of `test/interop/chromium-colour`). A rounding keeps
+both verdicts. When both are the same known bytes, the rounding is a bound
+rather than the answer: each coefficient may take the exact value rounded
+down or up at no more decimals than the rounding kept, and the colour takes
+the shortest such spelling that paints those bytes in both, as a double and
+as a 32-bit float, within the 0.002 OKLab budget. A value whose own move
+leaves the budget is dropped before the search. A static `color-mix()` or
+relative colour folds to the colour it computes to, a `color(srgb ...)` for an
+sRGB mix, and the fold is kept only when it prints no longer than the call.
+A mix that involves a departing space verdicts on what Chromium paints for
+the mix itself, which is not always what it paints for the colour the mix
+computes to: CSS Color 4 computes `color-mix(in a98-rgb,red,blue)` to an
+sRGB red of 128.518, Chromium paints the mix 128 and that colour, rounded, 129.
+Where cascade does not reproduce Chromium's conversion of an operand, or the
+emulated byte lies within 0.002 of a half, the mix stays a call. A `none`
+component is never resolved, so the canonical projection adds no colour
+normalisation of its own.
 
 ## Interning and physical identity
 

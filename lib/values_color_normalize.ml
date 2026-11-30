@@ -303,6 +303,122 @@ let srgb_verdict_of_color (c : color) : Color_space.srgb_fold =
         linear
   | None -> Color_space.Out_of_gamut
 
+(* The predefined spaces Chromium converts through its own arithmetic. *)
+let predefined : color_space -> Color_space.predefined option = function
+  | Srgb -> Some Srgb
+  | Srgb_linear -> Some Srgb_linear
+  | Display_p3 -> Some Display_p3
+  | A98_rgb -> Some A98_rgb
+  | Prophoto_rgb -> Some Prophoto_rgb
+  | Rec2020 -> Some Rec2020
+  | Xyz_d50 -> Some Xyz_d50
+  | Xyz | Xyz_d65 -> Some Xyz_d65
+  | Lab | Oklab | Lch | Oklch | Hsl | Hwb -> None
+
+(* A [color()] in a space whose arithmetic Chromium does not share with CSS
+   Color 4: every predefined space but [srgb], whose channels it paints as
+   written. *)
+let departs : color -> bool = function
+  | Color { space; _ } -> (
+      match predefined space with Some Srgb | None -> false | Some _ -> true)
+  | _ -> false
+
+let coordinates ~none components =
+  let value : component -> float option = function
+    | Num f -> Some f
+    | Pct f -> Some (f /. 100.)
+    | Component_none -> none
+    | _ -> None
+  in
+  match List.map value components with
+  | [ Some x; Some y; Some z ] -> Some (x, y, z)
+  | _ -> None
+
+(* What a colour paints. [css] is the verdict of CSS Color 4's arithmetic, which
+   every engine shares up to its conversion error. [engine] is the bytes
+   Chromium paints where its arithmetic departs from that, the [css] verdict
+   where it does not, and [None] where cascade cannot tell which bytes those
+   are. *)
+type painted = {
+  css : Color_space.srgb_fold;
+  engine : Color_space.srgb_fold option;
+}
+
+(* The bytes of Chromium's arithmetic, when the emulation decides them. *)
+let engine_bytes space xyz =
+  match Color_space.engine_fold (Color_space.engine_srgb space xyz) with
+  | Fold _ as fold -> Some fold
+  | Ambiguous | Out_of_gamut -> None
+
+let engine_verdict (c : color) =
+  match c with
+  | Color { space; components; _ } when departs c -> (
+      match (predefined space, coordinates ~none:(Some 0.) components) with
+      | Some space, Some xyz -> engine_bytes space xyz
+      | _ -> None)
+  | _ -> Some (srgb_verdict_of_color c)
+
+let painted ?engine c =
+  let engine = match engine with Some e -> e | None -> engine_verdict c in
+  { css = srgb_verdict_of_color c; engine }
+
+(* Two colours paint alike when both arithmetics give one verdict. Chromium
+   paints a colour CSS Color 4 places out of gamut as its clamp, so even there
+   its bytes are the spelling's to keep. *)
+let paints_alike a b =
+  Color_space.equal_srgb_fold a.css b.css
+  && Option.equal Color_space.equal_srgb_fold a.engine b.engine
+  && Option.is_some a.engine
+
+(* An operand of a mix in [into]'s coordinates and its alpha, as Chromium
+   converts it: a legacy colour from its bytes, a [color()] from its numbers. *)
+let engine_operand into (c : color) =
+  let alpha (a : alpha) =
+    match a with
+    | None -> Some 1.
+    | Num f -> Some f
+    | Pct f -> Some (f /. 100.)
+    | _ -> Option.None
+  in
+  match c with
+  | Color { space; components; alpha = a } -> (
+      match
+        (predefined space, coordinates ~none:Option.None components, alpha a)
+      with
+      | Some from, Some xyz, Some a ->
+          Some (Color_space.engine_coords ~from into xyz, a)
+      | _ -> Option.None)
+  | Hex _ | Authored_hex _ | Named _ | Transparent | Rgb _ -> (
+      match (c, exact_rgb_to_srgb_bytes c, static_color_to_srgb_bytes c) with
+      | (Hex _ | Authored_hex _ | Named _ | Transparent), _, Some (r, g, b, a)
+      | Rgb _, Some (r, g, b, a), _ ->
+          let unit v = Float.of_int v /. 255. in
+          Some
+            ( Color_space.engine_coords ~from:Srgb into (unit r, unit g, unit b),
+              unit a )
+      | _ -> Option.None)
+  | _ -> Option.None
+
+(* What Chromium paints for a two-colour mix in [space]: [None] when cascade
+   does not reproduce its conversion of an operand or cannot decide the bytes,
+   and the CSS verdict of [folded] when neither the space nor an operand
+   departs. *)
+let mix_engine space color1 color2 ~p1 ~p2 folded =
+  let reproduced =
+    match (predefined space, mix_weights p1 p2) with
+    | Some into, Some (_, progress, _) -> (
+        match (engine_operand into color1, engine_operand into color2) with
+        | Some a, Some b ->
+            engine_bytes into (Color_space.engine_mix ~progress a b)
+        | _ -> Option.None)
+    | _ -> Option.None
+  in
+  let departs_space =
+    match predefined space with Some Srgb | None -> false | Some _ -> true
+  in
+  if departs_space || departs color1 || departs color2 then reproduced
+  else Some (srgb_verdict_of_color folded)
+
 (* A fold computes coefficients that can print longer than the call it replaces,
    and the two are one colour, so the shorter is kept. *)
 let printed_length c = Pp.size ~minify:true pp_color c
@@ -473,17 +589,19 @@ let near exact =
 
 (* Whether the values [value] written into [rounded]'s slots paint [bytes] when
    an engine reads each number as a double and as its nearest 32-bit float, the
-   two readings [decidable_channels] weighs, within the fold budget. *)
+   two readings [decidable_channels] weighs, and in Chromium's arithmetic,
+   within the fold budget. *)
 let paints ~bytes ~near rounded slots value =
   let write read =
     List.fold_left2 (fun c s v -> s.set (read v) c) rounded slots value
   in
-  let alike c =
-    Color_space.equal_srgb_fold (srgb_verdict_of_color c)
-      (Color_space.Fold bytes)
-  in
+  let fold = Color_space.Fold bytes in
+  let alike c = Color_space.equal_srgb_fold (srgb_verdict_of_color c) fold in
   let double = write Fun.id in
-  near double && alike double && alike (write single_of_float)
+  near double && alike double
+  && alike (write single_of_float)
+  && Option.equal Color_space.equal_srgb_fold (engine_verdict double)
+       (Some fold)
 
 (* The shortest respelling of [rounded] that paints the bytes [bytes] the exact
    colour does. [rounded] paints them, so it is the answer when nothing shorter
@@ -529,28 +647,24 @@ let shortest_alike ~bytes ~exact rounded =
    Where the exact colour paints known bytes, the rounding is a bound: the
    colour takes the shortest spelling within it that paints them.
 
-   That search moves a coefficient further than the rounding does, so it rests
-   on the verdict being the engine's, and it runs only where the conversion is
-   the Lab family's or none. The wide-gamut matrices drift from Chromium's past
-   their bound: CSS Color 4 computes [color-mix(in a98-rgb,red,blue)] to an sRGB
-   red of 128.518, which Chromium 153 paints as 128. *)
-let verdict_preserving round ~lossless (c : color) : color =
+   A verdict holds in both arithmetics, CSS Color 4's and Chromium's (see
+   [painted]): a rounding keeps both, and the search runs only where the two
+   paint the same bytes. [engine] is what Chromium paints for the source when
+   that is not [c] itself, as for the mix [c] folds. *)
+let verdict_preserving ?engine round ~lossless (c : color) : color =
   let exact = round ~extra:0 ~lossless:true c in
-  let verdict = srgb_verdict_of_color exact in
-  let searched =
-    (not lossless)
-    && conversion_error_of_color exact <= Color_space.lab_conversion_error
-  in
+  let verdict = painted ?engine exact in
   let rec finer extra =
     if extra > 5 then exact
     else
       let rounded = round ~extra ~lossless c in
-      if Color_space.equal_srgb_fold (srgb_verdict_of_color rounded) verdict
-      then
+      if paints_alike (painted rounded) verdict then
         match verdict with
-        | Color_space.Fold bytes when searched ->
+        | { css = Fold bytes; engine = Some (Fold engine) }
+          when (not lossless)
+               && Color_space.equal_srgb_fold (Fold bytes) (Fold engine) ->
             shortest_alike ~bytes ~exact rounded
-        | Fold _ | Ambiguous | Out_of_gamut -> rounded
+        | _ -> rounded
       else finer (extra + 1)
   in
   finer 0
@@ -743,15 +857,43 @@ let has_missing_component (c : color) =
       true
   | _ -> false
 
-let rec normalize_color ?(lossless = false) ?(enforce_spec = false) (c : color)
-    : color =
+(* The colour a static mix computes to, beside what Chromium paints for the mix,
+   which is not always what it paints for that colour. *)
+let folded_mix ~in_space ~hue ~color1 ~percent1 ~color2 ~percent2 :
+    (color * Color_space.srgb_fold option) option =
+  let with_engine space ~p1 ~p2 =
+    Option.map (fun folded ->
+        (folded, mix_engine space color1 color2 ~p1 ~p2 folded))
+  in
+  match (in_space, hue, color_mix_percentages percent1 percent2) with
+  | Some Srgb, Default, Some (p1, p2) ->
+      normalize_srgb_mix color1 color2 ~p1 ~p2 |> with_engine Srgb ~p1 ~p2
+  | ( Some
+        (( Srgb_linear | Display_p3 | A98_rgb | Prophoto_rgb | Rec2020 | Xyz
+         | Xyz_d50 | Xyz_d65 ) as space),
+      Default,
+      Some (p1, p2) ) ->
+      mix_in_rectangular_space space color1 color2 ~p1 ~p2
+      |> with_engine space ~p1 ~p2
+  | ((Some (Lab | Oklab | Lch | Oklch) | None) as sp), Default, Some (p1, p2) ->
+      (* CSS Color 5 sec. 3: [in oklab] is the default interpolation space, so
+         an absent space folds the same as [Some Oklab]. *)
+      let effective =
+        match sp with Some _ -> sp | None -> Some (Oklab : color_space)
+      in
+      normalize_lab_family_mix effective color1 color2 ~p1 ~p2
+      |> with_engine Oklab ~p1 ~p2
+  | _ -> None
+
+let rec normalize_color ?(lossless = false) ?(enforce_spec = false) ?engine
+    (c : color) : color =
   let c = canonical_color_spelling c in
-  let normalize_color ?(lossless = lossless) =
-    normalize_color ~lossless ~enforce_spec
+  let normalize_color ?(lossless = lossless) c =
+    normalize_color ~lossless ~enforce_spec c
   in
   let hex_of_byte_quad r g b ab = canonical_color_of_hex r g b ab in
   let in_own_space round =
-    verdict_preserving round ~lossless (drop_full_alpha ~lossless c)
+    verdict_preserving ?engine round ~lossless (drop_full_alpha ~lossless c)
   in
   match c with
   | Oklch _ | Oklab _ | Lch _ | Lab _ -> in_own_space round_lab_family_axes
@@ -843,61 +985,55 @@ let rec normalize_color ?(lossless = false) ?(enforce_spec = false) (c : color)
         }
   | _ -> c
 
+(* CSS Color 5 sec. 3 / CSS Color 4 sec. 13.4: [shorter] is the default hue and
+   drops, and percentages that restate the [100% - other] default drop too. The
+   interpolation method itself is required syntax, so a written [in oklab] stays
+   - dropping it yields [color-mix(<color>, <color>)], which every browser
+   rejects. *)
+and kept_mix ~lossless ~enforce_spec ~in_space ~hue ~color1 ~percent1 ~color2
+    ~percent2 =
+  let pct (p : percentage option) =
+    match p with Some (Pct f) -> Some f | _ -> None
+  in
+  let percent1, percent2 =
+    match (pct percent1, pct percent2) with
+    | Some a, Some b when Float.abs (a +. b -. 100.) < 0.0001 ->
+        let none : percentage option = None in
+        if Float.abs (a -. 50.) < 0.0001 then (none, none) else (percent1, none)
+    | _ -> (percent1, percent2)
+  in
+  Mix
+    {
+      in_space;
+      hue;
+      color1 = normalize_color ~lossless ~enforce_spec color1;
+      percent1;
+      rest = [ (normalize_color ~lossless ~enforce_spec color2, percent2) ];
+    }
+
 and normalize_mix_color ~lossless ~enforce_spec ~in_space ~hue ~color1 ~percent1
     ~color2 ~percent2 =
-  (* CSS Color 4, hue interpolation: [shorter] is the default, so the fold below
-     reads a written one as the default. *)
+  (* CSS Color 4, hue interpolation: [shorter] is the default, so the fold reads
+     a written one as the default. *)
   let hue = match hue with Shorter -> Default | h -> h in
-  let keep () =
-    (* CSS Color 5 sec. 3 / CSS Color 4 sec. 13.4: [shorter] is the default hue
-       and drops, and percentages that restate the [100% - other] default drop
-       too. The interpolation method itself is required syntax, so a written [in
-       oklab] stays - dropping it yields [color-mix(<color>, <color>)], which
-       every browser rejects. *)
-    let pct (p : percentage option) =
-      match p with Some (Pct f) -> Some f | _ -> None
-    in
-    let percent1, percent2 =
-      match (pct percent1, pct percent2) with
-      | Some a, Some b when Float.abs (a +. b -. 100.) < 0.0001 ->
-          let none : percentage option = None in
-          if Float.abs (a -. 50.) < 0.0001 then (none, none)
-          else (percent1, none)
-      | _ -> (percent1, percent2)
-    in
-    Mix
-      {
-        in_space;
-        hue;
-        color1 = normalize_color ~lossless ~enforce_spec color1;
-        percent1;
-        rest = [ (normalize_color ~lossless ~enforce_spec color2, percent2) ];
-      }
+  let folded =
+    if lossless then Option.None
+    else folded_mix ~in_space ~hue ~color1 ~percent1 ~color2 ~percent2
   in
-  let folded : color option =
-    if lossless then None
-    else
-      match (in_space, hue, color_mix_percentages percent1 percent2) with
-      | Some Srgb, Default, Some (p1, p2) ->
-          normalize_srgb_mix color1 color2 ~p1 ~p2
-      | ( Some
-            (( Srgb_linear | Display_p3 | A98_rgb | Prophoto_rgb | Rec2020 | Xyz
-             | Xyz_d50 | Xyz_d65 ) as space),
-          Default,
-          Some (p1, p2) ) ->
-          mix_in_rectangular_space space color1 color2 ~p1 ~p2
-      | ((Some (Lab | Oklab | Lch | Oklch) | None) as sp), Default, Some (p1, p2)
-        ->
-          (* CSS Color 5 sec. 3: [in oklab] is the default interpolation space,
-             so an absent space folds the same as [Some Oklab]. *)
-          let effective =
-            match sp with Some _ -> sp | None -> Some (Oklab : color_space)
-          in
-          normalize_lab_family_mix effective color1 color2 ~p1 ~p2
-      | _ -> None
+  let kept =
+    lazy
+      (kept_mix ~lossless ~enforce_spec ~in_space ~hue ~color1 ~percent1 ~color2
+         ~percent2)
   in
-  let kept = lazy (keep ()) in
-  match Option.map (normalize_color ~lossless ~enforce_spec) folded with
+  (* Where Chromium paints the mix other than the colour it computes to, no
+     spelling of that colour stands for the mix, however many decimals it
+     keeps. *)
+  match
+    Option.bind folded (fun (folded, engine) ->
+        let color = normalize_color ~lossless ~enforce_spec ~engine folded in
+        if paints_alike (painted color) (painted ~engine folded) then Some color
+        else Option.None)
+  with
   | Some color when printed_length color <= printed_length (Lazy.force kept) ->
       color
   | _ -> (
@@ -978,3 +1114,6 @@ and light_dark_relative ~lossless ~enforce_spec name origin tail =
       | Relative_color _, _ | _, Relative_color _ -> None
       | light, dark -> Some (Light_dark (light, dark)))
   | _ -> None
+
+let normalize_color ?lossless ?enforce_spec c =
+  normalize_color ?lossless ?enforce_spec c
