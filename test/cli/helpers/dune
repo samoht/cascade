@@ -3,4 +3,4 @@
 
 (executable
  (name jsonq)
- (libraries jsont jsont.bytesrw))
+ (libraries bytesrw jsont jsont.bytesrw))
