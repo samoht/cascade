@@ -257,6 +257,15 @@ let oklab_distance (l1, a1, b1) (l2, a2, b2) =
   let dl = l1 -. l2 and da = a1 -. a2 and db = b1 -. b2 in
   Float.sqrt ((dl *. dl) +. (da *. da) +. (db *. db))
 
+(* WCAG 2.2 relative luminance and contrast ratio. *)
+let relative_luminance rgb =
+  let _, y, _ = xyz65_of_linear_srgb (linear_rgb_of_rgb rgb) in
+  y
+
+let wcag2_contrast a b =
+  let a = relative_luminance a and b = relative_luminance b in
+  (Float.max a b +. 0.05) /. (Float.min a b +. 0.05)
+
 (* Fold a colour given as linear sRGB to its nearest 8-bit sRGB byte triple,
    when that is sound. Returns [None] when the colour is out of the sRGB gamut,
    or when the 8-bit quantisation drifts past [budget] (default the documented
