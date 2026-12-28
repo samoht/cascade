@@ -91,8 +91,8 @@ demanding one, so a machine with a different build still runs.
 The **pages** are the other: `fetch.sh` downloads them live, and a CDN serves
 whatever it serves that day. Committing them would pin the bytes at the cost of
 about a megabyte of third-party CSS in every clone, kept fresh by hand, so the
-harness records them instead of pinning them. `fetch.sh` writes `pages/MANIFEST`
-with a sha256 per stage (the page off the wire, the CSS the CDN served, the
+harness records them instead of pinning them. `fetch.sh` writes a MANIFEST
+beside the pages with a sha256 per stage (the page off the wire, the CSS the CDN served, the
 frozen page), and `run.sh` prints the frozen page's hash in each real-page
 label. A count that moved because the site moved shows up as a changed hash
 next to it.
