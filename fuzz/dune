@@ -19,6 +19,20 @@
  (action
   (run %{exe:fuzz.exe})))
 
+; Each input in regressions/ once crashed fuzz.exe; it stays there, named by
+; its crash's deduplication key, so the crash cannot come back.
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (<> %{profile} afl))
+ (deps
+  (glob_files regressions/*)
+  fuzz.exe)
+ (action
+  (system
+   "for f in regressions/*; do [ -f \"$f\" ] || continue; ./fuzz.exe \"$f\" || exit 1; done")))
+
 ; AFL campaign -- only runs under --profile=afl. Generates the seed corpus
 ; via fuzz.exe --gen-corpus before handing off to AFL.
 
