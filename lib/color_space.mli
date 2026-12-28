@@ -128,6 +128,21 @@ val oklab_distance : lab -> lab -> float
 (** [oklab_distance a b] is the Euclidean distance between two OKLab colours,
     the perceptual difference metric used by the colour-folding budget. *)
 
+(** {1 Contrast} *)
+
+val relative_luminance : rgb -> float
+(** [relative_luminance rgb] is the
+    {{:https://www.w3.org/TR/WCAG22/#dfn-relative-luminance}relative luminance}
+    of the sRGB colour [rgb]: the Y of its XYZ-D65, from [0.] for black to [1.]
+    for white. *)
+
+val wcag2_contrast : rgb -> rgb -> float
+(** [wcag2_contrast a b] is the
+    {{:https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio}WCAG 2 contrast ratio}
+    of the sRGB colours [a] and [b], in either order, from [1.] to [21.]: the
+    [wcag2] algorithm of CSS Color 6 [contrast-color()]. WCAG 2.2 level AA asks
+    text for 4.5, or 3 when it is large. *)
+
 val conversion_error : float
 (** The error an engine's conversion arithmetic leaves in a linear-light sRGB
     channel reached through a wide-gamut or XYZ matrix, as a fraction of the

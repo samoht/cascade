@@ -1,3 +1,9 @@
+## Unreleased
+
+- Add `Color_space.relative_luminance` and `Color_space.wcag2_contrast`, the
+  WCAG 2 contrast ratio of two sRGB colours, for checking text against
+  WCAG 1.4.3 (#1662).
+
 ## 1.3.0 (30/11/2026)
 
 1.2.1 could minify a sheet into one that renders differently, and `cascade diff

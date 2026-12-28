@@ -344,6 +344,33 @@ let test_gamut_map_lightness_extremes () =
     "L below 0 is black" (0.0, 0.0, 0.0)
     (Color_space.gamut_mapped_srgb_of_oklch (-0.5, 0.2, 150.0))
 
+(* WCAG 2.2's own reference points: black on white is the largest ratio, 21:1,
+   and #767676 is the lightest grey that passes 4.5:1 on white, which #777777
+   misses. *)
+let test_wcag2_contrast () =
+  let grey n =
+    let v = float_of_int n /. 255. in
+    (v, v, v)
+  in
+  let black = (0.0, 0.0, 0.0) in
+  let ratio = Color_space.wcag2_contrast in
+  let hundredths x = Float.round (x *. 100.) /. 100. in
+  Alcotest.(check approx_float)
+    "white" 1.0
+    (Color_space.relative_luminance srgb_white);
+  Alcotest.(check approx_float)
+    "black" 0.0
+    (Color_space.relative_luminance black);
+  Alcotest.(check approx_float) "black on white" 21.0 (ratio black srgb_white);
+  Alcotest.(check approx_float) "either order" 21.0 (ratio srgb_white black);
+  Alcotest.(check approx_float) "same colour" 1.0 (ratio srgb_red srgb_red);
+  Alcotest.(check approx_float)
+    "#767676 on white" 4.54
+    (hundredths (ratio (grey 0x76) srgb_white));
+  Alcotest.(check approx_float)
+    "#777777 on white" 4.48
+    (hundredths (ratio (grey 0x77) srgb_white))
+
 let test_hue_interpolation () =
   let hue m h1 h2 t = Color_space.interpolate_hue m h1 h2 t in
   Alcotest.(check approx_float)
@@ -402,6 +429,7 @@ let suite =
         test_gamut_map_achromatic;
       Alcotest.test_case "gamut map lightness extremes" `Quick
         test_gamut_map_lightness_extremes;
+      Alcotest.test_case "WCAG 2 contrast" `Quick test_wcag2_contrast;
       Alcotest.test_case "Hue interpolation methods" `Quick
         test_hue_interpolation;
     ] )
